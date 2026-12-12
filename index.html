@@ -2965,6 +2965,25 @@
       border: 1px solid rgba(245, 158, 11, 0.42);
     }
 
+    .station-osi-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(217, 119, 6, 0.14);
+      color: #b45309;
+      border: 1px dashed rgba(217, 119, 6, 0.65);
+    }
+
+    .station-modal-badges .station-osi-pill,
+    body.dark-pids .station-osi-pill {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.6);
+    }
+
     .station-lines-list {
       display: flex;
       flex-direction: column;
@@ -3429,8 +3448,14 @@
       filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.25));
     }
 
-    .netmap-end-badge.is-dimmed {
+    .netmap-end-badge.is-dimmed,
+    .netmap-terminal-dot.is-dimmed {
       opacity: 0.15;
+    }
+
+    .netmap-terminal-dot {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
     }
 
     .netmap-node {
@@ -3442,11 +3467,12 @@
       opacity: 0.18;
     }
 
-    .netmap-node-dot {
+    .netmap-node-dot,
+    .netmap-node-terminal {
       fill: var(--map-node-fill);
       stroke: var(--map-node-stroke);
       stroke-width: 2.1;
-      transition: transform 0.14s ease, stroke-width 0.14s ease;
+      transition: transform 0.14s ease, stroke-width 0.14s ease, stroke 0.14s ease;
       transform-box: fill-box;
       transform-origin: center;
     }
@@ -3467,10 +3493,23 @@
       pointer-events: none;
     }
 
+    .netmap-node-osi {
+      fill: none;
+      stroke: #d97706;
+      stroke-width: 1.75;
+      stroke-dasharray: 3.4 2.4;
+      pointer-events: none;
+    }
+
+    body.dark-pids .netmap-node-osi {
+      stroke: #fbbf24;
+    }
+
     .netmap-node:hover .netmap-node-dot,
     .netmap-node.is-selected .netmap-node-dot,
     .netmap-node:hover .netmap-node-dot-major,
-    .netmap-node.is-selected .netmap-node-dot-major {
+    .netmap-node.is-selected .netmap-node-dot-major,
+    .netmap-terminal-dot:hover .netmap-node-terminal {
       transform: scale(1.24);
       stroke: #2563eb;
       stroke-width: 2.8;
@@ -3521,6 +3560,17 @@
       stroke: var(--map-node-stroke);
       stroke-width: 8.6;
       stroke-linecap: round;
+    }
+
+    .netmap-hub-bridge.is-osi {
+      stroke: #d97706;
+      stroke-width: 2.6;
+      stroke-dasharray: 3.4 2.4;
+      stroke-linecap: butt;
+    }
+
+    body.dark-pids .netmap-hub-bridge.is-osi {
+      stroke: #fbbf24;
     }
 
     .netmap-hub-bridge-core {
@@ -3595,6 +3645,20 @@
 
     body.dark-pids .netmap-label-hub-rail {
       fill: #cbd5e1;
+    }
+
+    .netmap-label-osi {
+      font-size: 8.6px;
+      font-weight: 700;
+      fill: #b45309;
+      paint-order: stroke;
+      stroke: var(--map-halo);
+      stroke-width: 3.4px;
+      stroke-linejoin: round;
+    }
+
+    body.dark-pids .netmap-label-osi {
+      fill: #fbbf24;
     }
 
     .netmap-node:hover .netmap-node-hub-outer,
@@ -3975,7 +4039,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 #netmapViewport{position:absolute;inset:0;height:100%;width:100%;max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0;background-image:radial-gradient(circle,var(--map-grid) .8px,transparent 1px);background-size:20px 20px}
 #netmapSvg .netmap-label,#netmapSvg .netmap-end-name{font-size:var(--label);font-weight:600;stroke-width:4px}
 #netmapSvg .netmap-label-hub{font-size:var(--hubsize);font-weight:800}
-.simpleMap :is(.netmap-annotations,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-sub){display:none}
+.simpleMap :is(.netmap-annotations,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-sub,.netmap-label-osi){display:none}
 #netmapSvg .netmap-node:hover text,#netmapSvg .netmap-node:focus-visible text{visibility:visible!important;fill:var(--accent)}
 #netmapSvg .netmap-route.is-dimmed{opacity:.115}
 #netmapSvg .netmap-node.is-dimmed{opacity:.17}
@@ -3995,11 +4059,13 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 .mapfoot{height:44px;border-top:1px solid var(--border-color);color:var(--text-secondary);font-size:12px}
 .mapfoot>div{gap:21px}
 .mapfoot span{gap:7px}
-.mapfoot i{width:10px;height:10px;border:2px solid currentColor;border-radius:50%}
-.mapfoot span:nth-child(2) i{width:16px;border-radius:4px;border-color:#ab7628}
-.mapfoot span:nth-child(3) i{border-radius:3px;background:var(--text-primary);width:12px;height:12px;box-shadow:inset 0 0 0 2px var(--bg-surface)}
-.mapfoot span:nth-child(4) i{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(to right,currentColor 0 4px,var(--bg-surface) 4px 8px);border-width:1px}
-.mapfoot small{color:var(--text-muted);font-size:11px}
+.mapfoot i{flex:none;width:10px;height:10px;border:2px solid currentColor;border-radius:50%}
+.mapfoot .lg-term{background:radial-gradient(circle,var(--accent) 0 2.3px,transparent 2.5px)}
+.mapfoot .lg-osi{width:13px;height:13px;border:1.8px dashed #d97706;background:radial-gradient(circle,currentColor 0 2.2px,transparent 2.4px)}
+.mapfoot .lg-junc{width:16px;border-radius:4px;border-color:#ab7628}
+.mapfoot .lg-hub{border-radius:3px;background:var(--text-primary);width:12px;height:12px;box-shadow:inset 0 0 0 2px var(--bg-surface)}
+.mapfoot .lg-rail{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(to right,currentColor 0 4px,var(--bg-surface) 4px 8px);border-width:1px}
+.mapfoot small{color:var(--text-muted);font-size:11px;flex:none;white-space:nowrap}
 body.wide #netmapSection{position:fixed;inset:0;height:100dvh;z-index:90;display:flex}
 body.wide #workspace{flex:1}
 body.wide #indexPane,body.wide .mast{display:none}
@@ -4043,7 +4109,7 @@ body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){
  .mapbar{height:50px;padding:0 9px}
  .mapActions{gap:1px}.mapActions button{min-width:28px;padding:0 5px}
  #netmapLayerBtns{gap:0}#netmapLayerBtns button{font-size:12px;padding:7px clamp(4px,1.6vw,12px)}
- .mapfoot{height:39px;font-size:11px;justify-content:center}.mapfoot>div{gap:14px}.mapfoot span{gap:5px}
+ .mapfoot{height:auto;min-height:39px;font-size:11px;justify-content:center}.mapfoot>div{gap:4px 12px;flex-wrap:wrap}.mapfoot span{gap:5px}
  .zoomDock{right:10px;bottom:12px;width:40px}.compass{right:17px;top:12px}
  #netmapActivePill,#pin{top:8px;left:8px;max-width:94%;font-size:12px}
  .hub-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -4135,15 +4201,15 @@ body.dark-pids .netmap-route:is([data-map-line="M1"],[data-map-line="E10"],[data
 #netmapSvg .netmap-node.is-selected .netmap-label,#netmapSvg .netmap-node.is-selected .netmap-label-hub{fill:var(--accent)}
 body[data-view="map"] .brand small::after{content:""}
 @media(max-width:860px){
- .mapfoot{justify-content:space-between;padding-inline:14px}
+ .mapfoot{justify-content:space-between;padding:6px 12px;gap:4px 10px}
  .mapfoot small{display:block;font-size:0}
  .mapfoot small:before{content:"概念方案";font-size:11px;color:var(--accent)}
- .mapfoot>div {gap:10px}
- .mapfoot span{gap:4px}
+ .mapfoot>div{gap:4px 10px;flex-wrap:wrap}
+ .mapfoot span{gap:4px;white-space:nowrap}
  .poster-toolbar{max-width:95vw}
  .poster-tool-btn{white-space:normal}
 }
-@media(max-width:365px){.mapfoot{padding-inline:7px}.mapfoot>div{gap:6px}.mapfoot{font-size:10px}}
+@media(max-width:365px){.mapfoot{padding:6px 8px}.mapfoot>div{gap:4px 7px}.mapfoot{font-size:10px}}
 
   /* 站场 → 站台导向牌 → 班次 */
 #pidsSection .pids-screen,#pidsSection .pids-zone-card{overflow:clip}
@@ -4526,7 +4592,7 @@ body[data-view="map"] .brand small::after{content:""}
  <div class="compass" aria-hidden="true">N<svg viewBox="0 0 24 28"><path d="M12 1L22 26 12 20Z" fill="currentColor"/><path d="M12 1 2 26 12 20Z" fill="#93a3b9"/></svg></div>
  <div class="mapMini"><button id="city">中心城区</button><button id="overview">全图</button></div><div class="zoomDock"><button id="netmapZoomIn" title="放大" aria-label="放大">+</button><button id="netmapZoomReset" title="恢复初始比例"><span id="netmapZoomVal">100%</span></button><button id="netmapZoomOut" title="缩小" aria-label="缩小">−</button></div>
  </div>
- <div class="mapfoot"><div><span><i></i>换乘站</span><span><i></i>接轨点</span><span><i></i>综合枢纽</span><span><i></i>国铁市域</span></div><small>仅示意换乘关系 · 非等比例</small></div>
+ <div class="mapfoot"><div><span><i class="lg-xfer"></i>换乘站</span><span><i class="lg-term"></i>终点站</span><span><i class="lg-osi"></i>出站换乘</span><span><i class="lg-junc"></i>接轨点</span><span><i class="lg-hub"></i>综合枢纽</span><span><i class="lg-rail"></i>国铁市域</span></div><small>仅示意换乘关系 · 非等比例</small></div>
  </div>
 </section>
 
@@ -5164,7 +5230,7 @@ body[data-view="map"] .brand small::after{content:""}
           nodes: ['CO', 'CG', 'CY', 'CK', 'CQ'],
           branchFromFirst: true,
           fullWidth: true,
-          desc: '以 CO 成都枢纽环线为中心，安排 CG 成灌线（出安靖后先贴合 CO 环线并行再经西北三角线引出，含郫县西—彭州支线、聚源—离堆公园支线）、CY 成雅线（含崇州支线至元通）、CK 成昆线（停双流南，经眉山、夹江（乐山北）终到峨眉）、CQ 成青金线（经青白江至金堂）双向跨线班次（CO 环线段跨线车统一按快车运行，CO 本线环城为各站停普通车）；CY 南弧与 CK 西南三角线交接处设红牌楼站（可换乘 M3 / E10）；CG ↔ CK 互通分东环（经成都南、成都东，于成都站跨线）与西环（仅经成都西）两种走法。',
+          desc: '以 CO 成都枢纽环线为中心，安排 CG 成灌线（出安靖后先贴合 CO 环线并行再经西北三角线引出，含郫县西—彭州支线、聚源—离堆公园支线）、CY 成雅线（含崇州支线至元通）、CK 成昆线（停双流南，经眉山、夹江（乐山北）终到峨眉）、CQ 成青金线（经青白江至金堂）双向跨线班次（CO 环线段跨线车统一按快车运行，CO 本线环城为各站停普通车）；CY 南弧与 CK 西南三角线交接处设国铁红牌楼站（可出站换乘地铁太平园站 M3 / M7 / E10）；CG ↔ CK 互通分东环（经成都南、成都东，于成都站跨线）与西环（仅经成都西）两种走法。',
           noteLines: [],
           noteText: ''
         }
@@ -6128,9 +6194,13 @@ body[data-view="map"] .brand small::after{content:""}
             '<circle cx="0" cy="0" r="3.1" fill="#d97706"/>'
           );
         } else if (kind === 'xfer') {
-          // 重要国铁/地铁换乘节点（双圈换乘环，如红牌楼站）
+          // 重要国铁/地铁换乘节点（双圈换乘环；出站换乘时外圈加橙色虚线环）
+          var osiRing = opt.outTransfer
+            ? '<circle cx="0" cy="0" r="9.4" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3.2 2.2"/>'
+            : '';
           marker = (
-            '<circle cx="0" cy="0" r="8.2" fill="var(--map-halo)"/>' +
+            '<circle cx="0" cy="0" r="' + (opt.outTransfer ? '11.2' : '8.2') + '" fill="var(--map-halo)"/>' +
+            osiRing +
             '<circle cx="0" cy="0" r="6.4" fill="var(--map-node-fill)" stroke="var(--map-node-stroke)" stroke-width="2.2"/>' +
             '<circle cx="0" cy="0" r="2.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/>'
           );
@@ -6311,11 +6381,11 @@ body[data-view="map"] .brand small::after{content:""}
           );
         }
         if (diagramId === 'c4') {
-          // 走廊四（国铁市域环射跨线网 · 含CG彭州/离堆双支线、CY崇州支线、CK终到峨眉、红牌楼站与全部枢纽微图标 · 零箭头）
+          // 走廊四（国铁市域环射跨线网 · 含CG彭州/离堆双支线、CY崇州支线、CK终到峨眉、红牌楼站(太平园)与全部枢纽微图标 · 零箭头）
           // 坐标为手绘示意，与主地图 data/routes.js 分开维护：线路走向、三角线和站序变化时两处一起核对。
           return (
             '<div class="corridor-diagram-box">' +
-              '<svg class="corridor-svg" viewBox="0 -68 1120 430" role="img" aria-label="走廊四：CO 成都枢纽大环、红牌楼站、CG双支线、CQ经青白江、CY崇州支线及CK经夹江至峨眉示意图">' +
+              '<svg class="corridor-svg" viewBox="0 -68 1120 430" role="img" aria-label="走廊四：CO 成都枢纽大环、红牌楼站(太平园)、CG双支线、CQ经青白江、CY崇州支线及CK经夹江至峨眉示意图">' +
                 // 成都站西端三线北折，CO、CG 并行西行经安靖
                 '<g class="cd-line-hit" data-open-line="CO">' +
                   '<path d="M 604 76 H 732 Q 768 76 768 112 V 240 Q 768 276 732 276 H 504 Q 468 276 468 240 V 24 A 18 18 0 0 1 486 6 H 544 A 14 14 0 0 1 558 20 V 36 A 40 40 0 0 0 598 76 Z" stroke="#475569" stroke-width="5.8" stroke-linejoin="round" fill="none"/>' +
@@ -6368,7 +6438,7 @@ body[data-view="map"] .brand small::after{content:""}
                 '<text class="cd-tag-amber" x="502" y="338" text-anchor="start">△ CK平滑三角线(经红牌楼直连双流·不经成都南)</text>' +
                 '<text class="cd-tag-amber" x="594" y="14" text-anchor="start">三线并行北上，CO / CG 西折往安靖</text>' +
                 '<text class="cd-station-sub" x="784" y="231" text-anchor="start">CQ / CK 跨线经 CO 停靠</text>' +
-                // 大枢纽方形标、红牌楼站、分岔站、胶囊接轨点与可换乘微图标
+                // 大枢纽方形标、红牌楼站(太平园)、分岔站、胶囊接轨点与可换乘微图标
                 renderMiniNode(618, 66, 'hubV', '成都站(火车北站)', '', 'bottom') +
                 renderMiniTransferBadges(618, 108, ['M1', 'M7', 'E18'], 'center') +
                 renderMiniNode(768, 174, 'hub', '成都东站(成都东客站)', '仅物理经过 CO 环线', 'right') +
@@ -6377,8 +6447,8 @@ body[data-view="map"] .brand small::after{content:""}
                 renderMiniTransferBadges(618, 238, ['M1', 'M7', 'E18'], 'center') +
                 renderMiniNode(468, 158, 'hub', '成都西站', 'CY正线接入', 'right') +
                 renderMiniTransferBadges(484, 192, ['M4', 'M9'], 'start') +
-                renderMiniNode(468, 235, 'xfer', '红牌楼站', '', 'right', { dx: 13, dy: 1 }) +
-                renderMiniTransferBadges(482, 254, ['M3', 'E10'], 'start') +
+                renderMiniNode(468, 235, 'xfer', '红牌楼站(太平园)', '', 'right', { dx: 13, dy: 1, outTransfer: true }) +
+                renderMiniTransferBadges(482, 254, ['M3', 'M7', 'E10'], 'start') +
                 renderMiniNode(510, 1, 'junctionV', '安靖', '', 'bottom') +
                 renderMiniNode(302, 66, 'hub', '犀浦站', '2F同台M2', 'bottom') +
                 renderMiniTransferBadges(302, 117, ['M2', 'M6'], 'center') +
@@ -7080,7 +7150,8 @@ body[data-view="map"] .brand small::after{content:""}
         '简州新城':           { name: '简州新城',                 kind: 'node',     lines: ['S13'], sub: 'S13 中间枢纽节点', note: 'S13 天府空港·龙泉线在简州新城片区的核心站点，承担龙安—天府机场北之间的城东空港快速通勤。' },
         '新都·春熙路':        { name: '新都 · 春熙路（M23 北段）', mapNodeId: 'chunxi', kind: 'transfer', lines: ['M23', 'M2', 'M3'], sub: 'M23 主城北段代表节点', note: 'M23 红星线自新都南下经春熙路（换乘 M2 / M3）、新南门至天府一街与 M16 共轨直通红莲及 S5 眉山线。' },
         '眉山东站':           { name: '眉山东站',                 kind: 'terminal', lines: ['S5'], sub: 'S5 眉山线南端终点', note: '成眉同城化市域铁路 S5 南端终点站（衔接国铁眉山东站），向北于红莲站跨线直通 M16 / M23 深入高新南及中心城区。' },
-        '红牌楼站':           { name: '红牌楼站',                 mapNodeId: 'hongpailou', rail: '国铁·红牌楼站', kind: 'transfer', lines: ['CO', 'CY', 'CK', 'M3', 'E10'], sub: 'CY南弧与CK三角线交接站', note: '位于 CO 成都枢纽环线西段，正是 CY 成雅线南弧联络线与 CK 成昆线西南平滑三角道岔的交接节点，同时衔接地铁 M3 与市域快线 E10。' },
+        '红牌楼站(太平园)':   { mapNodeId: 'taipingyuan' },
+        '红牌楼站':           { mapNodeId: 'taipingyuan' },
         '彭州':               { name: '彭州站',                   rail: '国铁·彭州站', kind: 'terminal', lines: ['CG'], sub: 'CG 彭州支线终点', note: 'CG 成灌线彭州支线北端终点站，自郫县西站分岔经新民场、三道堰直抵彭州，支持经 CO 跨线通达成都东/南/西站。' },
         '青城山':             { name: '青城山站',                 rail: '国铁·青城山站', kind: 'terminal', lines: ['CG'], sub: 'CG 主线终点（普通/快车）', note: 'CG 成灌线正线西北端终点站，经犀浦、郫县西、聚源、都江堰直达青城山景区，取消直达保留普通车与快车。' },
         '离堆公园':           { name: '离堆公园站',               rail: '国铁·离堆公园站', kind: 'terminal', lines: ['CG'], sub: 'CG 离堆支线终点', note: 'CG 成灌线离堆支线地下终点站，自聚源站分岔直入都江堰核心城区与灌县古城。' },
@@ -7106,6 +7177,8 @@ body[data-view="map"] .brand small::after{content:""}
               kind: ext.kind || base.kind,
               sub: ext.sub || base.sub,
               lines: ext.lines || base.lines,
+              extraLines: ext.extraLines || base.extraLines,
+              outTransfer: ext.outTransfer || base.outTransfer,
               note: ext.note || base.note
             };
           }
@@ -7167,7 +7240,7 @@ body[data-view="map"] .brand small::after{content:""}
           state.activeLine = null;
         }
         var meta = getStationKindMeta(st);
-        // extraLines：拓扑图上未绘出但在同站衔接的国铁线路（如红牌楼站 CO / CY / CK）
+        // extraLines：拓扑图上未绘出但在同站衔接的国铁线路（如太平园站衔接国铁·红牌楼站 CO / CY / CK）
         var lineCodes = (st.lines || []).concat((st.extraLines || []).filter(function (c) {
           return (st.lines || []).indexOf(c) === -1;
         }));
@@ -7184,6 +7257,9 @@ body[data-view="map"] .brand small::after{content:""}
         var badgesHtml = '<span class="station-kind-pill ' + meta.cls + '">' + escapeHtml(meta.label) + '</span>';
         if (st.rail) {
           badgesHtml += '<span class="station-rail-pill">' + escapeHtml(st.rail) + '</span>';
+        }
+        if (st.outTransfer) {
+          badgesHtml += '<span class="station-osi-pill" title="' + escapeHtml(st.outTransfer) + '">出站换乘</span>';
         }
         if (st.sub && !st.rail) {
           badgesHtml += '<span class="station-rail-pill" style="background:rgba(167,139,250,0.2);color:#e9d5ff;border-color:rgba(167,139,250,0.4);">' + escapeHtml(st.sub) + '</span>';
@@ -7609,20 +7685,20 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'sanwayao',     name: '三瓦窑',     kind: 'transfer', x: 764, y: 600, dx: 10,  dy: -9,  anchor: 'start',  lines: ['M7', 'M23'] },
         { id: 'shenxianshu',  name: '神仙树',     kind: 'transfer', x: 530, y: 600, dx: 9,   dy: -9,  anchor: 'start',  lines: ['M5', 'M7'] },
         { id: 'gaopeng',      name: '高朋大道',   kind: 'transfer', x: 485, y: 600, dx: -9,  dy: -9,  anchor: 'end',    lines: ['M7', 'M8'] },
-        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M7', 'E10'] },
+        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M7', 'E10'], extraLines: ['CO', 'CY', 'CK'], rail: '国铁·红牌楼站', outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiDy: -20, note: 'M3、M7 与 E10 三线换乘站，并可出站换乘国铁·红牌楼站（CO 成都枢纽环线，以及走廊四中 CY 南弧与 CK 西南三角线交接节点）；地铁红牌楼站不与国铁换乘' },
         { id: 'dongpolu',     name: '东坡路',     kind: 'transfer', x: 440, y: 460, dx: -11, dy: -6,  anchor: 'end',    lines: ['M7', 'E13'] },
         { id: 'qingshuihe',   name: '清水河大桥', kind: 'transfer', x: 440, y: 490, dx: -11, dy: 4,  anchor: 'end',    lines: ['M7', 'E17'] },
         { id: 'wenhuagong',   name: '文化宫',     kind: 'transfer', x: 440, y: 410, dx: -11, dy: -8,  anchor: 'end',    lines: ['M4', 'M7'] },
 
         // 中心城区环内全部换乘站
-        { id: 'renminbeilu',  name: '人民北路',     kind: 'transfer', x: 660, y: 285, dx: -12, dy: -4,  anchor: 'end',    lines: ['M1', 'M6'] },
-        { id: 'wenshuyuan',   name: '文殊院',       kind: 'transfer', x: 660, y: 323, dx: 12,  dy: 13,  anchor: 'end',    lines: ['M1', 'M12'] },
+        { id: 'renminbeilu',  name: '人民北路',     kind: 'transfer', x: 656, y: 285, dx: -12, dy: -4,  anchor: 'end',    lines: ['M1', 'M6'] },
+        { id: 'wenshuyuan',   name: '文殊院',       kind: 'transfer', x: 656, y: 323, dx: -10, dy: 14,  anchor: 'end',    lines: ['M1', 'M12'] },
         { id: 'luomashi',     name: '骡马市',       kind: 'transfer', x: 660, y: 360, dx: -12, dy: -8,  anchor: 'end',    lines: ['M1', 'M4', 'E10', 'E18'], note: '中心城区四线核心换乘枢纽，汇聚 M1/M4 市区普线与 E10/E18 两大空港市域快线' },
-        { id: 'tianfusq',     name: '天府广场',     kind: 'transfer', x: 660, y: 410, dx: 12,  dy: -7,  anchor: 'start',  lines: ['M1', 'M2'], note: '成都城市几何中心，M1 南北轴与 M2 东西轴十字交汇核心换乘站' },
+        { id: 'tianfusq',     name: '天府广场',     kind: 'transfer', x: 656, y: 410, dx: 16,  dy: -7,  anchor: 'start',  lines: ['M1', 'M2'], note: '成都城市几何中心，M1 南北轴与 M2 东西轴十字交汇核心换乘站' },
         { id: 'renminpark',   name: '人民公园',     kind: 'transfer', x: 610, y: 410, dx: -9,  dy: -9,  anchor: 'end',    lines: ['M2', 'E10', 'E17'] },
-        { id: 'huaxiba',      name: '华西坝',       kind: 'transfer', x: 660, y: 460, dx: 12,  dy: -7,  anchor: 'start',  lines: ['M1', 'M16', 'E13'], note: 'M16 益州线北端起点，与 M1 天府南北线、E13 滨江快线三线换乘' },
+        { id: 'huaxiba',      name: '华西坝',       kind: 'transfer', x: 656, y: 460, dx: 16,  dy: -7,  anchor: 'start',  lines: ['M1', 'M16', 'E13'], note: 'M16 益州线北端起点，与 M1 天府南北线、E13 滨江快线三线换乘' },
         { id: 'stadium',      name: '省体育馆',     kind: 'transfer', x: 660, y: 510, dx: 12,  dy: -7,  anchor: 'start',  lines: ['M1', 'M3', 'E18'], note: '一环南段三线换乘核心，连接 M1、M3 市区干线与 E18 空港快线' },
-        { id: 'yiguanmiao',   name: '衣冠庙',       kind: 'transfer', x: 610, y: 510, dx: 0,   dy: 17,  anchor: 'middle', lines: ['M3', 'M16'] },
+        { id: 'yiguanmiao',   name: '衣冠庙',       kind: 'transfer', x: 606, y: 510, dx: 0,   dy: 17,  anchor: 'middle', lines: ['M3', 'M16'] },
         { id: 'nijiaqiao',    name: '倪家桥',       kind: 'transfer', x: 660, y: 555, dx: 12,  dy: -6,  anchor: 'start',  lines: ['M1', 'M8', 'E18'] },
         { id: 'xibeiqiao',    name: '西北桥',       kind: 'transfer', x: 530, y: 285, dx: 9,   dy: -7,  anchor: 'start',  lines: ['M5', 'M6'] },
         { id: 'zhongyida',    name: '中医大省医院', kind: 'transfer', x: 530, y: 360, dx: -11, dy: -8,  anchor: 'end',    lines: ['M2', 'M4', 'M5'] },
@@ -7634,11 +7710,11 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'qingyanggong', name: '青羊宫',       kind: 'transfer', x: 530, y: 460, dx: -11, dy: -6,  anchor: 'end',    lines: ['M5', 'E13'] },
         { id: 'gaoshengqiao', name: '高升桥',       kind: 'transfer', x: 530, y: 510, dx: -11, dy: -6,  anchor: 'end',    lines: ['M3', 'M5', 'E10'] },
         { id: 'jiuxingave',   name: '九兴大道',     kind: 'transfer', x: 530, y: 555, dx: 10,  dy: -7,  anchor: 'start',  lines: ['M5', 'M8'] },
-        { id: 'hongpailou',   name: '红牌楼',       kind: 'transfer', x: 470, y: 550, dx: 4,   dy: 18,  anchor: 'start',    lines: ['M3', 'E10'], extraLines: ['CO', 'CY', 'CK'], rail: '国铁·红牌楼站', note: '西南进城走廊 M3 与 E10 换乘站，并在国铁环射网（走廊四）衔接 CY 南弧与 CK 西南三角线交接的红牌楼站' },
+        { id: 'hongpailou',   name: '红牌楼',       kind: 'transfer', x: 464, y: 550.5, dx: 4,   dy: 18,  anchor: 'start',    lines: ['M3', 'E10'], note: '西南进城走廊 M3 与 E10 换乘站，不与国铁市域线换乘（国铁·红牌楼站请至太平园站换乘）' },
         { id: 'liangjiaxiang', name: '梁家巷',      kind: 'transfer', x: 710, y: 285, dx: -7,  dy: 15,  anchor: 'end',    lines: ['M6', 'E10'] },
         { id: 'qianfeng',     name: '前锋路',       kind: 'transfer', x: 735, y: 285, dx: 9,   dy: -8,  anchor: 'start',  lines: ['M3', 'M6'] },
         { id: 'lijiatuo',     name: '李家沱',       kind: 'transfer', x: 759, y: 303, dx: 11,  dy: -5,  anchor: 'start',  lines: ['M3', 'M23', 'E17'] },
-        { id: 'mengzhuiwan',  name: '猛追湾',       kind: 'transfer', x: 763, y: 323, dx: -10, dy: 15,  anchor: 'end',  lines: ['M12', 'M23'] },
+        { id: 'mengzhuiwan',  name: '猛追湾',       kind: 'transfer', x: 764, y: 323, dx: -10, dy: 15,  anchor: 'end',  lines: ['M12', 'M23'] },
         { id: 'jianshebei',   name: '建设北路',     kind: 'transfer', x: 810, y: 303, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M6', 'E17'] },
         { id: 'xinhonglu',    name: '新鸿路',       kind: 'transfer', x: 810, y: 323, dx: -8,  dy: 14,  anchor: 'end',    lines: ['M6', 'M12'] },
         { id: 'shier',        name: '市二医院',     kind: 'transfer', x: 760, y: 360, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M4', 'M23'] },
@@ -7662,7 +7738,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'jinfu',        name: '金府',       kind: 'transfer', x: 430, y: 210, dx: 8,   dy: 14,  anchor: 'start',  lines: ['M6', 'M27'] },
         { id: 'yingbin',      name: '迎宾大道',   kind: 'transfer', x: 318, y: 265, dx: 8,   dy: -7,  anchor: 'start',  lines: ['M2', 'M12'] },
         { id: 'jinniupark',   name: '金牛公园',   kind: 'transfer', x: 375, y: 265, dx: 2,   dy: 19,  anchor: 'start',  lines: ['M12', 'M27'] },
-        { id: 'yangxi',       name: '羊犀立交',   kind: 'transfer', x: 347, y: 294, dx: 13,  dy: 10,   anchor: 'start',  lines: ['M2', 'M27'] },
+        { id: 'yangxi',       name: '羊犀立交',   kind: 'transfer', x: 346.5, y: 293.5, dx: 13,  dy: 10,   anchor: 'start',  lines: ['M2', 'M27'] },
         { id: 'huangtianba',  name: '黄田坝',     kind: 'transfer', x: 284, y: 315, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M9', 'M27'], note: 'M9 北端起点，与 M27 换乘' },
         { id: 'laijiadian',   name: '赖家店',     kind: 'transfer', x: 715, y: 195, dx: 15,  dy: 13,  anchor: 'start',  lines: ['M3', 'M27', 'E10'] },
 
@@ -7674,7 +7750,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'wuqingnan',    name: '武青南路',       kind: 'transfer', x: 352, y: 547, dx: -11, dy: 4,   anchor: 'end',    lines: ['M3', 'M9'] },
         { id: 'huaxing',      name: '华兴',           kind: 'transfer', x: 405, y: 600, dx: -11, dy: 4,   anchor: 'end',    lines: ['M9', 'E10'] },
         { id: 'sanyuan',      name: '三元',           kind: 'transfer', x: 445, y: 640, dx: -11, dy: 4,   anchor: 'end',    lines: ['M8', 'M9'] },
-        { id: 'shuangliu_t2', name: '双流机场2航站楼', kind: 'transfer', isAirport: true, x: 335, y: 670, dx: -20, dy: -6,  anchor: 'end',    lines: ['E10', 'E19', 'M30'], note: '成都双流国际机场 T2 轨道枢纽，E19 由此直达天府国际机场实现双港极速直连，并换乘 E10 与 M30' },
+        { id: 'shuangliu_t2', name: '双流机场2航站楼', kind: 'transfer', isAirport: true, x: 335, y: 670, dx: -20, dy: -6,  anchor: 'end',    lines: ['E10', 'E19', 'M30'], outTransfer: 'E10（双流机场2航站楼）↔ E19 / M30（双流机场2航站楼东）出闸换乘（30 分钟内连续计费）', osiDy: 6, note: '成都双流国际机场 T2 轨道枢纽：E19 与 M30 于双流机场2航站楼东站站内换乘，与 E10 双流机场2航站楼站实行出闸换乘（经高铁双流机场站地下通道，30 分钟内连续计费）' },
         { id: 'shuangliu_w',  name: '双流西站',       kind: 'transfer', x: 260, y: 745, dx: -11, dy: -6,  anchor: 'end',    lines: ['M3', 'E10'] },
         { id: 'zhujianglu',   name: '珠江路',         kind: 'transfer', x: 445, y: 670, dx: -10, dy: -6,  anchor: 'end',    lines: ['M8', 'M30'] },
         { id: 'longgang',     name: '龙港',           kind: 'transfer', x: 400, y: 715, dx: -11, dy: 4,   anchor: 'end',    lines: ['M8', 'E19'] },
@@ -7685,16 +7761,16 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'yizhoudadao',  name: '益州大道',   kind: 'transfer', x: 595, y: 652, dx: -8,  dy: 15,  anchor: 'end',    lines: ['M16', 'M30'] },
         { id: 'xindao',       name: '心岛',       kind: 'transfer', x: 737, y: 672, dx: 9,   dy: 14,  anchor: 'start',    lines: ['M9', 'M23'] },
         { id: 'fuhuayuan',    name: '孵化园',     kind: 'transfer', x: 660, y: 672, dx: 12,  dy: 13,  anchor: 'start',  lines: ['M1', 'M9', 'E18'] },
-        { id: 'fuchengqiao',  name: '府城桥',     kind: 'transfer', x: 764, y: 652, dx: 9,   dy: -6,  anchor: 'start',  lines: ['M23', 'M30'] },
+        { id: 'fuchengqiao',  name: '府城桥',     kind: 'transfer', x: 757, y: 652, dx: 9,   dy: -6,  anchor: 'start',  lines: ['M23', 'M30'] },
         { id: 'jinshilu',     name: '金石路',     kind: 'transfer', x: 810, y: 652, dx: 9,   dy: -6,  anchor: 'start',  lines: ['M6', 'M30'] },
         { id: 'jr_east',      name: '金融城东',   kind: 'transfer', x: 810, y: 672, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M6', 'M9'] },
         { id: 'jiaozi',       name: '娇子立交',   kind: 'transfer', x: 960, y: 595, dx: 12,  dy: -6,  anchor: 'start',  lines: ['M30', 'E13'] },
         { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1070, y: 595, dx: 9,  dy: -6,  anchor: 'start',  lines: ['M2', 'M30'] },
-        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1130, y: 625, dx: -10, dy: 17, anchor: 'end', lines: ['M2', 'M30'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 20 }, note: 'M2 与 M30 换乘站，并可出站换乘国铁成都龙泉驿站' },
-        { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 978, y: 613, dx: 9,   dy: -4,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
+        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1130, y: 625, dx: -10, dy: 17, anchor: 'end', lines: ['M2', 'M30'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 20 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出闸换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiDy: 41, note: 'M2 龙泉驿火车站与 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
+        { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 978.5, y: 613.5, dx: 9,   dy: -4,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
         { id: 'century',      name: '世纪城',     kind: 'transfer', x: 660, y: 745, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'] },
         { id: 'yixinhu',      name: '怡心湖',     kind: 'transfer', x: 530, y: 775, dx: -11, dy: -7,  anchor: 'end',    lines: ['M5', 'E19'] },
-        { id: 'tf_cbd',       name: '天府商务区', kind: 'transfer', x: 660, y: 775, dx: 12,  dy: -7,  anchor: 'start',  lines: ['M1', 'E19'] },
+        { id: 'tf_cbd',       name: '天府商务区', kind: 'transfer', x: 656, y: 775, dx: 16,  dy: -7,  anchor: 'start',  lines: ['M1', 'E19'] },
         { id: 'guangfu',      name: '广福',       kind: 'transfer', x: 656, y: 795, dx: -10, dy: -3,  anchor: 'end',      lines: ['M1'], note: 'M1 主线（往科学城）与五根松支线分岔站' },
         { id: 'xibocheng',    name: '西博城',     kind: 'transfer', x: 660, y: 815, dx: -12, dy: -2,  anchor: 'end',    lines: ['M1', 'M6', 'E18'], note: '天府新区南部三线枢纽，M1、E18 南北普快并行通道在此换乘 M6 望丛天府线' },
         { id: 'huilong',      name: '回龙',       kind: 'transfer', x: 530, y: 860, dx: 11,  dy: 14,  anchor: 'start',  lines: ['M5', 'M6'], note: 'M5 大丰剑南线与 M6 望丛天府线南段核心换乘站' }
@@ -7726,26 +7802,26 @@ body[data-view="map"] .brand small::after{content:""}
           // 在安靖以西接回犀浦方向原线位，保留成都西至犀浦联络线。
           // 出安靖后先与 CO 贴合并行，再离开环线经 CO 三角线（smoothCurves ①）引至犀浦。
           // 走廊四示意图（views/corridors.js 的 c4）按同样的拓扑手绘，改动时两处一起核对。
-          northPath: 'M 660 236 H 596 A 32 32 0 0 1 564 204 V 161 A 28 28 0 0 0 536 133 H 375.69 Q 365.69 133 357.69 141 L 314.69 184 Q 306.69 192 295 192 H 268 Q 257 192 249 184 L 230 165 L 125 60 H 66',
+          northPath: 'M 660 236 H 596 A 32 32 0 0 1 564 204 V 161 A 28 28 0 0 0 536 133 H 375.69 Q 365.69 133 357.69 141 L 314.69 184 Q 306.69 192 295 192 H 268 Q 257 192 249 184 L 230 165 L 125 60 H 70',
           paths: [
             // 彭州支线：自郫县西(178,113)向北拉升后折东北45°至彭州
-            [[178, 113], [178, 10], [236, -48]],
+            [[178, 113], [178, 10], [233, -45]],
             // 离堆公园支线：聚源以西主线直行至青城山，离堆支线向西北分出
-            [[125, 60], [61, -4]]
+            [[125, 60], [65, 0]]
           ],
           endBadges: [
-            { x: 48,  y: 60,  label: '青城山', ldx: 0, ldy: -19, lanchor: 'middle' },
-            { x: 250, y: -62, label: '彭州（彭州支线）', ldx: 18,  ldy: 4,  lanchor: 'start' },
-            { x: 48,  y: -17, label: '离堆公园（离堆支线）', ldx: 18, ldy: 4, lanchor: 'start' }
+            { x: 46,  y: 60,  tx: 70,  ty: 60,  label: '青城山', ldx: 0, ldy: -19, lanchor: 'middle' },
+            { x: 250, y: -62, tx: 233, ty: -45, label: '彭州（彭州支线）', ldx: 18,  ldy: 4,  lanchor: 'start' },
+            { x: 48,  y: -17, tx: 65,  ty: 0,   label: '离堆公园（离堆支线）', ldx: 18, ldy: 4, lanchor: 'start' }
           ]
         },
         {
           code: 'CY', isRail: true, width: 4.8,
           paths: [
             // 主线：CY 三角接入点南移至 y=492，经崇州(144,542)西南45°至邛崃/蒲江/雅安
-            [[214, 492], [194, 492], [82, 604]],
+            [[214, 492], [194, 492], [85, 601]],
             // 崇州支线：自崇州(144,542)向西再折西北45°至元通
-            [[144, 542], [86, 542], [56, 512]]
+            [[144, 542], [86, 542], [60, 516]]
           ],
           smoothCurves: [
             // ② CY-CO 成都西站南咽喉对称平滑三角道岔：北弧平滑切入成都西站南侧 (266,444) 北上 CG/成都站；南弧对称平滑切入 CO (266,534) 顺接西南斜切边
@@ -7753,24 +7829,24 @@ body[data-view="map"] .brand small::after{content:""}
             'M 214 492 Q 266 492 266 534'
           ],
           endBadges: [
-            { x: 68, y: 618, label: '邛崃 / 蒲江 / 雅安', ldx: 0,   ldy: 22,  lanchor: 'middle' },
-            { x: 44, y: 500, label: '元通（崇州支线）',   ldx: -20, ldy: -18, lanchor: 'start' }
+            { x: 68, y: 618, tx: 85, ty: 601, label: '邛崃 / 蒲江 / 雅安', ldx: 0,   ldy: 22,  lanchor: 'middle' },
+            { x: 43, y: 499, tx: 60, ty: 516, label: '元通（崇州支线）',   ldx: -20, ldy: -18, lanchor: 'start' }
           ]
         },
         {
           code: 'CK', isRail: true, width: 4.8,
           paths: [
             // 自成都南站国铁下区 (660,635) 先水平平行向西 137px，越过中心密集区后于 (523,635) 再向西南 45° 直奔双流南 (383,775) -> 眉山 -> 夹江（乐山北） -> 峨眉！
-            [[660, 635], [523, 635], [383, 775], [288, 870]]
+            [[660, 635], [523, 635], [383, 775], [291, 867]]
           ],
-          endBadges: [{ x: 274, y: 884, label: '峨眉', ldx: -18, ldy: 4, lanchor: 'end' }]
+          endBadges: [{ x: 274, y: 884, tx: 291, ty: 867, label: '峨眉', ldx: -18, ldy: 4, lanchor: 'end' }]
         },
         {
           code: 'CQ', isRail: true, width: 4.8,
           // 青白江位于成都站正北，CQ 在过站后再与 S11 交叉。
-          northPath: 'M 660 228 H 596 A 24 24 0 0 1 572 204 V 28 A 48 48 0 0 1 620 -20 H 935',
+          northPath: 'M 660 228 H 596 A 24 24 0 0 1 572 204 V 28 A 48 48 0 0 1 620 -20 H 932',
           paths: [],
-          endBadges: [{ x: 956, y: -20, label: '金堂', ldx: 18, ldy: 4, lanchor: 'start' }]
+          endBadges: [{ x: 956, y: -20, tx: 932, ty: -20, label: '金堂', ldx: 18, ldy: 4, lanchor: 'start' }]
         },
 
         // [M 市区普线 · 14条]
@@ -7785,7 +7861,7 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'M9', width: 4.2,
           paths: [
             // 黄田坝 -> 沿 x=284 穿过成都西站右区 -> 培风 (309,460) -> 机投桥 (309,490) -> 武青南路 -> 华兴 -> 三元 -> 锦城大道(y=672) -> 孵化园 -> 心岛 -> 金融城东 -> 三圣乡(终点，换乘 E13)
-            [[284, 315], [284, 435], [309, 460], [309, 504], [477, 672], [920, 672], [978, 614]]
+            [[284, 315], [284, 435], [309, 460], [309, 504], [477, 672], [920, 672], [978.5, 613.5]]
           ],
           endBadges: [
             { x: 284, y: 297 }
@@ -7795,14 +7871,14 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'M1', width: 4.3,
           paths: [
             // 垂直中轴左偏 -4px，与 E18 保持 8px 平行间距；主线南下拉长至科学城
-            [[656, 195], [656, 958]],
+            [[656, 195], [656, 955]],
             // 五根松支线（短支）：广福（西博城以北）向东跨过 E18 后转向正南，止于 E19 斜段之前
-            [[656, 795], [694, 795], [694, 806]]
+            [[656, 795], [694, 795], [694, 804]]
           ],
           endBadges: [
             { x: 630, y: 176 },
-            { x: 656, y: 977, label: '科学城', ldx: 17, ldy: 4, lanchor: 'start' },
-            { x: 694, y: 821, label: '五根松', ldx: 15, ldy: 4, lanchor: 'start' }
+            { x: 656, y: 977, tx: 656, ty: 955, label: '科学城', ldx: 17, ldy: 4, lanchor: 'start' },
+            { x: 694, y: 826, tx: 694, ty: 804, label: '五根松', ldx: 15, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -7811,48 +7887,48 @@ body[data-view="map"] .brand small::after{content:""}
             // 犀浦(226,165 与CG平行错开8.5px) -> 迎宾大道(M12) -> 羊犀立交(M27) -> 一品天下 -> 中医大 -> 人民公园 -> 天府广场 -> 春熙路 -> 牛王庙 -> 东大路 -> 成都东客站 -> 南下惠王陵(M30) -> 东行龙泉驿火车站(M30) -> 龙泉驿
             [[222, 169], [378, 325], [440, 325], [475, 360], [530, 360], [580, 410], [760, 410], [805, 455], [1050, 455], [1070, 475], [1070, 610], [1085, 625], [1180, 625], [1210, 655]]
           ],
-          endBadges: [{ x: 1226, y: 670, label: '龙泉驿', ldx: 16, ldy: 4, lanchor: 'start' }]
+          endBadges: [{ x: 1226, y: 670, tx: 1210, ty: 655, label: '龙泉驿', ldx: 16, ldy: 4, lanchor: 'start' }]
         },
         {
           code: 'M3', width: 4.2,
           paths: [
             // 北段 x=720(距E10 10px)，春熙路段 x=756(距M23 8px)，红牌楼-太平园段 y=547(距E10 7px)
-            [[768, 95], [720, 143], [720, 270], [756, 306], [756, 460], [706, 510], [510, 510], [473, 547], [352, 547], [260, 639], [260, 745]]
+            [[766, 97], [720, 143], [720, 270], [756, 306], [756, 460], [706, 510], [510, 510], [473, 547], [352, 547], [260, 639], [260, 745]]
           ],
           endBadges: [
-            { x: 782, y: 82, label: '成都医学院', ldx: -17, ldy: 4, lanchor: 'end' },
+            { x: 782, y: 82, tx: 766, ty: 97, label: '成都医学院', ldx: -17, ldy: 4, lanchor: 'end' },
             { x: 260, y: 768 }
           ]
         },
         {
           code: 'M4', width: 4.2,
           paths: [
-            [[110, 410], [480, 410], [530, 360], [1075, 360]]
+            [[112, 410], [480, 410], [530, 360], [1075, 360]]
           ],
           endBadges: [
-            { x: 90, y: 410, label: '万盛', ldx: -16, ldy: 4, lanchor: 'end' },
-            { x: 1096, y: 360, label: '西河', ldx: 16, ldy: 4, lanchor: 'start' }
+            { x: 90, y: 410, tx: 112, ty: 410, label: '万盛', ldx: -16, ldy: 4, lanchor: 'end' },
+            { x: 1096, y: 360, tx: 1075, ty: 360, label: '西河', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
         },
         {
           code: 'M5', width: 4.2,
           paths: [
-            [[530, 95], [530, 860], [475, 915]]
+            [[530, 98], [530, 860], [475, 915]]
           ],
           endBadges: [
-            { x: 530, y: 76, label: '华桂路', ldx: 0, ldy: -16, lanchor: 'middle' },
-            { x: 460, y: 930, label: '天府国际生物城(南延)', ldx: 0, ldy: 22, lanchor: 'middle' }
+            { x: 530, y: 76, tx: 530, ty: 98, label: '华桂路', ldx: 0, ldy: -16, lanchor: 'middle' },
+            { x: 460, y: 930, tx: 475, ty: 915, label: '天府国际生物城(南延)', ldx: 0, ldy: 22, lanchor: 'middle' }
           ]
         },
         {
           code: 'M6', width: 4.2,
           paths: [
             // 往望丛祠方向东西向穿过犀浦站，再折向西北，沿 y=x-32 与 M12 并行。
-            [[125, 93], [197, 165], [292, 165], [337, 210], [430, 210], [505, 285], [800, 285], [810, 295], [810, 745], [740, 815], [660, 815], [615, 860], [450, 860]]
+            [[128, 96], [197, 165], [292, 165], [337, 210], [430, 210], [505, 285], [800, 285], [810, 295], [810, 745], [740, 815], [660, 815], [615, 860], [450, 860]]
           ],
           endBadges: [
-            { x: 112, y: 80, label: '望丛祠', ldx: -16, ldy: 11, lanchor: 'end' },
-            { x: 428, y: 860, label: '兰家沟', ldx: -16, ldy: 4, lanchor: 'end' }
+            { x: 112, y: 80, tx: 128, ty: 96, label: '望丛祠', ldx: -16, ldy: 11, lanchor: 'end' },
+            { x: 428, y: 860, tx: 450, ty: 860, label: '兰家沟', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
         {
@@ -7862,7 +7938,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[1030, 200], [930, 300], [855, 300], [845, 310], [845, 520], [810, 555], [530, 555], [445, 640], [445, 670], [400, 715]]
           ],
           endBadges: [
-            { x: 1046, y: 184, label: '桂龙路', ldx: 16, ldy: 4, lanchor: 'start' },
+            { x: 1046, y: 184, tx: 1030, ty: 200, label: '桂龙路', ldx: 16, ldy: 4, lanchor: 'start' },
             { x: 384, y: 734, label: '龙港', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
@@ -7870,41 +7946,41 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'M12', width: 4.0,
           paths: [
             // 普安(西北) -> 45° 东南斜下 -> 迎宾大道(M2) -> 金牛公园(M27) -> 茶店子(M7) -> 花牌坊(M5) -> y=323 经西大街/文殊院/猛追湾/新鸿路/杉板桥 -> 双店路(M7) -> 舜和家园
-            [[132, 123], [274, 265], [415, 265], [440, 290], [455, 290], [488, 323], [870, 323], [882, 335], [1015, 335]]
+            [[135, 126], [274, 265], [415, 265], [440, 290], [455, 290], [488, 323], [870, 323], [882, 335], [1015, 335]]
           ],
           endBadges: [
-            { x: 119, y: 110, label: '普安', ldx: -16, ldy: 4, lanchor: 'end' },
-            { x: 1036, y: 335, label: '舜和家园', ldx: 16, ldy: 4, lanchor: 'start' }
+            { x: 119, y: 110, tx: 135, ty: 126, label: '普安', ldx: -16, ldy: 4, lanchor: 'end' },
+            { x: 1036, y: 335, tx: 1015, ty: 335, label: '舜和家园', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
         },
         {
           code: 'M16', width: 4.2,
           paths: [
             // 起点华西坝 -> 衣冠庙 -> 永丰 -> 益州大道 -> 天府一街(y=705)以南 x=591 与 M23(x=599) 保持 8px 共轨并行 -> 红莲(直通S5)
-            [[660, 460], [595, 525], [595, 701], [591, 705], [591, 775]]
+            [[656, 460], [595, 521], [595, 701], [591, 705], [591, 775]]
           ],
           endBadges: [
-            { x: 626, y: 492 }
+            { x: 626, y: 490 }
           ]
         },
         {
           code: 'M23', width: 4.2,
           paths: [
             // 新都 -> 府青路 -> 市二医院/春熙路/新南门(x=764 距M3 8px) -> 三瓦窑 -> 府城桥 -> 天府一街以南 x=599 与 M16 共轨 -> 红莲
-            [[830, 95], [830, 230], [764, 296], [764, 645], [704, 705], [599, 705], [599, 775]]
+            [[830, 98], [830, 230], [764, 296], [764, 645], [704, 705], [599, 705], [599, 775]]
           ],
           endBadges: [
-            { x: 830, y: 76, label: '新都', ldx: 16, ldy: 4, lanchor: 'start' }
+            { x: 830, y: 76, tx: 830, ty: 98, label: '新都', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
         },
         {
           code: 'M27', width: 4.0,
           paths: [
-            [[765, 155], [725, 195], [530, 195], [515, 210], [430, 210], [325, 315], [200, 315]]
+            [[765, 155], [725, 195], [530, 195], [515, 210], [430, 210], [325, 315], [203, 315]]
           ],
           endBadges: [
-            { x: 782, y: 140, label: '石佛', ldx: 16, ldy: 4, lanchor: 'start' },
-            { x: 181, y: 315, label: '蜀鑫路(西延)', ldx: 0, ldy: -16, lanchor: 'middle' }
+            { x: 782, y: 140, tx: 765, ty: 155, label: '石佛', ldx: 16, ldy: 4, lanchor: 'start' },
+            { x: 181, y: 315, tx: 203, ty: 315, label: '蜀鑫路(西延)', ldx: 0, ldy: -16, lanchor: 'middle' }
           ]
         },
         {
@@ -7914,7 +7990,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[335, 670], [462, 670], [480, 652], [848, 652], [905, 595], [1100, 595], [1150, 645]]
           ],
           endBadges: [
-            { x: 1164, y: 659 }
+            { x: 1168, y: 663, tx: 1150, ty: 645, label: '龙泉驿火车站南', ldx: 0, ldy: 22, lanchor: 'middle' }
           ]
         },
 
@@ -7923,21 +7999,21 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'E10', width: 4.3,
           paths: [
             // 白莲池 -> 赖家店/驷马桥/前锋路(x=710 距M3 10px) -> 45°直穿骡马市/人民公园(零重合M4/E17) -> 红牌楼/太平园(y=554 距M3 7px) -> 华兴 -> 双流机场T2 -> 双流西站 -> 新平
-            [[710, 155], [710, 310], [610, 410], [610, 430], [486, 554], [440, 554], [405, 589], [405, 600], [175, 830]]
+            [[710, 158], [710, 310], [610, 410], [610, 430], [486, 554], [440, 554], [405, 589], [405, 600], [175, 830]]
           ],
           endBadges: [
-            { x: 710, y: 136, label: '白莲池(北延)', ldx: 0, ldy: -16, lanchor: 'middle' },
-            { x: 160, y: 846, label: '新平', ldx: -16, ldy: 4, lanchor: 'end' }
+            { x: 710, y: 136, tx: 710, ty: 158, label: '白莲池(北延)', ldx: 0, ldy: -16, lanchor: 'middle' },
+            { x: 160, y: 846, tx: 175, ty: 830, label: '新平', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
         {
           code: 'E13', width: 4.3,
           paths: [
             // 瓦窑滩 -> 培风 -> 东坡路 -> 青羊宫 -> 华西坝 -> 新南门 -> 45°直穿三官堂(零重合M6) -> 净居寺 -> 四川师大 -> 娇子立交 -> 龙安
-            [[182, 460], [760, 460], [815, 515], [845, 515], [875, 545], [910, 545], [1045, 680]]
+            [[184, 460], [760, 460], [815, 515], [845, 515], [875, 545], [910, 545], [1045, 680]]
           ],
           endBadges: [
-            { x: 162, y: 460, label: '瓦窑滩', ldx: -16, ldy: 4, lanchor: 'end' }
+            { x: 162, y: 460, tx: 184, ty: 460, label: '瓦窑滩', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
         {
@@ -7947,7 +8023,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[212, 535], [244, 535], [289, 490], [530, 490], [610, 410], [610, 315], [622, 303], [830, 303], [883, 250], [1045, 250]]
           ],
           endBadges: [
-            { x: 1066, y: 250, label: '高洪', ldx: 16, ldy: 4, lanchor: 'start' }
+            { x: 1066, y: 250, tx: 1045, ty: 250, label: '高洪', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -7957,7 +8033,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[664, 130], [636, 158], [636, 202], [664, 230], [664, 815], [714, 865], [785, 865], [870, 950], [1137, 950], [1177, 910], [1177, 740], [1315, 740]]
           ],
           endBadges: [
-            { x: 1336, y: 740, label: '简阳南站(东延)', ldx: 0, ldy: -16, lanchor: 'middle' }
+            { x: 1336, y: 740, tx: 1315, ty: 740, label: '简阳南站(东延)', ldx: 0, ldy: -16, lanchor: 'middle' }
           ]
         },
         {
@@ -7965,13 +8041,13 @@ body[data-view="map"] .brand small::after{content:""}
           paths: [
             // 金星 -> 凤溪河 -> 九江北 -> 双流机场T2 -> 龙港 -> 怡心湖 -> 红莲 -> 天府商务区 -> 天府站 -> 共轨 E18(全程等距偏移 8px)经福田、T3/T4、T1/T2 至天府机场北
             // 支一：金星 -> 天府站 -> 站后（东南）分叉 -> 向东至合江
-            [[155, 365], [155, 478], [212, 535], [212, 547], [380, 715], [415, 715], [475, 775], [703, 775], [785, 857], [797, 869], [858, 869]],
+            [[155, 368], [155, 478], [212, 535], [212, 547], [380, 715], [415, 715], [475, 775], [703, 775], [785, 857], [797, 869], [852, 869]],
             // 支二：天府站 -> 共轨 E18 经福田、T3/T4、T1/T2 至天府机场北
             [[785, 857], [870, 942], [1133, 942], [1169, 906], [1169, 770]]
           ],
           endBadges: [
-            { x: 155, y: 346, label: '金星', ldx: 0, ldy: -16, lanchor: 'middle' },
-            { x: 874, y: 869, label: '合江', ldx: 15, ldy: 4, lanchor: 'start' }
+            { x: 155, y: 346, tx: 155, ty: 368, label: '金星', ldx: 0, ldy: -16, lanchor: 'middle' },
+            { x: 874, y: 869, tx: 852, ty: 869, label: '合江', ldx: 15, ldy: 4, lanchor: 'start' }
           ]
         },
 
@@ -7980,10 +8056,10 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'S11', width: 4.6,
           paths: [
             // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线向北长驱直上德阳北站
-            [[656, 195], [656, 20], [726, -50], [726, -82]]
+            [[656, 195], [656, 20], [726, -50], [726, -74]]
           ],
           endBadges: [
-            { x: 726, y: -96, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
+            { x: 726, y: -96, tx: 726, ty: -74, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -7993,7 +8069,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[595, 775], [595, 925], [520, 1000], [330, 1000]]
           ],
           endBadges: [
-            { x: 308, y: 1000, label: '眉山东站', ldx: -17, ldy: 4, lanchor: 'end' }
+            { x: 308, y: 1000, tx: 330, ty: 1000, label: '眉山东站', ldx: -17, ldy: 4, lanchor: 'end' }
           ]
         },
         {
@@ -8009,7 +8085,7 @@ body[data-view="map"] .brand small::after{content:""}
             'M 1024 1008 Q 1024 958 1076 958'
           ],
           endBadges: [
-            { x: 1262, y: 1042, label: '资阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
+            { x: 1262, y: 1042, tx: 1240, ty: 1042, label: '资阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -8053,9 +8129,12 @@ body[data-view="map"] .brand small::after{content:""}
       var netmapZoomVal = document.getElementById('netmapZoomVal');
       var netmapInspector = document.getElementById('netmapInspector');
 
-      function buildRoundedSvgPath(pts, radius) {
+      function buildRoundedSvgPath(pts, radius, lineCode) {
         if (!pts || pts.length < 2) return '';
         var r = radius || 10;
+        var cornerNodes = lineCode ? MAP_NODES.filter(function (n) {
+          return n.lines.indexOf(lineCode) !== -1 || (n.extraLines && n.extraLines.indexOf(lineCode) !== -1);
+        }) : [];
         var d = 'M ' + pts[0][0] + ' ' + pts[0][1];
         for (var i = 1; i < pts.length - 1; i++) {
           var p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
@@ -8064,7 +8143,11 @@ body[data-view="map"] .brand small::after{content:""}
           var len1 = Math.hypot(v1x, v1y);
           var len2 = Math.hypot(v2x, v2y);
           if (len1 < 0.01 || len2 < 0.01) continue;
-          var rr = Math.min(r, len1 * 0.42, len2 * 0.42);
+          var localR = r;
+          if (cornerNodes.some(function (n) { return Math.hypot(n.x - p1[0], n.y - p1[1]) < 5.2; })) {
+            localR = Math.min(localR, 4);
+          }
+          var rr = Math.min(localR, len1 * 0.42, len2 * 0.42);
           var a1x = p1[0] + (v1x / len1) * rr;
           var a1y = p1[1] + (v1y / len1) * rr;
           var a2x = p1[0] + (v2x / len2) * rr;
@@ -8107,6 +8190,7 @@ body[data-view="map"] .brand small::after{content:""}
           return;
         }
         var railHtml = node.rail ? '<span class="hub-tab-rail">' + escapeHtml(node.rail) + '</span>' : '';
+        var osiHtml = node.outTransfer ? '<span class="station-osi-pill" title="' + escapeHtml(node.outTransfer) + '">出站换乘</span>' : '';
         var subHtml = (!node.rail && node.sub) ? '<span class="phase5-pill">' + escapeHtml(node.sub) + '</span>' : '';
         var chipsHtml = node.lines.concat(node.extraLines || []).map(function (code) {
           var l = LINE_MAP[code];
@@ -8124,7 +8208,7 @@ body[data-view="map"] .brand small::after{content:""}
         var noteHtml = node.note ? '<span style="font-size:11.5px; color:var(--text-muted); width:100%; text-align:right;">' + escapeHtml(node.note) + '</span>' : '';
         netmapInspector.innerHTML = (
           '<span class="netmap-inspector-title">' + escapeHtml(node.name) + '</span>' +
-          railHtml + subHtml +
+          railHtml + osiHtml + subHtml +
           '<div class="netmap-inspector-lines">' + chipsHtml + '</div>' +
           pidsBtnHtml +
           noteHtml
@@ -8162,7 +8246,7 @@ body[data-view="map"] .brand small::after{content:""}
           el.classList.toggle('is-dimmed', !!isDim);
         });
 
-        var badgeEls = netmapSvg.querySelectorAll('.netmap-end-badge');
+        var badgeEls = netmapSvg.querySelectorAll('.netmap-end-badge, .netmap-terminal-dot');
         badgeEls.forEach(function (el) {
           var code = el.getAttribute('data-map-line');
           var vis = isRouteVisibleInLayer(code, layer);
@@ -8222,7 +8306,7 @@ body[data-view="map"] .brand small::after{content:""}
         MAP_ROUTES.forEach(function (r) {
           var line = LINE_MAP[r.code];
           if (!line) return;
-          var dParts = r.paths.map(function (pts) { return buildRoundedSvgPath(pts, r.isRail ? 15 : 12); });
+          var dParts = r.paths.map(function (pts) { return buildRoundedSvgPath(pts, r.isRail ? 15 : 12, r.code); });
           if (r.northPath) dParts.unshift(r.northPath);
           if (r.smoothCurves && r.smoothCurves.length) {
             dParts = dParts.concat(r.smoothCurves);
@@ -8238,6 +8322,16 @@ body[data-view="map"] .brand small::after{content:""}
           routesHtml += '<g class="netmap-route" data-map-line="' + escapeHtml(r.code) + '"><title>' + escapeHtml(formatLineFullName(line) + ' · ' + line.route) + '</title>' + inner + '</g>';
 
           (r.endBadges || []).forEach(function (b) {
+            if (typeof b.tx === 'number' && typeof b.ty === 'number') {
+              badgesHtml += (
+                '<g class="netmap-terminal-dot" data-map-line="' + escapeHtml(r.code) + '" transform="translate(' + b.tx + ',' + b.ty + ')">' +
+                  '<title>' + escapeHtml((b.label || formatLineFullName(line)) + ' · ' + formatLineFullName(line) + '终点站（点击高亮全线）') + '</title>' +
+                  '<circle cx="0" cy="0" r="6.4" fill="var(--map-halo)" style="pointer-events:none;"/>' +
+                  '<circle class="netmap-node-terminal" cx="0" cy="0" r="4.6"/>' +
+                  '<circle cx="0" cy="0" r="1.9" fill="' + line.hex + '" style="pointer-events:none;"/>' +
+                '</g>'
+              );
+            }
             var endLabelHtml = b.label
               ? '<text class="netmap-end-name" x="' + (b.ldx || 0) + '" y="' + (b.ldy || 0) + '" text-anchor="' + (b.lanchor || 'start') + '">' + escapeHtml(b.label) + '</text>'
               : '';
@@ -8370,14 +8464,27 @@ body[data-view="map"] .brand small::after{content:""}
             labelHtml = '<text class="netmap-label" x="' + n.dx + '" y="' + n.dy + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.name) + '</text>';
           }
 
+          if (n.outTransfer) {
+            var osiR = n.lines.length >= 3 ? 9.4 : 7.8;
+            marker = (
+              '<circle class="netmap-node-hub-halo" cx="0" cy="0" r="' + (osiR + 2.2) + '"/>' +
+              '<circle class="netmap-node-osi" cx="0" cy="0" r="' + osiR + '"/>' +
+              marker
+            );
+            labelHtml += '<text class="netmap-label-osi" x="' + n.dx + '" y="' + (typeof n.osiDy === 'number' ? n.osiDy : (n.dy + 12)) + '" text-anchor="' + n.anchor + '">出站换乘</text>';
+          }
+
           if (n.railMark) {
             // 与枢纽同一视觉语言：连接桥 + 深色国铁站块（火车头图标），站名下方加注国铁站名
             var rm = n.railMark;
+            var rmBridge = n.outTransfer
+              ? '<line class="netmap-hub-bridge is-osi" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>'
+              : '<line class="netmap-hub-bridge" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>' +
+                '<line class="netmap-hub-bridge-core" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>';
             marker = (
               '<g class="netmap-hub-body">' +
                 '<rect x="' + (rm.x - 10) + '" y="' + (rm.y - 10) + '" width="20" height="20" rx="8" fill="var(--map-halo)"/>' +
-                '<line class="netmap-hub-bridge" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>' +
-                '<line class="netmap-hub-bridge-core" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>' +
+                rmBridge +
                 marker +
                 '<rect class="netmap-hub-railblock" x="' + (rm.x - 7.5) + '" y="' + (rm.y - 7.5) + '" width="15" height="15" rx="4.5"/>' +
                 '<g class="netmap-hub-glyph" transform="translate(' + rm.x + ',' + rm.y + ') scale(0.75)">' + MAP_RAIL_GLYPH + '</g>' +
@@ -8386,9 +8493,10 @@ body[data-view="map"] .brand small::after{content:""}
             labelHtml += '<text class="netmap-label-hub-rail" x="' + n.dx + '" y="' + (n.dy + 12) + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.rail) + '</text>';
           }
 
+          var allLines = n.lines.concat(n.extraLines || []);
           return (
             '<g class="netmap-node" data-node-id="' + escapeHtml(n.id) + '" transform="translate(' + n.x + ',' + n.y + ')">' +
-              '<title>' + escapeHtml(n.name + (n.rail ? '（' + n.rail + '）' : '') + (n.lines.length === 1 ? ' · 线路：' : ' · 换乘：') + n.lines.join(' / ')) + '</title>' +
+              '<title>' + escapeHtml(n.name + (n.rail ? '（' + n.rail + '）' : '') + (n.outTransfer ? ' · 出站换乘' : '') + (allLines.length === 1 ? ' · 线路：' : ' · 换乘：') + allLines.join(' / ')) + '</title>' +
               '<circle cx="0" cy="0" r="12" fill="transparent"/>' +
               marker +
               labelHtml +
@@ -8524,7 +8632,7 @@ body[data-view="map"] .brand small::after{content:""}
           note: '环线按外环方向编号；快车即在 CO 环线段运行的跨线车。',
           groups: [{ title: '', stations: [
             ['成都站', 1, 'oo', 'north'], ['安靖', 3, 'oo'], ['成都西', 5, 'oo', 'west'],
-            ['红牌楼', 7, 'o|'], ['成都南', 9, 'oo', 'south'], ['成都东', 12, 'oo', 'east']
+            ['红牌楼', 7, 'o|', 'taipingyuan'], ['成都南', 9, 'oo', 'south'], ['成都东', 12, 'oo', 'east']
           ] }]
         },
         {
@@ -8649,14 +8757,12 @@ body[data-view="map"] .brand small::after{content:""}
         STATION_NUMBERING.forEach(function (ln) {
           ln.groups.forEach(function (g) {
             g.stations.forEach(function (e) {
-              var keys = [stationNumberKey(e), normStationName(e[0])];
-              keys.forEach(function (k, idx) {
-                if (idx === 1 && keys[0] === k) return;
-                map[k] = map[k] || [];
-                if (!map[k].some(function (x) { return x.code === ln.code; })) {
-                  map[k].push({ code: ln.code, num: e[1] });
-                }
-              });
+              // 显式指定地图节点 id（如 CO-07 红牌楼 -> taipingyuan）时仅绑定该节点，避免误挂到同名地铁站
+              var k = stationNumberKey(e);
+              map[k] = map[k] || [];
+              if (!map[k].some(function (x) { return x.code === ln.code; })) {
+                map[k].push({ code: ln.code, num: e[1] });
+              }
             });
           });
         });
