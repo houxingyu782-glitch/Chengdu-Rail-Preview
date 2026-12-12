@@ -7674,7 +7674,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'north',       name: '火车北站',             rail: '国铁·成都站',          hubId: 'north',   kind: 'hub',      hubMarks: { rail: { x: 0, y: -8, w: 26, h: 27 }, metro: { x: 0, y: 16, w: 24, h: 15 } }, x: 660,  y: 244, dx: 18,  dy: -28, subDy: 13, anchor: 'start',  lines: ['M1', 'M7', 'E18', 'CO', 'CG', 'CQ'], note: '国铁成都站西端，CO、CG 与 CQ 一同出站向北转弯。三线并行一段后，CO 和 CG 向西折往安靖，CQ 继续北行再折向东往金堂。下方为地铁火车北站（M1 / M7 / E18）。' },
         { id: 'east',        name: '成都东客站',           rail: '国铁·成都东站',        hubId: 'east',    kind: 'hub',      hubMarks: { metro: { x: -20, y: 0, w: 17, h: 17 }, rail: { x: 20, y: 0, w: 22, h: 24 } },  x: 930,  y: 455, dx: 36,  dy: -18,  anchor: 'start',  lines: ['M2', 'M7', 'CO'], note: '左区地铁成都东客站（M2/M7），右区国铁成都东站（仅物理经过 CO 环线，CQ/CK 跨线经 CO 停靠）' },
         { id: 'south',       name: '火车南站',             rail: '国铁·成都南站',        hubId: 'south',   kind: 'hub',      hubMarks: { metro: { x: 0, y: -17.5, w: 24, h: 15 }, rail: { x: 0, y: 13, w: 26, h: 25 } }, x: 660,  y: 617.5, dx: 18,  dy: 1.5, subDy: 27.5, anchor: 'start',  lines: ['M1', 'M7', 'E18', 'CO', 'CK'], note: '上区地铁火车南站（M1/M7/E18），下区国铁成都南站（CO 与 CK 平行向西直出）' },
-        { id: 'west',        name: '成都西站',             rail: '国铁·成都西站',        hubId: 'west',    kind: 'hub',      hubMarks: { rail: { x: -9.5, y: 0, w: 18, h: 22 }, metro: { x: 9, y: 0, w: 16, h: 16 } }, x: 275,  y: 410, dx: -22, dy: -20, anchor: 'end',    lines: ['M4', 'M9', 'CO', 'CY'], note: '左区国铁成都西站（CO/CY，CY 经南咽喉平滑三角线双向接轨 CO），右区地铁（M4/M9 笔直贯通）' },
+        { id: 'west',        name: '成都西站',             rail: '国铁·成都西站',        hubId: 'west',    kind: 'hub',      hubMarks: { metro: { x: -9, y: 0, w: 16, h: 16 }, rail: { x: 9.5, y: 0, w: 18, h: 22 } }, x: 275,  y: 410, dx: -22, dy: -20, anchor: 'end',    lines: ['M4', 'M9', 'CO', 'CY'], note: '左区地铁（M4/M9 靠外侧贯通），右区国铁成都西站（CO/CY 靠城内侧，CY 经南咽喉对称平滑三角线双向接轨 CO）' },
         { id: 'xipu',        name: '犀浦站',               rail: '国铁·犀浦站 2F同台',   hubId: 'xipu',    kind: 'hub', minViewWidth: 440,      x: 226,  y: 165, dx: 14,  dy: -27, anchor: 'start',    lines: ['M2', 'M6', 'CG'], note: '高架 2F 地铁 M2 与国铁 CG 零距离同台换乘，地下换乘 M6' },
         { id: 'airport',     name: '天府机场1号2号航站楼', rail: '国铁高铁·天府机场站',  hubId: 'airport', kind: 'hub',      isAirport: true, hubMarks: { metro: { x: 0.5, y: 0, w: 43, h: 16 } }, x: 1181, y: 835, dx: 30,  dy: -4,  anchor: 'start',  lines: ['E18', 'E19', 'S3', 'S13'], note: '南北向机场中轴：1/2站台 E18·E19·S3 共轨同台；3/4站台 S13 独立岛式' },
 
@@ -7766,14 +7766,14 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'yingbin',      name: '迎宾大道',   kind: 'transfer', x: 318, y: 265, dx: 8,   dy: -7,  anchor: 'start',  lines: ['M2', 'M12'] },
         { id: 'jinniupark',   name: '金牛公园',   kind: 'transfer', x: 375, y: 265, dx: 2,   dy: 19,  anchor: 'start',  lines: ['M12', 'M27'] },
         { id: 'yangxi',       name: '羊犀立交',   kind: 'transfer', x: 346.5, y: 293.5, dx: 13,  dy: 10,   anchor: 'start',  lines: ['M2', 'M27'] },
-        { id: 'huangtianba',  name: '黄田坝',     kind: 'transfer', x: 284, y: 315, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M9', 'M27'], note: 'M9 北端起点，与 M27 换乘' },
+        { id: 'huangtianba',  name: '黄田坝',     kind: 'transfer', x: 266, y: 315, dx: -10, dy: 14,  anchor: 'end',    lines: ['M9', 'M27'], note: 'M9 北端起点，与 M27 换乘' },
         { id: 'laijiadian',   name: '赖家店',     kind: 'transfer', x: 715, y: 195, dx: 15,  dy: 13,  anchor: 'start',  lines: ['M3', 'M27', 'E10'] },
 
         // 城西 / 西南外围换乘站
         { id: 'fengxihe',     name: '凤溪河',         kind: 'transfer', x: 155, y: 410, dx: -11, dy: -7,  anchor: 'end',    lines: ['M4', 'E19'] },
         { id: 'jiujiangbei',  name: '九江北',         kind: 'transfer', x: 212, y: 535, dx: -11, dy: 4,   anchor: 'end',    lines: ['E17', 'E19'] },
         { id: 'jitouqiao',    name: '机投桥',         kind: 'transfer', x: 284,   y: 490,   dx: -2,  dy: 17,  anchor: 'middle', lines: ['M9', 'E17'] },
-        { id: 'peifeng',      name: '培风',           kind: 'transfer', x: 284,   y: 460,   dx: -10, dy: -6,  anchor: 'end',    lines: ['M9', 'E13'] },
+        { id: 'peifeng',      name: '培风',           kind: 'transfer', x: 266,   y: 460,   dx: -10, dy: -6,  anchor: 'end',    lines: ['M9', 'E13'] },
         { id: 'wuqingnan',    name: '武青南路',       kind: 'transfer', x: 341,   y: 547,   dx: -11, dy: 4,   anchor: 'end',    lines: ['M3', 'M9'] },
         { id: 'huaxing',      name: '华兴',           kind: 'transfer', x: 399.5, y: 605.5, dx: -11, dy: 4,   anchor: 'end',    lines: ['M9', 'E10'] },
         { id: 'sanyuan',      name: '三元',           kind: 'transfer', x: 439.5, y: 645.5, dx: -11, dy: 4,   anchor: 'end',    lines: ['M8', 'M9'] },
@@ -7812,13 +7812,13 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'CO', isRail: true, width: 5.2,
           // 成都站西端由南至北依次为 CO、CG、CQ。共用转弯圆心，轨距保持 8。
-          northPath: 'M 926 236 H 670 L 660 244 H 596 A 40 40 0 0 1 556 204 V 161 A 20 20 0 0 0 536 141 H 379 Q 369 141 361 149 L 274 236 Q 266 244 266 256 V 320',
+          northPath: 'M 926 236 H 670 L 660 244 H 596 A 40 40 0 0 1 556 204 V 161 A 20 20 0 0 0 536 141 H 379 Q 369 141 361 149 L 292 218 Q 284 226 284 238 V 320',
           paths: [
-            [[266, 320], [266, 426], [466, 626], [888, 626], [950, 564], [950, 260], [926, 236]]
+            [[284, 320], [284, 444], [466, 626], [888, 626], [950, 564], [950, 260], [926, 236]]
           ],
           smoothCurves: [
             // ① CG-CO 西北 C1 相切平滑三角道岔（不经安靖直抵犀浦）
-            'M 266 258 Q 266 201 242 177',
+            'M 284 268 Q 284 217 248 181',
             // ③ CK-CO 西南平滑三角道岔（位于 M5 左侧纯空白区，清晰无遮挡，自 CO (472,626) 平滑弯切入 CK (480,678) 往双流南，不经成都南！）
             'M 472 626 Q 500 626 500 648 Q 500 658 480 678'
           ],
@@ -7887,11 +7887,11 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M9', width: 4.2,
           paths: [
-            // 黄田坝 -> 沿 x=284 穿过成都西站右区 -> 培风 (284,460) -> 机投桥 (284,490) -> 武青南路 (341,547) -> 华兴 (399.5,605.5) -> 三元 (439.5,645.5) -> 锦城大道(y=672) -> 孵化园 -> 心岛 -> 金融城东 -> 三圣乡(终点，换乘 E13)
-            [[284, 315], [284, 490], [466, 672], [920, 672], [978.5, 613.5]]
+            // 黄田坝 -> 沿 x=266（环线外侧）穿过成都西站左区 -> 培风 (266,460) -> 机投桥 (284,490) -> 武青南路 (341,547) -> 华兴 (399.5,605.5) -> 三元 (439.5,645.5) -> 锦城大道(y=672) -> 孵化园 -> 心岛 -> 金融城东 -> 三圣乡(终点，换乘 E13)
+            [[266, 315], [266, 472], [466, 672], [920, 672], [978.5, 613.5]]
           ],
           endBadges: [
-            { x: 284, y: 297 }
+            { x: 266, y: 297 }
           ]
         },
         {
