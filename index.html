@@ -3350,7 +3350,7 @@
     .netmap-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 1440 / 1202;
+      aspect-ratio: 1440 / 1300;
       max-height: 860px;
       min-height: 480px;
       background-color: var(--map-bg);
@@ -4114,7 +4114,7 @@ body.wide #wide:after{content:"退出"}
 body.poster-mode .container{padding:20px}
 body.poster-mode .mast{position:static;margin-bottom:16px}
 body.poster-mode #netmapSection{height:auto;display:block}
-body.poster-mode #canvasBox{aspect-ratio:1440/1202}
+body.poster-mode #canvasBox{aspect-ratio:1440/1300}
 body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){display:none}
 @media(max-width:1050px){
  .mast{padding:0 16px}.utilities span,.mapActions span,.mapfoot small{display:none}
@@ -4149,7 +4149,7 @@ body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){
  body.wide #wide:after{font-size:11px}
 }
 @media(max-width:390px){#netmapLayerBtns button{padding-inline:4px}.mapbar{padding-inline:5px}.mapfoot>div{gap:9px}#nav button{font-size:12px}.mast{padding:0 11px}.mapActions button{padding:0 3px}}
-@media print{.mast{position:static}.container{padding:0}#indexPane,#nav,.utilities,.zoomDock,.mapbar{display:none}#netmapSection{height:auto;display:block}#canvasBox{aspect-ratio:1440/1202}body{overflow:visible!important}}
+@media print{.mast{position:static}.container{padding:0}#indexPane,#nav,.utilities,.zoomDock,.mapbar{display:none}#netmapSection{height:auto;display:block}#canvasBox{aspect-ratio:1440/1300}body{overflow:visible!important}}
 .corridor-head{flex-wrap:wrap;gap:6px}
 .corridor-tag{white-space:normal}
 .corridor-diagram-box{overflow-x:auto;scrollbar-width:thin}
@@ -4615,7 +4615,7 @@ body[data-view="map"] .brand small::after{content:""}
  </div></div>
  <div id="canvasBox">
  <div class="netmap-viewport" id="netmapViewport">
- <svg class="netmap-svg" id="netmapSvg" viewBox="0 -122 1440 1202" role="group" aria-label="成都都市圈换乘示意图"></svg>
+ <svg class="netmap-svg" id="netmapSvg" viewBox="0 -220 1440 1300" role="group" aria-label="成都都市圈换乘示意图"></svg>
  </div>
  <div id="netmapActivePill" class="netmap-active-pill"><span id="netmapActiveBadge"></span><button id="netmapOpenLightboxBtn"><span id="netmapActiveName"></span> ›</button><button id="netmapClearFocusBtn" aria-label="取消选中">×</button></div>
  <div id="pin"></div>
@@ -8084,11 +8084,11 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'S11', width: 4.6,
           paths: [
-            // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线北上，再折向西北经广汉三星堆直抵德阳北站
-            [[656, 195], [656, 36], [546, -74]]
+            // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线北上，折向西北经广汉三星堆后继续长距离正北直抵德阳北站
+            [[656, 195], [656, 36], [560, -60], [560, -172]]
           ],
           endBadges: [
-            { x: 530, y: -90, tx: 546, ty: -74, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
+            { x: 560, y: -194, tx: 560, ty: -172, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -8201,7 +8201,7 @@ body[data-view="map"] .brand small::after{content:""}
       function applyNetmapTransform() {
         var stage = document.getElementById('netmapStage');
         if (!stage) return;
-        var cx = 720, cy = 479;
+        var cx = 720, cy = 430;
         var z = netmapState.zoom;
         var tx = cx + netmapState.panX - cx * z;
         var ty = cy + netmapState.panY - cy * z;
@@ -8583,7 +8583,7 @@ body[data-view="map"] .brand small::after{content:""}
             var btn = e.target.closest('button[data-map-layer]');
             if (!btn) return;
             netmapState.layer = btn.getAttribute('data-map-layer');
-          netmapState.focusedLine=null;netmapState.selectedNodeId=null;find.value='';backToList();frameMap(720,479,1);
+          netmapState.focusedLine=null;netmapState.selectedNodeId=null;find.value='';backToList();frameMap(720,430,1);
             netmapLayerBtns.querySelectorAll('button').forEach(function (b) {
               b.classList.toggle('active', b === btn);
             });
@@ -8611,7 +8611,7 @@ body[data-view="map"] .brand small::after{content:""}
         function measure(){
           const [a,b]=[...points.values()];
           const r=netmapViewport.getBoundingClientRect();
-          const u=Math.max(1440/r.width,1202/r.height);
+          const u=Math.max(1440/r.width,1300/r.height);
           return {x:((b?(a.x+b.x)/2:a.x)-r.left-r.width/2)*u,y:((b?(a.y+b.y)/2:a.y)-r.top-r.height/2)*u,d:b?Math.hypot(a.x-b.x,a.y-b.y):0};
         }
         function begin(){ start=Object.assign(measure(),{z:netmapState.zoom,px:netmapState.panX,py:netmapState.panY}); }
@@ -8624,7 +8624,7 @@ body[data-view="map"] .brand small::after{content:""}
         }
         netmapZoomIn.onclick=()=>changeZoom(netmapState.zoom*1.28);
         netmapZoomOut.onclick=()=>changeZoom(netmapState.zoom/1.28);
-        netmapZoomReset.onclick=()=>frameMap(720,479,1);
+        netmapZoomReset.onclick=()=>frameMap(720,430,1);
         netmapViewport.addEventListener('pointerdown',e=>{
           if(e.button!==0)return;
           points.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -8652,7 +8652,7 @@ body[data-view="map"] .brand small::after{content:""}
         netmapViewport.addEventListener('wheel',e=>{
           if(document.body.classList.contains('poster-mode'))return;
           e.preventDefault();
-          const r=netmapViewport.getBoundingClientRect(),u=Math.max(1440/r.width,1202/r.height);
+          const r=netmapViewport.getBoundingClientRect(),u=Math.max(1440/r.width,1300/r.height);
           changeZoom(netmapState.zoom*Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0018),(e.clientX-r.left-r.width/2)*u,(e.clientY-r.top-r.height/2)*u);
         },{passive:false});
         netmapSvg.addEventListener('click', function (e) {
@@ -8983,7 +8983,7 @@ body[data-view="map"] .brand small::after{content:""}
         tab=t;find.value='';all('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));renderList();
       }
       function frameMap(x,y,z){
-        Object.assign(netmapState,{zoom:z,panX:(720-x)*z,panY:(479-y)*z});
+        Object.assign(netmapState,{zoom:z,panX:(720-x)*z,panY:(430-y)*z});
         applyNetmapTransform();
       }
       function allLayers(){
@@ -8994,7 +8994,7 @@ body[data-view="map"] .brand small::after{content:""}
       }
       function resetAll(){
         netmapState.focusedLine=null;netmapState.selectedNodeId=null;
-        allLayers();find.value='';backToList();frameMap(720,479,1);updateNetmapFocusUi();
+        allLayers();find.value='';backToList();frameMap(720,430,1);updateNetmapFocusUi();
         if(page==='map')setHash('page=map');
       }
       function lineRow(l){
@@ -9047,7 +9047,7 @@ body[data-view="map"] .brand small::after{content:""}
         netmapState.selectedNodeId=null;netmapState.focusedLine=c;updateNetmapFocusUi();
         const l=LINE_MAP[c],ns=MAP_NODES.filter(n=>codes(n).includes(c));
         const bbox=netmapSvg.querySelector('.netmap-route[data-map-line="'+c+'"]').getBBox();
-        const v=netmapViewport.getBoundingClientRect(),unit=Math.max(1440/v.width,1202/v.height);
+        const v=netmapViewport.getBoundingClientRect(),unit=Math.max(1440/v.width,1300/v.height);
         const z=Math.min(3.5,(v.width-64)*unit/(bbox.width+140),(v.height-120)*unit/(bbox.height+100));
         frameMap(bbox.x+bbox.width/2,bbox.y+bbox.height/2,Math.max(.8,z));
         el('indexTabs').hidden=true;
@@ -9060,7 +9060,7 @@ body[data-view="map"] .brand small::after{content:""}
         go('map');allLayers();netmapState.focusedLine=null;netmapState.selectedNodeId=n.id;
         expand(false);find.blur();updateNetmapFocusUi();
         const rect=netmapViewport.getBoundingClientRect();
-        const unit=Math.max(1440/rect.width,1202/rect.height);
+        const unit=Math.max(1440/rect.width,1300/rect.height);
         const maxZoom=n.minViewWidth ? rect.width*unit/n.minViewWidth : 5;
         frameMap(n.x,n.y,Math.min(5,maxZoom,Math.max(1.85,unit*1.65)));
         pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-reset aria-label="取消定位">×</button>';
@@ -9073,7 +9073,7 @@ body[data-view="map"] .brand small::after{content:""}
           refreshId=0;
           if(!netmapSvg.clientWidth)return;
           const z=lastZoom=netmapState.zoom;
-          const scale=z*Math.min(netmapSvg.clientWidth/1440,netmapSvg.clientHeight/1202);
+          const scale=z*Math.min(netmapSvg.clientWidth/1440,netmapSvg.clientHeight/1300);
           const focus=netmapState.focusedLine;
           netmapSvg.classList.toggle('smallMap',scale<.5);
           netmapSvg.classList.toggle('simpleMap',scale<.95 || !!focus || netmapState.layer!=='ALL');
