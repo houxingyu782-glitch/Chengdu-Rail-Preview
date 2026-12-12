@@ -3573,6 +3573,32 @@
       stroke: #fbbf24;
     }
 
+    .netmap-osi-link-group {
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .netmap-osi-link-group.is-dimmed {
+      opacity: 0.18;
+    }
+
+    .netmap-osi-link-halo {
+      stroke: var(--map-halo);
+      stroke-width: 5.8;
+      stroke-linecap: round;
+    }
+
+    .netmap-osi-link {
+      stroke: #d97706;
+      stroke-width: 2.4;
+      stroke-dasharray: 3.4 2.4;
+      stroke-linecap: butt;
+    }
+
+    body.dark-pids .netmap-osi-link {
+      stroke: #fbbf24;
+    }
+
     .netmap-hub-bridge-core {
       stroke: var(--map-node-fill);
       stroke-width: 3.4;
@@ -3602,8 +3628,8 @@
 
     .netmap-node:hover .netmap-hub-railblock,
     .netmap-node.is-selected .netmap-hub-railblock,
-    .netmap-node:hover .netmap-hub-bridge,
-    .netmap-node.is-selected .netmap-hub-bridge {
+    .netmap-node:hover .netmap-hub-bridge:not(.is-osi),
+    .netmap-node.is-selected .netmap-hub-bridge:not(.is-osi) {
       fill: #2563eb;
       stroke: #2563eb;
     }
@@ -7150,8 +7176,8 @@ body[data-view="map"] .brand small::after{content:""}
         '简州新城':           { name: '简州新城',                 kind: 'node',     lines: ['S13'], sub: 'S13 中间枢纽节点', note: 'S13 天府空港·龙泉线在简州新城片区的核心站点，承担龙安—天府机场北之间的城东空港快速通勤。' },
         '新都·春熙路':        { name: '新都 · 春熙路（M23 北段）', mapNodeId: 'chunxi', kind: 'transfer', lines: ['M23', 'M2', 'M3'], sub: 'M23 主城北段代表节点', note: 'M23 红星线自新都南下经春熙路（换乘 M2 / M3）、新南门至天府一街与 M16 共轨直通红莲及 S5 眉山线。' },
         '眉山东站':           { name: '眉山东站',                 kind: 'terminal', lines: ['S5'], sub: 'S5 眉山线南端终点', note: '成眉同城化市域铁路 S5 南端终点站（衔接国铁眉山东站），向北于红莲站跨线直通 M16 / M23 深入高新南及中心城区。' },
-        '红牌楼站(太平园)':   { mapNodeId: 'taipingyuan' },
-        '红牌楼站':           { mapNodeId: 'taipingyuan' },
+        '红牌楼站(太平园)':   { mapNodeId: 'hongpailou_rail' },
+        '红牌楼站':           { mapNodeId: 'hongpailou_rail' },
         '彭州':               { name: '彭州站',                   rail: '国铁·彭州站', kind: 'terminal', lines: ['CG'], sub: 'CG 彭州支线终点', note: 'CG 成灌线彭州支线北端终点站，自郫县西站分岔经新民场、三道堰直抵彭州，支持经 CO 跨线通达成都东/南/西站。' },
         '青城山':             { name: '青城山站',                 rail: '国铁·青城山站', kind: 'terminal', lines: ['CG'], sub: 'CG 主线终点（普通/快车）', note: 'CG 成灌线正线西北端终点站，经犀浦、郫县西、聚源、都江堰直达青城山景区，取消直达保留普通车与快车。' },
         '离堆公园':           { name: '离堆公园站',               rail: '国铁·离堆公园站', kind: 'terminal', lines: ['CG'], sub: 'CG 离堆支线终点', note: 'CG 成灌线离堆支线地下终点站，自聚源站分岔直入都江堰核心城区与灌县古城。' },
@@ -7685,7 +7711,8 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'sanwayao',     name: '三瓦窑',     kind: 'transfer', x: 764, y: 600, dx: 10,  dy: -9,  anchor: 'start',  lines: ['M7', 'M23'] },
         { id: 'shenxianshu',  name: '神仙树',     kind: 'transfer', x: 530, y: 600, dx: 9,   dy: -9,  anchor: 'start',  lines: ['M5', 'M7'] },
         { id: 'gaopeng',      name: '高朋大道',   kind: 'transfer', x: 485, y: 600, dx: -6,  dy: -10, anchor: 'end',    lines: ['M7', 'M8'] },
-        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -8,  dy: -34, anchor: 'end',    lines: ['M3', 'M7', 'E10'], extraLines: ['CO', 'CY', 'CK'], rail: '国铁·红牌楼站', railMark: { x: -34, y: 16 }, outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiDy: -11, note: 'M3、M7 与 E10 三线换乘站，并可出站换乘国铁·红牌楼站（CO 成都枢纽环线，以及走廊四中 CY 南弧与 CK 西南三角线交接节点）；地铁红牌楼站不与国铁换乘' },
+        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M7', 'E10'], outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiTo: 'hongpailou_rail', osiDy: -20, note: 'M3、M7 与 E10 三线换乘站，可出站换乘西侧国铁·红牌楼站（CO 成都枢纽环线、CY / CK 跨线）；地铁红牌楼站不与国铁换乘' },
+        { id: 'hongpailou_rail', name: '红牌楼站', kind: 'transfer', x: 406, y: 566, dx: -11, dy: 5,  anchor: 'end',    lines: ['CO', 'CY', 'CK'], outTransfer: '国铁·红牌楼站（CO / CY / CK）↔ 地铁太平园站（M3 / M7 / E10）出站换乘', osiHideLabel: true, note: '国铁·红牌楼站（CO 成都枢纽环线，以及走廊四中 CY 南弧与 CK 西南三角线交接节点），可出站换乘东侧地铁太平园站（M3 / M7 / E10）；地铁红牌楼站不与国铁换乘' },
         { id: 'dongpolu',     name: '东坡路',     kind: 'transfer', x: 440, y: 460, dx: -11, dy: -6,  anchor: 'end',    lines: ['M7', 'E13'] },
         { id: 'qingshuihe',   name: '清水河大桥', kind: 'transfer', x: 440, y: 490, dx: -11, dy: 4,  anchor: 'end',    lines: ['M7', 'E17'] },
         { id: 'wenhuagong',   name: '文化宫',     kind: 'transfer', x: 440, y: 410, dx: -11, dy: -8,  anchor: 'end',    lines: ['M4', 'M7'] },
@@ -8265,6 +8292,20 @@ body[data-view="map"] .brand small::after{content:""}
           el.classList.toggle('is-dimmed', !!(focused && !touchesFocus));
           el.classList.toggle('is-selected', netmapState.selectedNodeId === nid);
         });
+
+        var osiLinkEls = netmapSvg.querySelectorAll('.netmap-osi-link-group');
+        osiLinkEls.forEach(function (el) {
+          var a = MAP_NODE_MAP[el.getAttribute('data-osi-from')];
+          var b = MAP_NODE_MAP[el.getAttribute('data-osi-to')];
+          if (!a || !b) return;
+          var visA = a.lines.concat(a.extraLines || []).some(function (c) { return isRouteVisibleInLayer(c, layer); });
+          var visB = b.lines.concat(b.extraLines || []).some(function (c) { return isRouteVisibleInLayer(c, layer); });
+          el.style.display = (visA && visB) ? '' : 'none';
+          var touches = !focused ||
+            a.lines.concat(a.extraLines || []).indexOf(focused) !== -1 ||
+            b.lines.concat(b.extraLines || []).indexOf(focused) !== -1;
+          el.classList.toggle('is-dimmed', !!(focused && !touches));
+        });
         refreshLabels();
       }
 
@@ -8471,7 +8512,9 @@ body[data-view="map"] .brand small::after{content:""}
               '<circle class="netmap-node-osi" cx="0" cy="0" r="' + osiR + '"/>' +
               marker
             );
-            labelHtml += '<text class="netmap-label-osi" x="' + n.dx + '" y="' + (typeof n.osiDy === 'number' ? n.osiDy : (n.dy + 12)) + '" text-anchor="' + n.anchor + '">出站换乘</text>';
+            if (!n.osiHideLabel) {
+              labelHtml += '<text class="netmap-label-osi" x="' + n.dx + '" y="' + (typeof n.osiDy === 'number' ? n.osiDy : (n.dy + 12)) + '" text-anchor="' + n.anchor + '">出站换乘</text>';
+            }
           }
 
           if (n.railMark) {
@@ -8504,11 +8547,22 @@ body[data-view="map"] .brand small::after{content:""}
           );
         }).join('');
 
+        var osiLinksHtml = MAP_NODES.filter(function (n) { return n.osiTo && MAP_NODE_MAP[n.osiTo]; }).map(function (n) {
+          var target = MAP_NODE_MAP[n.osiTo];
+          return (
+            '<g class="netmap-osi-link-group" data-osi-from="' + escapeHtml(n.id) + '" data-osi-to="' + escapeHtml(target.id) + '">' +
+              '<line class="netmap-osi-link-halo" x1="' + n.x + '" y1="' + n.y + '" x2="' + target.x + '" y2="' + target.y + '"/>' +
+              '<line class="netmap-osi-link" x1="' + n.x + '" y1="' + n.y + '" x2="' + target.x + '" y2="' + target.y + '"/>' +
+            '</g>'
+          );
+        }).join('');
+
         netmapSvg.innerHTML = (
           '<g id="netmapStage">' +
             '<g id="netmapRoutesLayer">' + routesHtml + '</g>' +
             annotationsHtml +
             '<g id="netmapBadgesLayer">' + badgesHtml + '</g>' +
+            '<g id="netmapOsiLinksLayer">' + osiLinksHtml + '</g>' +
             '<g id="netmapNodesLayer">' + nodesHtml + '</g>' +
           '</g>'
         );
@@ -8632,7 +8686,7 @@ body[data-view="map"] .brand small::after{content:""}
           note: '环线按外环方向编号；快车即在 CO 环线段运行的跨线车。',
           groups: [{ title: '', stations: [
             ['成都站', 1, 'oo', 'north'], ['安靖', 3, 'oo'], ['成都西', 5, 'oo', 'west'],
-            ['红牌楼', 7, 'o|', 'taipingyuan'], ['成都南', 9, 'oo', 'south'], ['成都东', 12, 'oo', 'east']
+            ['红牌楼', 7, 'o|', 'hongpailou_rail'], ['成都南', 9, 'oo', 'south'], ['成都东', 12, 'oo', 'east']
           ] }]
         },
         {
