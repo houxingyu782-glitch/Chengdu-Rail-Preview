@@ -6288,21 +6288,21 @@ body[data-view="map"] .brand small::after{content:""}
           // 走廊三（成眉南向共轨直通 · 零箭头 · 加入华西坝与春熙路可换乘微图标，与走廊二等高对齐）
           return (
             '<div class="corridor-diagram-box">' +
-              '<svg class="corridor-svg" viewBox="0 0 580 156" role="img" aria-label="走廊三：M16 与 M23 共轨直通 S5 眉山线示意图">' +
+              '<svg class="corridor-svg" viewBox="0 0 580 156" role="img" aria-label="走廊三：M23 与 M16 共轨直通 S5 眉山线示意图">' +
                 '<g class="cd-line-hit" data-open-line="E19"><path d="M 372 30 L 372 126" stroke="#89ABE3" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round" fill="none" opacity="0.72"/></g>' +
-                '<g class="cd-line-hit" data-open-line="M16"><path d="M 54 34 L 154 34 Q 178 34 190 52 Q 202 68 220 68 L 372 68" stroke="#0085CA" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>' +
-                '<g class="cd-line-hit" data-open-line="M23"><path d="M 54 110 L 154 110 Q 178 110 190 92 Q 202 76 220 76 L 372 76" stroke="#E183D1" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>' +
+                '<g class="cd-line-hit" data-open-line="M23"><path d="M 54 34 L 154 34 Q 178 34 190 52 Q 202 68 220 68 L 372 68" stroke="#E183D1" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>' +
+                '<g class="cd-line-hit" data-open-line="M16"><path d="M 54 110 L 154 110 Q 178 110 190 92 Q 202 76 220 76 L 372 76" stroke="#0085CA" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>' +
                 '<g class="cd-line-hit" data-open-line="S5"><path d="M 372 72 L 528 72" stroke="#008C95" stroke-width="5.2" stroke-linecap="round" fill="none"/></g>' +
-                renderMiniBadgeSvg('M16', 112, 34) +
-                renderMiniBadgeSvg('M23', 112, 110) +
+                renderMiniBadgeSvg('M23', 112, 34) +
+                renderMiniBadgeSvg('M16', 112, 110) +
                 renderMiniBadgeSvg('S5', 452, 36) +
                 renderMiniBadgeSvg('E19', 372, 18) +
                 '<text class="cd-tag-purple" x="286" y="46" text-anchor="middle">天府一街以南并行共轨</text>' +
                 '<text class="cd-station-sub" x="386" y="124" text-anchor="start">红莲换乘E19</text>' +
-                renderMiniNode(54, 34, 'node', '华西坝', '', 'bottom') +
-                renderMiniTransferBadges(54, 70, ['M1', 'E13'], 'center') +
-                renderMiniNode(54, 110, 'node', '新都·春熙路', '', 'bottom') +
-                renderMiniTransferBadges(54, 144, ['M2', 'M3'], 'center') +
+                renderMiniNode(54, 34, 'node', '新都·春熙路', '', 'bottom') +
+                renderMiniTransferBadges(54, 70, ['M2', 'M3'], 'center') +
+                renderMiniNode(54, 110, 'node', '华西坝', '', 'bottom') +
+                renderMiniTransferBadges(54, 144, ['M1', 'E13'], 'center') +
                 renderMiniNode(204, 72, 'junctionV', '天府一街', '共轨起点', 'bottom') +
                 renderMiniNode(372, 72, 'junctionV', '红莲', 'S5向北直通', 'bottom') +
                 renderMiniNode(528, 72, 'node', '眉山东站', '', 'bottom') +
