@@ -6294,7 +6294,7 @@ body[data-view="map"] .brand small::after{content:""}
                 '<text x="38" y="27.5" class="cd-seg-north-lbl">北段 · 成德南北干线跨线（S11 · E18 ｜ M1平行）</text>' +
                 '<rect x="478" y="14" width="292" height="20" rx="10" fill="rgba(0,98,113,0.10)"/>' +
                 '<text x="490" y="27.5" class="cd-seg-south-lbl">南段 · 双港衔接与天府机场多线共轨（E18 · E19 · S3）</text>' +
-                // S11（德阳北站 -> 凤台三路与 E18 跨线 -> 平行短支线南下终到韦家碾换乘 M1 / M27）
+                // S11（德阳北站 -> 广汉三星堆 -> 凤台三路与 E18 跨线 -> 平行短支线南下终到韦家碾换乘 M1 / M27）
                 '<g class="cd-line-hit" data-open-line="S11">' +
                   '<path d="M 32 148 L 150 148 Q 160 148 166 153 Q 172 158 182 158 L 206 158" stroke="#1D428A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
                 '</g>' +
@@ -6318,7 +6318,7 @@ body[data-view="map"] .brand small::after{content:""}
                   '<path d="M 792 204 Q 792 156 738 156" stroke="#E56A54" stroke-width="4.3" stroke-linecap="round" fill="none"/>' +
                 '</g>' +
                 // VI 统一线路徽标
-                renderMiniBadgeSvg('S11', 80, 126) +
+                renderMiniBadgeSvg('S11', 74, 182) +
                 renderMiniBadgeSvg('E18', 351, 126) +
                 renderMiniBadgeSvg('M1', 548, 240) +
                 renderMiniBadgeSvg('E19', 554, 76) +
@@ -6330,6 +6330,7 @@ body[data-view="map"] .brand small::after{content:""}
                 '<text class="cd-station-sub" x="912" y="36" text-anchor="start" style="font-size:8.2px;">先北后东延</text>' +
                 // 北段节点与可换乘微图标
                 renderMiniNode(32, 148, 'node', '德阳北站', '', 'bottom') +
+                renderMiniNode(74, 148, 'node', '广汉三星堆', '', 'top') +
                 renderMiniNode(136, 148, 'junction', '凤台三路', 'S11·E18跨线', 'top') +
                 renderMiniNode(206, 158, 'node', '韦家碾', 'S11南端·M1起点', 'bottom', { dy: 21 }) +
                 renderMiniTransferBadges(206, 206, ['M27'], 'center') +
