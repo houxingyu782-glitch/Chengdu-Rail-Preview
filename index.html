@@ -7659,7 +7659,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'anjing',      name: '安靖',     sub: 'CO/CG 正线',            kind: 'junction', juncPill: { w: 12, h: 22, orient: 'v' }, x: 392,  y: 137, dx: 10,  dy: -22, anchor: 'start',  lines: ['CO', 'CG'], note: 'CO 与 CG 从成都站出站后与 CQ 并行北上，再一起西折至安靖。CQ 不经本站。成都西往犀浦可走西侧联络线绕过本站。' },
         { id: 'pixianxi',    name: '郫县西',   sub: 'CG彭州支线分岔',         kind: 'branch',   x: 178,  y: 113, dx: 12,  dy: -8,  anchor: 'start',    lines: ['CG'], note: 'CG 成灌线主线与彭州支线接轨分岔站：北上分支经新民场、三道堰至彭州，西北正线继续前往聚源、都江堰及青城山' },
         { id: 'juyuan',      name: '聚源',     sub: 'CG离堆支线分岔',         kind: 'branch',   x: 125,  y: 60,  dx: 11,  dy: -6,  anchor: 'start',  lines: ['CG'], note: 'CG 成灌线主线与离堆公园支线接轨分岔站：主线向西经都江堰至青城山，离堆支线向西北分出，终到离堆公园' },
-        { id: 'chongzhou',   name: '崇州',     sub: 'CY崇州支线分岔',         kind: 'branch',   x: 144,  y: 542, dx: 10,  dy: 14,  anchor: 'start',  lines: ['CY'], note: 'CY 成雅线主线与崇州支线接轨分岔站：向西北引出崇州支线经道明至元通（配崇州动车所），主线继续向西南经大邑、邛崃、蒲江至雅安' },
+        { id: 'chongzhou',   name: '崇州',     sub: 'CY崇州支线分岔',         kind: 'branch',   x: 144,  y: 566, dx: 10,  dy: 14,  anchor: 'start',  lines: ['CY'], note: 'CY 成雅线主线与崇州支线接轨分岔站：向西北引出崇州支线经道明至元通（配崇州动车所），主线继续向西南经大邑、邛崃、蒲江至雅安' },
         { id: 'shuangliu_c', name: '双流南',   sub: 'CK必停·西站三角线直连', kind: 'junction', juncPill: { w: 20, h: 11, orient: 'h' }, x: 383,  y: 775, dx: -15, dy: 4,   anchor: 'end',    lines: ['CK'], note: 'CK 成昆线全系普通车必停双流南（终到峨眉）；成都西经西南平滑三角联络线直切 CK 抵本站、不经成都南' },
         { id: 'tianfu1st',   name: '天府一街', sub: 'M16/M23共轨起点',       kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 595,  y: 705, dx: -16, dy: -2,  anchor: 'end',    lines: ['M16', 'M23'], note: 'M16 益州线与 M23 红星线自本站以南共轨直通至红莲' },
         { id: 'honglian',    name: '红莲',     rail: 'S5 直通',              hubId: 'honglian', kind: 'hub', hubMarks: { metro: { x: 0, y: 0, w: 26, h: 16 } }, x: 595,  y: 775, dx: -18, dy: 15,  anchor: 'end',    lines: ['M16', 'M23', 'S5', 'E19'], note: 'S5 眉山线于本站向北跨线直通 M16 与 M23，并可换乘 E19（无法与 E18 跨线直通）' },
@@ -7685,7 +7685,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'sanwayao',     name: '三瓦窑',     kind: 'transfer', x: 764, y: 600, dx: 10,  dy: -9,  anchor: 'start',  lines: ['M7', 'M23'] },
         { id: 'shenxianshu',  name: '神仙树',     kind: 'transfer', x: 530, y: 600, dx: 9,   dy: -9,  anchor: 'start',  lines: ['M5', 'M7'] },
         { id: 'gaopeng',      name: '高朋大道',   kind: 'transfer', x: 485, y: 600, dx: -6,  dy: -10, anchor: 'end',    lines: ['M7', 'M8'] },
-        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M7', 'E10'], extraLines: ['CO', 'CY', 'CK'], rail: '国铁·红牌楼站', outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiDy: -20, note: 'M3、M7 与 E10 三线换乘站，并可出站换乘国铁·红牌楼站（CO 成都枢纽环线，以及走廊四中 CY 南弧与 CK 西南三角线交接节点）；地铁红牌楼站不与国铁换乘' },
+        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -8,  dy: -34, anchor: 'end',    lines: ['M3', 'M7', 'E10'], extraLines: ['CO', 'CY', 'CK'], rail: '国铁·红牌楼站', railMark: { x: -34, y: 16 }, outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiDy: -11, note: 'M3、M7 与 E10 三线换乘站，并可出站换乘国铁·红牌楼站（CO 成都枢纽环线，以及走廊四中 CY 南弧与 CK 西南三角线交接节点）；地铁红牌楼站不与国铁换乘' },
         { id: 'dongpolu',     name: '东坡路',     kind: 'transfer', x: 440, y: 460, dx: -11, dy: -6,  anchor: 'end',    lines: ['M7', 'E13'] },
         { id: 'qingshuihe',   name: '清水河大桥', kind: 'transfer', x: 440, y: 490, dx: -11, dy: 4,  anchor: 'end',    lines: ['M7', 'E17'] },
         { id: 'wenhuagong',   name: '文化宫',     kind: 'transfer', x: 440, y: 410, dx: -11, dy: -8,  anchor: 'end',    lines: ['M4', 'M7'] },
@@ -7818,19 +7818,19 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'CY', isRail: true, width: 4.8,
           paths: [
-            // 主线：CY 三角接入点位于 y=516，经崇州(144,542)西南45°至邛崃/蒲江/雅安
-            [[214, 516], [170, 516], [85, 601]],
-            // 崇州支线：自崇州(144,542)向西再折西北45°至元通
-            [[144, 542], [86, 542], [60, 516]]
+            // 主线：自邛崃/蒲江/雅安经崇州(144,566)水平东行至(270,566)后折东北45°垂直正对 CO 斜段，在 (310,526) 进入紧凑对称双向三角线
+            [[310, 526], [270, 566], [144, 566], [85, 625]],
+            // 崇州支线：自崇州(144,566)向西再折西北45°至元通
+            [[144, 566], [86, 566], [60, 540]]
           ],
           smoothCurves: [
-            // ② CY-CO 成都西站南咽喉双向平滑三角道岔：北弧切入成都西站南侧 (266,426) 北上 CG/成都站；南弧平滑切入城内侧 CO 斜段 (378,538) 往红牌楼(太平园)/成都南站
-            'M 214 516 Q 266 516 266 426',
-            'M 214 516 Q 356 516 378 538'
+            // ② CY-CO 紧凑对称双向平滑三角道岔（垂直正对 CO 45° 斜段，以 (338,498) 为对称控制点）：北弧切入 (310,470) 往成都西站；南弧等距切入 (366,526) 往红牌楼(太平园)/成都南站
+            'M 310 526 Q 338 498 310 470',
+            'M 310 526 Q 338 498 366 526'
           ],
           endBadges: [
-            { x: 68, y: 618, tx: 85, ty: 601, label: '邛崃 / 蒲江 / 雅安', ldx: 0,   ldy: 22,  lanchor: 'middle' },
-            { x: 43, y: 499, tx: 60, ty: 516, label: '元通（崇州支线）',   ldx: -20, ldy: -18, lanchor: 'start' }
+            { x: 68, y: 642, tx: 85, ty: 625, label: '邛崃 / 蒲江 / 雅安', ldx: 0,   ldy: 22,  lanchor: 'middle' },
+            { x: 43, y: 523, tx: 60, ty: 540, label: '元通（崇州支线）',   ldx: -20, ldy: -18, lanchor: 'start' }
           ]
         },
         {
@@ -8349,7 +8349,7 @@ body[data-view="map"] .brand small::after{content:""}
         var annotationsHtml = (
           '<g class="netmap-annotations" style="pointer-events:none;">' +
             '<text x="333" y="107" text-anchor="end" class="netmap-label-sub" style="font-size:8.6px;">△ CG三角线(不经安靖)</text>' +
-            '<text x="248" y="476" text-anchor="end" class="netmap-label-sub" style="font-size:8.5px;">△ CY双向三角线</text>' +
+            '<text x="302" y="578" text-anchor="end" class="netmap-label-sub" style="font-size:8.5px;">△ CY双向三角线</text>' +
             '<text x="508" y="692" text-anchor="end" class="netmap-label-sub" style="font-size:8.5px;">△ CK三角线(不经南站)</text>' +
             '<text x="1034" y="1016" text-anchor="start" class="netmap-label-junc-sub" style="font-size:8.6px;">△ S3福田三角线(往机场不经福田)</text>' +
             '<text x="584" y="104" text-anchor="start" class="netmap-label-sub" style="font-size:8.8px;">CQ 往金堂</text>' +
