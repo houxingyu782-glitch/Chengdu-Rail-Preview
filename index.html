@@ -7684,6 +7684,7 @@ body[data-view="map"] .brand small::after{content:""}
 
         // 跨线、共轨与国铁支线分岔关键节点（大节点采用微圆角方形块，常规接轨点采用圆角胶囊）
         { id: 'fengtai',     name: '凤台三路', sub: 'E18·S11 跨线',           kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 660,  y: 130, dx: -16, dy: -2,  anchor: 'end',    lines: ['E18', 'S11'], note: 'E18 五期北延与 S11 德阳线跨线直通接轨站，实现天府机场—火车南站—火车北站—德阳北站贯通运行' },
+        { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 578, y: -42, dx: -11, dy: 4, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
         { id: 'qingbaijiang', name: '青白江', kind: 'intermediate', minViewWidth: 740, x: 660, y: -20, dx: 0, dy: -12, anchor: 'middle', lines: ['CQ'], sub: '青白江东站', note: '位于成都站正北，是新都东与金堂之间的中间站。部分列车在本站终到。' },
         { id: 'jiajiang', name: '夹江（乐山北）', kind: 'intermediate', x: 322, y: 836, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江（乐山北）前往峨眉。' },
         { id: 'anjing',      name: '安靖',     sub: 'CO/CG 正线',            kind: 'junction', juncPill: { w: 12, h: 22, orient: 'v' }, x: 392,  y: 137, dx: 10,  dy: -22, anchor: 'start',  lines: ['CO', 'CG'], note: 'CO 与 CG 从成都站出站后与 CQ 并行北上，再一起西折至安靖。CQ 不经本站。成都西往犀浦可走西侧联络线绕过本站。' },
@@ -8083,11 +8084,11 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'S11', width: 4.6,
           paths: [
-            // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线向北长驱直上德阳北站
-            [[656, 195], [656, 20], [726, -50], [726, -74]]
+            // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线北上，再折向西北经广汉三星堆直抵德阳北站
+            [[656, 195], [656, 36], [546, -74]]
           ],
           endBadges: [
-            { x: 726, y: -96, tx: 726, ty: -74, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
+            { x: 530, y: -90, tx: 546, ty: -74, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -8760,7 +8761,7 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'S11', tiers: ['普通车', '快车'],
           note: '快车均为经凤台三路跨线直通 E18 的列车，不经由韦家碾。',
           groups: [{ title: '', stations: [
-            ['韦家碾', 1, 'o-', 'weijianian'], ['凤台三路', 3, 'oo', 'fengtai'], ['广汉三星堆', 10, 'oo'], ['德阳北站', 16, 'oo']
+            ['韦家碾', 1, 'o-', 'weijianian'], ['凤台三路', 3, 'oo', 'fengtai'], ['广汉三星堆', 10, 'oo', 'sanxingdui'], ['德阳北站', 16, 'oo']
           ] }]
         },
         {
