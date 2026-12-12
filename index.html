@@ -3583,16 +3583,20 @@
     }
 
     .netmap-osi-link-halo {
+      fill: none;
       stroke: var(--map-halo);
       stroke-width: 5.8;
       stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .netmap-osi-link {
+      fill: none;
       stroke: #d97706;
       stroke-width: 2.4;
       stroke-dasharray: 3.4 2.4;
       stroke-linecap: butt;
+      stroke-linejoin: round;
     }
 
     body.dark-pids .netmap-osi-link {
@@ -7711,7 +7715,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'sanwayao',     name: '三瓦窑',     kind: 'transfer', x: 764, y: 600, dx: 10,  dy: -9,  anchor: 'start',  lines: ['M7', 'M23'] },
         { id: 'shenxianshu',  name: '神仙树',     kind: 'transfer', x: 530, y: 600, dx: 9,   dy: -9,  anchor: 'start',  lines: ['M5', 'M7'] },
         { id: 'gaopeng',      name: '高朋大道',   kind: 'transfer', x: 485, y: 600, dx: -6,  dy: -10, anchor: 'end',    lines: ['M7', 'M8'] },
-        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M7', 'E10'], outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiTo: 'hongpailou_rail', osiDy: -20, note: 'M3、M7 与 E10 三线换乘站，可出站换乘西侧国铁·红牌楼站（CO 成都枢纽环线、CY / CK 跨线）；地铁红牌楼站不与国铁换乘' },
+        { id: 'taipingyuan',  name: '太平园',     kind: 'transfer', x: 440, y: 550, dx: -11, dy: -8,  anchor: 'end',    lines: ['M3', 'M7', 'E10'], outTransfer: '地铁太平园站（M3 / M7 / E10）↔ 国铁·红牌楼站（CO / CY / CK）出站换乘', osiTo: 'hongpailou_rail', osiPath: 'M 440 553 H 423 Q 419 553 416.2 555.8 L 406 566', osiDy: -20, note: 'M3、M7 与 E10 三线换乘站，可出站换乘西侧国铁·红牌楼站（CO 成都枢纽环线、CY / CK 跨线）；地铁红牌楼站不与国铁换乘' },
         { id: 'hongpailou_rail', name: '红牌楼站', kind: 'transfer', x: 406, y: 566, dx: -11, dy: 5,  anchor: 'end',    lines: ['CO', 'CY', 'CK'], outTransfer: '国铁·红牌楼站（CO / CY / CK）↔ 地铁太平园站（M3 / M7 / E10）出站换乘', osiHideLabel: true, note: '国铁·红牌楼站（CO 成都枢纽环线，以及走廊四中 CY 南弧与 CK 西南三角线交接节点），可出站换乘东侧地铁太平园站（M3 / M7 / E10）；地铁红牌楼站不与国铁换乘' },
         { id: 'dongpolu',     name: '东坡路',     kind: 'transfer', x: 440, y: 460, dx: -11, dy: -6,  anchor: 'end',    lines: ['M7', 'E13'] },
         { id: 'qingshuihe',   name: '清水河大桥', kind: 'transfer', x: 440, y: 490, dx: -11, dy: 4,  anchor: 'end',    lines: ['M7', 'E17'] },
@@ -7811,11 +7815,9 @@ body[data-view="map"] .brand small::after{content:""}
         // [C 国铁市域 · 5条]
         {
           code: 'CO', isRail: true, width: 5.2,
-          // 成都站西端由南至北依次为 CO、CG、CQ。共用转弯圆心，轨距保持 8。
-          northPath: 'M 926 236 H 670 L 660 244 H 596 A 40 40 0 0 1 556 204 V 161 A 20 20 0 0 0 536 141 H 379 Q 369 141 361 149 L 292 218 Q 284 226 284 238 V 320',
-          paths: [
-            [[284, 320], [284, 444], [466, 626], [888, 626], [950, 564], [950, 260], [926, 236]]
-          ],
+          // 成都站西端由南至北依次为 CO、CG、CQ。共用转弯圆心，轨距保持 8。东北角 r=46、东南角 r=84 纯圆弧闭合，全环无接缝。
+          northPath: 'M 950 292 V 282 A 46 46 0 0 0 904 236 H 670 L 660 244 H 596 A 40 40 0 0 1 556 204 V 161 A 20 20 0 0 0 536 141 H 379 Q 369 141 361 149 L 292 218 Q 284 226 284 238 V 429 Q 284 444 294.61 454.61 L 455.39 615.39 Q 466 626 481 626 H 866 A 84 84 0 0 0 950 542 Z',
+          paths: [],
           smoothCurves: [
             // ① CG-CO 西北 C1 相切平滑三角道岔（不经安靖直抵犀浦）
             'M 284 268 Q 284 217 248 181',
@@ -8549,10 +8551,11 @@ body[data-view="map"] .brand small::after{content:""}
 
         var osiLinksHtml = MAP_NODES.filter(function (n) { return n.osiTo && MAP_NODE_MAP[n.osiTo]; }).map(function (n) {
           var target = MAP_NODE_MAP[n.osiTo];
+          var d = n.osiPath || ('M ' + n.x + ' ' + n.y + ' L ' + target.x + ' ' + target.y);
           return (
             '<g class="netmap-osi-link-group" data-osi-from="' + escapeHtml(n.id) + '" data-osi-to="' + escapeHtml(target.id) + '">' +
-              '<line class="netmap-osi-link-halo" x1="' + n.x + '" y1="' + n.y + '" x2="' + target.x + '" y2="' + target.y + '"/>' +
-              '<line class="netmap-osi-link" x1="' + n.x + '" y1="' + n.y + '" x2="' + target.x + '" y2="' + target.y + '"/>' +
+              '<path class="netmap-osi-link-halo" d="' + d + '"/>' +
+              '<path class="netmap-osi-link" d="' + d + '"/>' +
             '</g>'
           );
         }).join('');
