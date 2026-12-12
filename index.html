@@ -6412,39 +6412,39 @@ body[data-view="map"] .brand small::after{content:""}
           return (
             '<div class="corridor-diagram-box">' +
               '<svg class="corridor-svg" viewBox="0 -68 1120 430" role="img" aria-label="走廊四：CO 成都枢纽大环、红牌楼站(太平园)、CG双支线、CQ经青白江、CY崇州支线及CK经夹江至峨眉示意图">' +
-                // 成都站西端三线北折，CO、CG 并行西行经安靖
+                // CO 成都枢纽大环（四角等半径圆角矩形，西北角平直顺畅）
                 '<g class="cd-line-hit" data-open-line="CO">' +
-                  '<path d="M 604 76 H 732 Q 768 76 768 112 V 240 Q 768 276 732 276 H 504 Q 468 276 468 240 V 24 A 18 18 0 0 1 486 6 H 544 A 14 14 0 0 1 558 20 V 36 A 40 40 0 0 0 598 76 Z" stroke="#475569" stroke-width="5.8" stroke-linejoin="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 604 76 H 732 Q 768 76 768 112 V 240 Q 768 276 732 276 H 504 Q 468 276 468 240 V 24 A 18 18 0 0 1 486 6 H 544 A 14 14 0 0 1 558 20 V 36 A 40 40 0 0 0 598 76 Z"/>' +
+                  '<path d="M 500 44 H 736 A 32 32 0 0 1 768 76 V 244 A 32 32 0 0 1 736 276 H 500 A 32 32 0 0 1 468 244 V 76 A 32 32 0 0 1 500 44 Z" stroke="#475569" stroke-width="5.8" stroke-linejoin="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 500 44 H 736 A 32 32 0 0 1 768 76 V 244 A 32 32 0 0 1 736 276 H 500 A 32 32 0 0 1 468 244 V 76 A 32 32 0 0 1 500 44 Z"/>' +
                   // ① CG 西北平滑三角道岔（不经安靖）
-                  '<path d="M 468 108 Q 468 66 412 66" stroke="#475569" stroke-width="5.2" stroke-linecap="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 468 108 Q 468 66 412 66"/>' +
-                  // ③ CK 西南超大半径对称平滑三角道岔（自红牌楼站 (468,235) 平滑左弯直切 CK 双流南，不经成都南）
-                  '<path d="M 468 235 Q 468 316 392 316" stroke="#475569" stroke-width="5.2" stroke-linecap="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 468 235 Q 468 316 392 316"/>' +
+                  '<path d="M 468 124 Q 468 92 416 92" stroke="#475569" stroke-width="5.2" stroke-linecap="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 468 124 Q 468 92 416 92"/>' +
+                  // ③ CK 西南超大半径对称平滑三角道岔（自红牌楼站 (468,244) 平滑左弯直切 CK 双流南，不经成都南）
+                  '<path d="M 468 244 Q 468 316 392 316" stroke="#475569" stroke-width="5.2" stroke-linecap="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 468 244 Q 468 316 392 316"/>' +
                 '</g>' +
-                // CG 成灌线（出安靖后先贴合 CO 环线转折并短暂并行，再经三角线向西引出；主线向下至青城山，离堆支线在主线北侧，彭州支线最北）
+                // CG 成灌线（出安靖后先贴合 CO 环线西北角并行转折，再经三角线向西引出；主线向下至青城山，离堆支线在主线北侧，彭州支线最北）
                 '<g class="cd-line-hit" data-open-line="CG">' +
-                  '<path d="M 618 66 H 598 A 30 30 0 0 1 568 36 V 20 A 24 24 0 0 0 544 -4 H 486 A 28 28 0 0 0 458 24 V 34 Q 458 66 412 66 H 178 Q 160 66 148 86 Q 136 106 118 106 H 96" stroke="#0284C7" stroke-width="5.2" stroke-linecap="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 618 66 H 598 A 30 30 0 0 1 568 36 V 20 A 24 24 0 0 0 544 -4 H 486 A 28 28 0 0 0 458 24 V 34 Q 458 66 412 66 H 178 Q 160 66 148 86 Q 136 106 118 106 H 96"/>' +
-                  '<path d="M 250 66 Q 230 66 216 44 Q 202 22 180 22 L 96 22" stroke="#0284C7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 250 66 Q 230 66 216 44 Q 202 22 180 22 L 96 22"/>' +
-                  '<path d="M 178 66 H 96" stroke="#0284C7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 178 66 H 96"/>' +
+                  '<path d="M 618 34 H 500 A 42 42 0 0 0 458 76 Q 458 92 416 92 H 178 Q 160 92 148 112 Q 136 132 118 132 H 96" stroke="#0284C7" stroke-width="5.2" stroke-linecap="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 618 34 H 500 A 42 42 0 0 0 458 76 Q 458 92 416 92 H 178 Q 160 92 148 112 Q 136 132 118 132 H 96"/>' +
+                  '<path d="M 250 92 Q 230 92 216 70 Q 202 48 180 48 L 96 48" stroke="#0284C7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 250 92 Q 230 92 216 70 Q 202 48 180 48 L 96 48"/>' +
+                  '<path d="M 178 92 H 96" stroke="#0284C7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 178 92 H 96"/>' +
                 '</g>' +
-                // CQ 与 CO、CG 并行后独立北行折东
+                // CQ 自成都站西端与 CO、CG 并行出站后北折向东至青白江 / 金堂
                 '<g class="cd-line-hit" data-open-line="CQ">' +
-                  '<path d="M 618 56 H 598 A 20 20 0 0 1 578 36 V -10 A 28 28 0 0 1 606 -38 H 992" stroke="#D97706" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 618 56 H 598 A 20 20 0 0 1 578 36 V -10 A 28 28 0 0 1 606 -38 H 992"/>' +
+                  '<path d="M 618 24 H 598 A 20 20 0 0 1 578 4 V -14 A 24 24 0 0 1 602 -38 H 992" stroke="#D97706" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 618 24 H 598 A 20 20 0 0 1 578 4 V -14 A 24 24 0 0 1 602 -38 H 992"/>' +
                 '</g>' +
                 // ② CY 成雅线（镜像对称双弧三角道岔：北弧接成都西站，南弧交汇红牌楼站；崇州分岔崇州支线向北至元通）
                 '<g class="cd-line-hit" data-open-line="CY">' +
-                  '<path d="M 468 158 Q 468 196 386 196 L 96 196" stroke="#16A34A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 468 158 Q 468 196 386 196 L 96 196"/>' +
-                  '<path d="M 468 235 Q 468 196 386 196" stroke="#16A34A" stroke-width="5.0" stroke-linecap="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 468 235 Q 468 196 386 196"/>' +
-                  '<path d="M 250 196 Q 230 196 216 176 Q 202 156 180 156 L 96 156" stroke="#16A34A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-                  '<path class="cd-rail-ties" d="M 250 196 Q 230 196 216 176 Q 202 156 180 156 L 96 156"/>' +
+                  '<path d="M 468 174 Q 468 209 386 209 L 96 209" stroke="#16A34A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 468 174 Q 468 209 386 209 L 96 209"/>' +
+                  '<path d="M 468 244 Q 468 209 386 209" stroke="#16A34A" stroke-width="5.0" stroke-linecap="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 468 244 Q 468 209 386 209"/>' +
+                  '<path d="M 250 209 Q 230 209 216 190 Q 202 171 180 171 L 96 171" stroke="#16A34A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                  '<path class="cd-rail-ties" d="M 250 209 Q 230 209 216 190 Q 202 171 180 171 L 96 171"/>' +
                 '</g>' +
                 // ③ CK 成昆线（y=286 平行出站再平滑双弧至 y=316 双流南必停，终到峨眉）
                 '<g class="cd-line-hit" data-open-line="CK">' +
@@ -6452,41 +6452,41 @@ body[data-view="map"] .brand small::after{content:""}
                   '<path class="cd-rail-ties" d="M 618 286 L 544 286 Q 518 286 500 301 Q 482 316 456 316 L 188 316"/>' +
                 '</g>' +
                 // 统一 VI 线路色标牌
-                renderMiniBadgeSvg('CO', 628, 162) +
-                '<text class="cd-station-sub" x="628" y="186" text-anchor="middle">跨线均按快车 · 本线环城各站停普通车</text>' +
-                renderMiniBadgeSvg('CG', 214, 66) +
-                renderMiniBadgeSvg('CY', 322, 196) +
+                renderMiniBadgeSvg('CO', 628, 152) +
+                '<text class="cd-station-sub" x="628" y="176" text-anchor="middle">跨线均按快车 · 本线环城各站停普通车</text>' +
+                renderMiniBadgeSvg('CG', 214, 92) +
+                renderMiniBadgeSvg('CY', 322, 209) +
                 renderMiniBadgeSvg('CK', 274, 316) +
                 renderMiniBadgeSvg('CQ', 874, -38) +
                 // 三处优雅对称三角联络线与西出折北标注
-                '<text class="cd-tag-amber" x="426" y="45" text-anchor="end">△ CG联络线（不经安靖）</text>' +
-                '<text class="cd-tag-amber" x="386" y="240" text-anchor="end">△ CY对称三角线(经成都西站北上 / 南弧接红牌楼)</text>' +
+                '<text class="cd-tag-amber" x="426" y="70" text-anchor="end">△ CG联络线（不经安靖）</text>' +
+                '<text class="cd-tag-amber" x="386" y="253" text-anchor="end">△ CY对称三角线(经成都西站北上 / 南弧接红牌楼)</text>' +
                 '<text class="cd-tag-amber" x="502" y="338" text-anchor="start">△ CK平滑三角线(经红牌楼直连双流·不经成都南)</text>' +
-                '<text class="cd-tag-amber" x="594" y="14" text-anchor="start">三线并行北上，CO / CG 西折往安靖</text>' +
-                '<text class="cd-station-sub" x="784" y="231" text-anchor="start">CQ / CK 跨线经 CO 停靠</text>' +
+                '<text class="cd-tag-amber" x="594" y="-6" text-anchor="start">CO / CG 西行经安靖，CQ 北折往金堂</text>' +
+                '<text class="cd-station-sub" x="784" y="224" text-anchor="start">CQ / CK 跨线经 CO 停靠</text>' +
                 // 大枢纽方形标、红牌楼站(太平园)、分岔站、胶囊接轨点与可换乘微图标
-                renderMiniNode(618, 66, 'hubV', '成都站(火车北站)', '', 'bottom') +
-                renderMiniTransferBadges(618, 108, ['M1', 'M7', 'E18'], 'center') +
-                renderMiniNode(768, 174, 'hub', '成都东站(成都东客站)', '仅物理经过 CO 环线', 'right') +
-                renderMiniTransferBadges(784, 209, ['M2', 'M7'], 'start') +
+                renderMiniNode(618, 34, 'hubV', '成都站(火车北站)', '', 'bottom') +
+                renderMiniTransferBadges(618, 76, ['M1', 'M7', 'E18'], 'center') +
+                renderMiniNode(768, 166, 'hub', '成都东站(成都东客站)', '仅物理经过 CO 环线', 'right') +
+                renderMiniTransferBadges(784, 201, ['M2', 'M7'], 'start') +
                 renderMiniNode(618, 281, 'hubV', '成都南站(火车南站)', '', 'top') +
                 renderMiniTransferBadges(618, 238, ['M1', 'M7', 'E18'], 'center') +
-                renderMiniNode(468, 158, 'hub', '成都西站', 'CY正线接入', 'right') +
-                renderMiniTransferBadges(484, 192, ['M4', 'M9'], 'start') +
-                renderMiniNode(468, 235, 'xfer', '红牌楼站(太平园)', '', 'right', { dx: 13, dy: 1, outTransfer: true }) +
-                renderMiniTransferBadges(482, 254, ['M3', 'M7', 'E10'], 'start') +
-                renderMiniNode(510, 1, 'junctionV', '安靖', '', 'bottom') +
-                renderMiniNode(302, 66, 'hub', '犀浦站', '2F同台M2', 'bottom') +
-                renderMiniTransferBadges(302, 117, ['M2', 'M6'], 'center') +
-                renderMiniNode(250, 66, 'xfer', '郫县西', '', 'bottom', { dy: 20 }) +
-                renderMiniNode(178, 66, 'xfer', '聚源', '', 'top', { dy: -14 }) +
-                renderMiniNode(250, 196, 'xfer', '崇州', '', 'bottom', { dy: 20 }) +
+                renderMiniNode(468, 174, 'hub', '成都西站', 'CY正线接入', 'right') +
+                renderMiniTransferBadges(484, 208, ['M4', 'M9'], 'start') +
+                renderMiniNode(468, 244, 'xfer', '红牌楼站(太平园)', '', 'right', { dx: 13, dy: 1, outTransfer: true }) +
+                renderMiniTransferBadges(482, 263, ['M3', 'M7', 'E10'], 'start') +
+                renderMiniNode(526, 39, 'junctionV', '安靖', '', 'top') +
+                renderMiniNode(302, 92, 'hub', '犀浦站', '2F同台M2', 'bottom') +
+                renderMiniTransferBadges(302, 143, ['M2', 'M6'], 'center') +
+                renderMiniNode(250, 92, 'xfer', '郫县西', '', 'bottom', { dy: 20 }) +
+                renderMiniNode(178, 92, 'xfer', '聚源', '', 'top', { dy: -14 }) +
+                renderMiniNode(250, 209, 'xfer', '崇州', '', 'bottom', { dy: 20 }) +
                 renderMiniNode(372, 316, 'junction', '双流南', 'CK必停', 'bottom') +
-                renderMiniNode(96, 22, 'node', '彭州', '彭州支线', 'left') +
-                renderMiniNode(96, 106, 'node', '青城山', '普通/快车', 'left') +
-                renderMiniNode(96, 66, 'node', '离堆公园', '离堆支线', 'left') +
-                renderMiniNode(96, 156, 'node', '元通', '崇州支线', 'left') +
-                renderMiniNode(96, 196, 'node', '邛崃/蒲江/雅安', '普通/快车', 'bottom') +
+                renderMiniNode(96, 48, 'node', '彭州', '彭州支线', 'left') +
+                renderMiniNode(96, 132, 'node', '青城山', '普通/快车', 'left') +
+                renderMiniNode(96, 92, 'node', '离堆公园', '离堆支线', 'left') +
+                renderMiniNode(96, 171, 'node', '元通', '崇州支线', 'left') +
+                renderMiniNode(96, 209, 'node', '邛崃/蒲江/雅安', '普通/快车', 'bottom') +
                 renderMiniNode(230, 316, 'node', '夹江（乐山北）', '', 'top') +
                 renderMiniNode(188, 316, 'node', '峨眉', '经眉山·仅普通车', 'left') +
                 renderMiniNode(618, -38, 'node', '青白江', '', 'top') +
