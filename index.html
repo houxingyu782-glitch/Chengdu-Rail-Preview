@@ -7982,8 +7982,8 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'jr_east',      name: '金融城东',   kind: 'transfer', x: 810, y: 672, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M6', 'M9'] },
         { id: 'jiaozi',       name: '娇子立交',   kind: 'transfer', x: 960, y: 595, dx: 12,  dy: -6,  anchor: 'start',  lines: ['M30', 'E13'] },
         { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1070, y: 595, dx: 10, dy: 18, anchor: 'start', lines: ['M2', 'M30'] },
-        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1160, y: 595, dx: 0, dy: -26, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 32 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -38, note: 'M2 龙泉驿火车站与南侧 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
-        { id: 'longquanyi_rs_south', name: '龙泉驿火车站南', kind: 'transfer', x: 1160, y: 659, dx: 14, dy: 4, anchor: 'start', lines: ['M30'], sub: 'M30 东端终点 · 出站换乘 M2 / 国铁', outTransfer: 'M30（龙泉驿火车站南）↔ M2（龙泉驿火车站）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiHideLabel: true, note: 'M30 金融城线东端终点站，可地面出闸换乘北侧 M2 龙泉驿火车站（30 分钟内连续计费）及国铁·成都龙泉驿站' },
+        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1160, y: 595, dx: 0, dy: -26, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 26 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -38, note: 'M2 龙泉驿火车站与南侧 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
+        { id: 'longquanyi_rs_south', name: '龙泉驿火车站南', kind: 'transfer', x: 1160, y: 647, dx: 14, dy: 4, anchor: 'start', lines: ['M30'], sub: 'M30 东端终点 · 出站换乘 M2 / 国铁', outTransfer: 'M30（龙泉驿火车站南）↔ M2（龙泉驿火车站）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiHideLabel: true, note: 'M30 金融城线东端终点站，可地面出闸换乘北侧 M2 龙泉驿火车站（30 分钟内连续计费）及国铁·成都龙泉驿站' },
         { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 978.5, y: 613.5, dx: 9,   dy: -4,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
         { id: 'century',      name: '世纪城',     kind: 'transfer', x: 660, y: 732, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'] },
         { id: 'tianfu5th',    name: '天府五街',   kind: 'intermediate', x: 656, y: 766, dx: 16,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '高新南区软件园与天府大道南段核心车站，位于世纪城与海昌路之间。' },
@@ -8235,10 +8235,10 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'M30', width: 4.0,
           paths: [
             // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 娇子立交 -> 惠王陵(换乘 M2) -> 龙泉驿火车站南(出站换乘 M2 龙泉驿火车站/国铁)
-            [[335, 670], [462, 670], [480, 652], [848, 652], [905, 595], [1070, 595], [1070, 615], [1114, 659], [1160, 659]]
+            [[335, 670], [462, 670], [480, 652], [848, 652], [905, 595], [1070, 595], [1070, 610], [1107, 647], [1160, 647]]
           ],
           endBadges: [
-            { x: 1160, y: 685 }
+            { x: 1160, y: 672 }
           ]
         },
 
