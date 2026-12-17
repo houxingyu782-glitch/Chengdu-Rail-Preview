@@ -3618,6 +3618,11 @@
       stroke-width: 2.6;
     }
 
+    .netmap-node:hover .netmap-node-intermediate-pair .netmap-node-intermediate,
+    .netmap-node.is-selected .netmap-node-intermediate-pair .netmap-node-intermediate {
+      transform: scale(1.18);
+    }
+
     .netmap-node-hub-halo {
       fill: var(--map-halo);
       pointer-events: none;
@@ -5315,7 +5320,7 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'CK', name: '成昆线', en: 'Line CK · Chengdu-Kunming Commuter Rail', tier: 'C', badgeType: 'square',
           status: '运营中', hex: '#C8102E', colorName: '成昆铁道红',
           phase5Extension: false, phase5Note: '',
-          route: '成都南—双流南—眉山—夹江（乐山北）—峨眉（经 CO 跨线通达成都东 / 成都西）',
+          route: '成都南—双流南—眉山—夹江—峨眉（经 CO 跨线通达成都东 / 成都西）',
           tiers: ['普通车'],
           desc: '城南国铁市域干线，终到峨眉，取消快车仅开行普通车，所有经停与开行班次均体现停靠双流南；成都东站由 CK 跨线经 CO 停靠（CO 环线段按快车运行），成都西站南下跨线往成昆方向直抵双流南、不经成都南站；与 CG 互通既可走东环（成都南 → 成都东 → 成都站跨线入 CG），也可走西环（三角线直切成都西，仅经停成都西）。',
           relatedThrough: ['CO', 'CQ', 'CG', 'CY']
@@ -5324,9 +5329,9 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'CQ', name: '成青金线', alias: '成金青线', en: 'Line CQ · Chengdu-Qingbaijiang-Jintang Rail', tier: 'C', badgeType: 'square',
           status: '运营中', hex: '#D97706', colorName: '工业琥珀橙',
           phase5Extension: false, phase5Note: '',
-          route: '成都站—新都东—青白江—金堂（经 CO 跨线通达成都东）',
+          route: '成都站—青白江—金堂（经 CO 跨线通达成都东）',
           tiers: ['普通车'],
-          desc: '城北经新都东、青白江至金堂（终点）的国铁市域干线，取消快车仅开行普通车；成都东站由 CQ 跨线经 CO 停靠，跨线列车在 CO 环线段按快车运行，驶入 CQ 后按普通车运行；CQ 自西向东接入成都站，只能与成都站以东（成都东方向）的 CO 直通，经安靖方向来车须在成都站换乘，不能直入 CQ。',
+          desc: '城北经青白江至金堂（终点）的国铁市域干线，取消快车仅开行普通车；成都东站由 CQ 跨线经 CO 停靠，跨线列车在 CO 环线段按快车运行，驶入 CQ 后按普通车运行；CQ 自西向东接入成都站，只能与成都站以东（成都东方向）的 CO 直通，经安靖方向来车须在成都站换乘，不能直入 CQ。',
           relatedThrough: ['CO', 'CG', 'CY', 'CK']
         }
       ];
@@ -5373,7 +5378,7 @@ body[data-view="map"] .brand small::after{content:""}
           nodes: ['CO', 'CG', 'CY', 'CK', 'CQ'],
           branchFromFirst: true,
           fullWidth: true,
-          desc: '以 CO 成都枢纽环线为中心，安排 CG 成灌线（出安靖后先贴合 CO 环线并行再经西北三角线引出，含郫县西—彭州支线、聚源—离堆公园支线）、CY 成雅线（含崇州支线至元通）、CK 成昆线（停双流南，经眉山、夹江（乐山北）终到峨眉）、CQ 成青金线（经青白江至金堂）双向跨线班次（CO 环线段跨线车统一按快车运行，CO 本线环城为各站停普通车）；CY 南弧与 CK 西南三角线交接处设国铁红牌楼站（可出站换乘地铁太平园站 M3 / M7 / E10）；CG ↔ CK 互通分东环（经成都南、成都东，于成都站跨线）与西环（仅经成都西）两种走法。',
+          desc: '以 CO 成都枢纽环线为中心，安排 CG 成灌线（出安靖后先贴合 CO 环线并行再经西北三角线引出，含郫县西—彭州支线、聚源—离堆公园支线）、CY 成雅线（含崇州支线至元通）、CK 成昆线（停双流南，经眉山、夹江终到峨眉）、CQ 成青金线（经青白江至金堂）双向跨线班次（CO 环线段跨线车统一按快车运行，CO 本线环城为各站停普通车）；CY 南弧与 CK 西南三角线交接处设国铁红牌楼站（可出站换乘地铁太平园站 M3 / M7 / E10）；CG ↔ CK 互通分东环（经成都南、成都东，于成都站跨线）与西环（仅经成都西）两种走法。',
           noteLines: [],
           noteText: ''
         }
@@ -5402,7 +5407,7 @@ body[data-view="map"] .brand small::after{content:""}
             '地铁 6站台': 'E18 北行 · 凤台三路 / 德阳北站方向',
             '国铁 11站台': 'CO 外环（西下）· 经安靖 / 成都西往雅安方向',
             '国铁 12站台': 'CO 内环（东下）· 经成都东 / 成都南往双流南 / 眉山 / 峨眉方向（含 CG–CK 东环跨线车）',
-            '国铁 13站台': 'CQ 北上出城 · 新都东 / 青白江 / 金堂方向',
+            '国铁 13站台': 'CQ 北上出城 · 青白江 / 金堂方向',
             '国铁 14站台': 'CG 西行出城 · 犀浦 / 都江堰 / 青城山 / 彭州方向'
           },
           hsrTransfer: {
@@ -5436,7 +5441,7 @@ body[data-view="map"] .brand small::after{content:""}
             '地铁 2站台': 'M2 东行 · 龙泉驿方向',
             '地铁 3站台': 'M7 内环（顺时针）· 火车南站方向',
             '地铁 4站台': 'M7 外环（逆时针）· 理工大学 / 火车北站方向',
-            '国铁 21站台': 'CO 内环南下 · 经成都南切入 CK 往双流南 / 眉山 / 夹江（乐山北） / 峨眉，及往雅安 / 环城内环方向',
+            '国铁 21站台': 'CO 内环南下 · 经成都南切入 CK 往双流南 / 眉山 / 夹江 / 峨眉，及往雅安 / 环城内环方向',
             '国铁 22站台': 'CO 外环北上 · 经成都站切入 CQ 往青白江 / 金堂，及往青城山 / 环城外环方向'
           },
           hsrTransfer: {
@@ -5472,7 +5477,7 @@ body[data-view="map"] .brand small::after{content:""}
             '地铁 4站台': 'M7 外环（逆时针）· 四川师大 / 成都东客站方向',
             '地铁 5站台': 'E18 南行 · 天府机场 / 简阳南站 / 经福田直通 S3 资阳北站方向',
             '地铁 6站台': 'E18 北行 · 骡马市 / 火车北站 / 凤台三路 / 德阳北站方向',
-            '国铁 3站台': 'CK 南下出城 · 双流南 / 新津 / 眉山 / 夹江（乐山北） / 峨眉方向',
+            '国铁 3站台': 'CK 南下出城 · 双流南 / 新津 / 眉山 / 夹江 / 峨眉方向',
             '国铁 4站台': 'CO 内环（西行）· 经成都西往雅安方向，及经安靖往成都站方向',
             '国铁 5站台': 'CO 外环（东行）· 经成都东 / 成都站往青白江 / 金堂，及成都站跨线往青城山（CK–CG 东环）方向'
           },
@@ -5508,7 +5513,7 @@ body[data-view="map"] .brand small::after{content:""}
             '地铁 3站台': 'M9 南行 · 金融城东方向',
             '地铁 4站台': 'M9 北行 · 黄田坝方向',
             '国铁 1站台': 'CO 内环（北上）· 直切 CG 往犀浦 / 都江堰 / 离堆公园 / 青城山（不经安靖），及经安靖往成都站方向（CQ 自西向东接入成都站，经安靖不能直入 CQ）',
-            '国铁 2站台': 'CO 外环（南下）· 直切 CK 往双流南 / 眉山 / 夹江（乐山北） / 峨眉（不经成都南），及经成都南 / 成都东 / 成都站往金堂（CQ）方向',
+            '国铁 2站台': 'CO 外环（南下）· 直切 CK 往双流南 / 眉山 / 夹江 / 峨眉（不经成都南），及经成都南 / 成都东 / 成都站往金堂（CQ）方向',
             '国铁 3站台': 'CY 西行出城 · 崇州（支线至元通）/ 邛崃 / 蒲江 / 雅安方向（无直达）'
           },
           hsrTransfer: {
@@ -5626,10 +5631,10 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'north', zone: 'rail',  platform: '国铁 11站台', line: 'CO', through: ['CO', 'CY'],       activeIdx: 0, tier: '快车',   dest: '雅安',             stops: '安靖 · 成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 名山 · 雅安', countdownSec: 50,  headwaySec: 1200 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 11站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）',   stops: '各站停靠（安靖 · 成都西 · 成都南 · 成都东）',             countdownSec: 485, headwaySec: 900 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: ['CQ', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',             stops: '成都东 · 成都南 · 双流南 · 新津 · 彭山 · 眉山',           countdownSec: 140, headwaySec: 1200 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',             stops: '成都东 · 成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江（乐山北） · 峨眉', countdownSec: 470, headwaySec: 1500 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',             stops: '成都东 · 成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉', countdownSec: 470, headwaySec: 1500 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）',   stops: '各站停靠（成都东 · 成都南 · 成都西 · 安靖）',             countdownSec: 560, headwaySec: 900 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CK', 'CO', 'CQ'], activeIdx: 2, tier: '普通车', dest: '金堂',            stops: '新都东 · 青白江东 · 金堂',                             countdownSec: 165, headwaySec: 1080 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CO', 'CQ'],       activeIdx: 1, tier: '普通车', dest: '青白江',           stops: '新都东 · 青白江东',                                       countdownSec: 510, headwaySec: 1200 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CK', 'CO', 'CQ'], activeIdx: 2, tier: '普通车', dest: '金堂',            stops: '青白江东 · 金堂',                             countdownSec: 165, headwaySec: 1080 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CO', 'CQ'],       activeIdx: 1, tier: '普通车', dest: '青白江',           stops: '青白江东',                                       countdownSec: 510, headwaySec: 1200 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: null,               activeIdx: 0, tier: '普通车', dest: '金堂',             stops: '沿途各站停靠',                                           countdownSec: 825, headwaySec: 1200 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CO', 'CG'],       activeIdx: 1, tier: '快车',   dest: '青城山',           stops: '安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',                 countdownSec: 195, headwaySec: 1200 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CK', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '青城山',           stops: '安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',                 countdownSec: 380, headwaySec: 1500 },
@@ -5644,13 +5649,13 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'east', zone: 'metro', platform: '地铁 4站台', line: 'M7', through: null, activeIdx: 0, tier: '普通车', dest: '外环（理工大学方向）',   stops: '沿途各站停靠 · 经 火车北站 · 火车南站', countdownSec: 215, headwaySec: 300 },
         // 国铁市域：仅物理经过 CO（跨线车在 CO 环线段统一按快车运行，CO 本线环城为各站停普通车）
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CQ', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山',                 countdownSec: 18,  headwaySec: 1080 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CK'],       activeIdx: 0, tier: '快车',   dest: '峨眉',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江（乐山北） · 峨眉',   countdownSec: 175, headwaySec: 1500 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CK'],       activeIdx: 0, tier: '快车',   dest: '峨眉',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',   countdownSec: 175, headwaySec: 1500 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山',                 countdownSec: 345, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CY'],       activeIdx: 0, tier: '快车',   dest: '雅安',                 stops: '成都南 · 成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',   countdownSec: 520, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（成都南 · 成都西 · 安靖 · 成都站）',           countdownSec: 735, headwaySec: 900 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CO', 'CQ'],       activeIdx: 0, tier: '快车',   dest: '金堂',                stops: '成都站 · 新都东 · 青白江东 · 金堂',                   countdownSec: 50,  headwaySec: 1080 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CK', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',                 stops: '成都站 · 新都东 · 青白江东 · 金堂',                   countdownSec: 215, headwaySec: 1200 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '青白江',               stops: '成都站 · 新都东 · 青白江东',                           countdownSec: 380, headwaySec: 1200 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CO', 'CQ'],       activeIdx: 0, tier: '快车',   dest: '金堂',                stops: '成都站 · 青白江东 · 金堂',                   countdownSec: 50,  headwaySec: 1080 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CK', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',                 stops: '成都站 · 青白江东 · 金堂',                   countdownSec: 215, headwaySec: 1200 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '青白江',               stops: '成都站 · 青白江东',                           countdownSec: 380, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '青城山',               stops: '成都站 · 安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',       countdownSec: 560, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都站 · 安靖 · 成都西 · 成都南）',           countdownSec: 790, headwaySec: 900 },
 
@@ -5671,7 +5676,7 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18', 'S11'], activeIdx: 1, tier: '快车',   dest: '德阳北站',             stops: '骡马市 · 火车北站 · 双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',             countdownSec: 630, headwaySec: 1080 },
         { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: null,                 activeIdx: 0, tier: '普通车', dest: '火车北站',             stops: '沿途各站停靠',                                                             countdownSec: 840, headwaySec: 900 },
         // 国铁市域：CK(南下出城，仅开行普通车且均停双流南；成都西往成昆不经成都南), CO(内环西行+外环东行)
-        { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CO', 'CK'],       activeIdx: 1, tier: '普通车', dest: '峨眉',           stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江（乐山北） · 峨眉',         countdownSec: 46,  headwaySec: 1200 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CO', 'CK'],       activeIdx: 1, tier: '普通车', dest: '峨眉',           stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',         countdownSec: 46,  headwaySec: 1200 },
         { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CG', 'CO', 'CK'], activeIdx: 2, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 175, headwaySec: 1080 },
         { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CQ', 'CO', 'CK'], activeIdx: 2, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 300, headwaySec: 1080 },
         { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: null,               activeIdx: 0, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 880, headwaySec: 1200 },
@@ -5691,11 +5696,11 @@ body[data-view="map"] .brand small::after{content:""}
         // 国铁市域（西站北上直切 CG 不经安靖，南下直切 CK 不经成都南）：物理经过 CO(1站台北上+2站台南下) 与 CY(3站台西行，严格无直达)
         { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CY', 'CO', 'CG'], activeIdx: 1, tier: '快车',   dest: '青城山',               stops: '犀浦 · 郫县西 · 都江堰 · 青城山',               countdownSec: 45,  headwaySec: 1080 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '离堆公园',             stops: '犀浦 · 郫县西 · 离堆公园',                       countdownSec: 215, headwaySec: 1200 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',                stops: '成都南 · 成都东 · 成都站 · 新都东 · 青白江东 · 金堂',   countdownSec: 385, headwaySec: 1200 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',                stops: '成都南 · 成都东 · 成都站 · 青白江东 · 金堂',   countdownSec: 385, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '青城山',               stops: '犀浦 · 都江堰 · 青城山',                         countdownSec: 560, headwaySec: 1500 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（安靖 · 成都站 · 成都东 · 成都南）',   countdownSec: 740, headwaySec: 900 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CY', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '双流南 · 新津 · 彭山 · 眉山',                   countdownSec: 235, headwaySec: 1200 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',                 stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江（乐山北） · 峨眉',     countdownSec: 410, headwaySec: 1500 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',                 stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',     countdownSec: 410, headwaySec: 1500 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都南 · 成都东 · 成都站 · 安靖）',   countdownSec: 545, headwaySec: 900 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CG', 'CO', 'CY'], activeIdx: 2, tier: '快车',   dest: '雅安',                 stops: '崇州 · 邛崃 · 蒲江 · 名山 · 雅安',             countdownSec: 18,  headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CQ', 'CO', 'CY'], activeIdx: 2, tier: '普通车', dest: '元通（崇州支线）',     stops: '温江 · 崇州 · 道明 · 元通',                     countdownSec: 260, headwaySec: 1200 },
@@ -5711,7 +5716,7 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: ['CK', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '彭州',             stops: '郫县西 · 彭州',                                             countdownSec: 800, headwaySec: 1080 },
         { hubId: 'xipu', zone: 'metro', interchange: true, platform: '2F 同台 2站台', line: 'M2', through: null,               activeIdx: 0, tier: '普通车', dest: '龙泉驿',           stops: '沿途各站停靠 · 经 成都东客站 · 龙泉驿火车站（换乘国铁成都龙泉驿）',                                               countdownSec: 34,  headwaySec: 240 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CY'], activeIdx: 0, tier: '快车',   dest: '雅安',             stops: '成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',                 countdownSec: 145, headwaySec: 1200 },
-        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CQ'], activeIdx: 0, tier: '快车',   dest: '金堂',            stops: '成都西 · 成都南 · 成都东 · 成都站 · 新都东 · 青白江东 · 金堂',                 countdownSec: 360, headwaySec: 1200 },
+        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CQ'], activeIdx: 0, tier: '快车',   dest: '金堂',            stops: '成都西 · 成都南 · 成都东 · 成都站 · 青白江东 · 金堂',                 countdownSec: 360, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CY'], activeIdx: 0, tier: '普通车', dest: '邛崃',             stops: '沿途各站停靠 · 经 成都西',                                               countdownSec: 580, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CK'], activeIdx: 0, tier: '普通车', dest: '眉山',             stops: '成都西 · 双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 690, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: null,               activeIdx: 0, tier: '普通车', dest: '成都站（地铁火车北站）', stops: '沿途各站停靠',                                           countdownSec: 865, headwaySec: 1080 },
@@ -6625,7 +6630,7 @@ body[data-view="map"] .brand small::after{content:""}
                 renderMiniNode(96, 92, 'node', '离堆公园', '离堆支线', 'left') +
                 renderMiniNode(96, 171, 'node', '元通', '崇州支线', 'left') +
                 renderMiniNode(96, 209, 'node', '邛崃/蒲江/雅安', '普通/快车', 'bottom') +
-                renderMiniNode(230, 316, 'station', '夹江（乐山北）', '', 'top', { line: 'CK' }) +
+                renderMiniNode(230, 316, 'station', '夹江', '', 'top', { line: 'CK' }) +
                 renderMiniNode(188, 316, 'node', '峨眉', '经眉山·仅普通车', 'left') +
                 renderMiniNode(618, -38, 'station', '青白江', '', 'top', { line: 'CQ' }) +
                 renderMiniNode(992, -38, 'node', '金堂', 'CQ终点·仅普通车', 'right') +
@@ -7356,8 +7361,8 @@ body[data-view="map"] .brand small::after{content:""}
         '离堆公园':           { name: '离堆公园站',               rail: '国铁·离堆公园站', kind: 'terminal', lines: ['CG'], sub: 'CG 离堆支线终点', note: 'CG 成灌线离堆支线地下终点站，自聚源站分岔直入都江堰核心城区与灌县古城。' },
         '元通':               { name: '元通站',                   rail: '国铁·元通站', kind: 'terminal', lines: ['CY'], sub: 'CY 崇州支线终点', note: 'CY 成雅线崇州支线北端终点站，自崇州站分岔经道明至元通并配套崇州动车所，服务崇州古镇片区公交化通勤。' },
         '邛崃/蒲江/雅安':     { name: '邛崃 / 蒲江 / 雅安',       rail: '国铁·成雅主线', kind: 'terminal', lines: ['CY'], sub: 'CY 主线终到方向（普通/快车）', note: 'CY 成雅线主线西南辐射方向，自成都西经温江、崇州、大邑、邛崃、蒲江终到雅安，取消直达仅开行普通车与快车。' },
-        '峨眉':               { name: '峨眉站',                   rail: '国铁·峨眉站', kind: 'terminal', lines: ['CK'], sub: 'CK 成昆线南端终点（仅普通车）', note: 'CK 成昆线市域化南端终点站，自成都南（或成都西经红牌楼西南三角线不经成都南）经必停双流南、新津、彭山、眉山、夹江（乐山北）直达峨眉，全系按普通车运行。' },
-        '金堂':               { name: '金堂站',                   rail: '国铁·金堂站',     kind: 'terminal', lines: ['CQ'], sub: 'CQ 成青金线终点（仅普通车）', note: 'CQ 成青金线终点，自成都站向西出站后与 CO、CG 并行北上，分开后继续向北，再折向东经新都东、青白江东至金堂，取消快车仅开行普通车（跨线经 CO 环线段按快车运行）。' }
+        '峨眉':               { name: '峨眉站',                   rail: '国铁·峨眉站', kind: 'terminal', lines: ['CK'], sub: 'CK 成昆线南端终点（仅普通车）', note: 'CK 成昆线市域化南端终点站，自成都南（或成都西经红牌楼西南三角线不经成都南）经必停双流南、新津、彭山、眉山、夹江直达峨眉，全系按普通车运行。' },
+        '金堂':               { name: '金堂站',                   rail: '国铁·金堂站',     kind: 'terminal', lines: ['CQ'], sub: 'CQ 成青金线终点（仅普通车）', note: 'CQ 成青金线终点，自成都站向西出站后与 CO、CG 并行北上，分开后继续向北，再折向东经青白江东至金堂，取消快车仅开行普通车（跨线经 CO 环线段按快车运行）。' }
       };
 
       function resolveStationByKey(key) {
@@ -7398,7 +7403,7 @@ body[data-view="map"] .brand small::after{content:""}
         }
         if (st.kind === 'intermediate') {
           var it = (LINE_MAP[(st.lines || [])[0]] || {}).tier;
-          var iLbl = it === 'C' ? '国铁市域中间站' : (it === 'S' ? '市域铁路中间站' : '非换乘关键站');
+          var iLbl = (st.lines || []).length >= 2 ? '共轨中间站' : (it === 'C' ? '国铁市域中间站' : (it === 'S' ? '市域铁路中间站' : '非换乘关键站'));
           return { label: iLbl, cls: '', color: (LINE_MAP[(st.lines || [])[0]] || {}).hex || '#0284c7', eyebrow: 'INTERMEDIATE STATION' };
         }
         if (st.kind === 'terminal') return { label: '线路端头 / 辐射终点站', cls: 'kind-branch', color: '#0284c7', eyebrow: 'CORRIDOR TERMINAL' };
@@ -7864,8 +7869,8 @@ body[data-view="map"] .brand small::after{content:""}
         // 跨线、共轨与国铁支线分岔关键节点（大节点采用微圆角方形块，常规接轨点采用圆角胶囊）
         { id: 'fengtai',     name: '凤台三路', sub: 'E18·S11 跨线',           kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 660,  y: 130, dx: -16, dy: -2,  anchor: 'end',    lines: ['E18', 'S11'], note: 'E18 五期北延与 S11 德阳线跨线直通接轨站，实现天府机场—火车南站—火车北站—德阳北站贯通运行' },
         { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 604, y: -70, dx: -11, dy: 4, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
-        { id: 'qingbaijiang', name: '青白江', kind: 'intermediate', minViewWidth: 740, x: 818, y: 0, dx: 0, dy: -11, anchor: 'middle', lines: ['CQ'], sub: '青白江东站', note: '成青金线中间站（青白江东站），位于新都东与金堂之间，部分列车在本站终到。' },
-        { id: 'jiajiang', name: '夹江（乐山北）', kind: 'intermediate', x: 223, y: 935, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江（乐山北）前往峨眉。' },
+        { id: 'qingbaijiang', name: '青白江', kind: 'intermediate', minViewWidth: 740, x: 794, y: 0, dx: 0, dy: -11, anchor: 'middle', lines: ['CQ'], sub: '青白江东站', note: '成青金线中间站（青白江东站），位于成都站与金堂之间，部分列车在本站终到。' },
+        { id: 'jiajiang', name: '夹江', kind: 'intermediate', x: 223, y: 935, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江前往峨眉。' },
         { id: 'anjing',      name: '安靖',     sub: 'CO/CG 正线',            kind: 'junction', juncPill: { w: 12, h: 22, orient: 'v' }, x: 392,  y: 137, dx: 10,  dy: -22, anchor: 'start',  lines: ['CO', 'CG'], note: 'CO 与 CG 从成都站出站后与 CQ 并行北上，再一起西折至安靖。CQ 不经本站。成都西往犀浦可走西侧联络线绕过本站。' },
         { id: 'pixianxi',    name: '郫县西',   sub: 'CG彭州支线分岔',         kind: 'branch',   x: 178,  y: 113, dx: 12,  dy: -8,  anchor: 'start',    lines: ['CG'], note: 'CG 成灌线主线与彭州支线接轨分岔站：北上分支经新民场、三道堰至彭州，西北正线继续前往聚源、都江堰及青城山' },
         { id: 'juyuan',      name: '聚源',     sub: 'CG离堆支线分岔',         kind: 'branch',   x: 125,  y: 60,  dx: 11,  dy: -6,  anchor: 'start',  lines: ['CG'], note: 'CG 成灌线主线与离堆公园支线接轨分岔站：主线向西经都江堰至青城山，离堆支线向西北分出，终到离堆公园' },
@@ -7976,8 +7981,9 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'jinshilu',     name: '金石路',     kind: 'transfer', x: 810, y: 652, dx: 9,   dy: -6,  anchor: 'start',  lines: ['M6', 'M30'] },
         { id: 'jr_east',      name: '金融城东',   kind: 'transfer', x: 810, y: 672, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M6', 'M9'] },
         { id: 'jiaozi',       name: '娇子立交',   kind: 'transfer', x: 960, y: 595, dx: 12,  dy: -6,  anchor: 'start',  lines: ['M30', 'E13'] },
-        { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1070, y: 595, dx: 9,  dy: -6,  anchor: 'start',  lines: ['M2', 'M30'] },
-        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1130, y: 625, dx: -10, dy: 17, anchor: 'end', lines: ['M2', 'M30'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 20 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出闸换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiDy: 41, note: 'M2 龙泉驿火车站与 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
+        { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1070, y: 595, dx: 10, dy: 18, anchor: 'start', lines: ['M2', 'M30'] },
+        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1160, y: 595, dx: 0, dy: -26, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 32 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -38, note: 'M2 龙泉驿火车站与南侧 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
+        { id: 'longquanyi_rs_south', name: '龙泉驿火车站南', kind: 'transfer', x: 1160, y: 659, dx: 14, dy: 4, anchor: 'start', lines: ['M30'], sub: 'M30 东端终点 · 出站换乘 M2 / 国铁', outTransfer: 'M30（龙泉驿火车站南）↔ M2（龙泉驿火车站）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiHideLabel: true, note: 'M30 金融城线东端终点站，可地面出闸换乘北侧 M2 龙泉驿火车站（30 分钟内连续计费）及国铁·成都龙泉驿站' },
         { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 978.5, y: 613.5, dx: 9,   dy: -4,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
         { id: 'century',      name: '世纪城',     kind: 'transfer', x: 660, y: 732, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'] },
         { id: 'tianfu5th',    name: '天府五街',   kind: 'intermediate', x: 656, y: 766, dx: 16,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '高新南区软件园与天府大道南段核心车站，位于世纪城与海昌路之间。' },
@@ -7987,12 +7993,15 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'tf_cbd',       name: '天府商务区', kind: 'transfer', x: 656, y: 890, dx: 16,  dy: -7,  anchor: 'start',  lines: ['M1', 'E19'] },
         { id: 'xibocheng',    name: '西博城',     kind: 'transfer', x: 660, y: 930, dx: -14, dy: -6,  anchor: 'end',    lines: ['M1', 'M6', 'E18'], note: '天府新区南部三线枢纽，M1、E18 南北普快并行通道在此换乘 M6 望丛天府线' },
         { id: 'xinglonghu',   name: '兴隆湖',     kind: 'intermediate', x: 656, y: 990, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '天府新区兴隆湖科学城片区核心车站，位于西博城与科学城终点之间。' },
-        { id: 'dayuan',       name: '大源',       kind: 'intermediate', x: 530, y: 745, dx: -10, dy: 4,   anchor: 'end',    lines: ['M5'], sub: 'M5 大丰剑南线', note: '高新南区大源商务与居住片区核心车站，位于锦城大道与南湖立交之间。' },
-        { id: 'nanhu',        name: '南湖立交',   kind: 'intermediate', x: 530, y: 818, dx: -10, dy: 4,   anchor: 'end',    lines: ['M5'], sub: 'M5 大丰剑南线', note: '剑南大道南段与天府新区北部门户关键节点，位于大源与怡心湖之间。' },
+        { id: 'dayuan',       name: '大源',       kind: 'intermediate', x: 530, y: 734, dx: -10, dy: 4,   anchor: 'end',    lines: ['M5'], sub: 'M5 大丰剑南线', note: '高新南区大源商务与居住片区核心车站，位于锦城大道与南湖立交之间。' },
+        { id: 'nanhu',        name: '南湖立交',   kind: 'intermediate', x: 530, y: 824, dx: -10, dy: 4,   anchor: 'end',    lines: ['M5'], sub: 'M5 大丰剑南线', note: '剑南大道南段与天府新区北部门户关键节点，位于大源与怡心湖之间。' },
         { id: 'yixinhu',      name: '怡心湖',     kind: 'transfer', x: 530, y: 890, dx: -11, dy: 15,  anchor: 'end',    lines: ['M5', 'E19'] },
         { id: 'huilong',      name: '回龙',       kind: 'transfer', x: 530, y: 975, dx: 11,  dy: 14,  anchor: 'start',  lines: ['M5', 'M6'], note: 'M5 大丰剑南线与 M6 望丛天府线南段核心换乘站' },
         { id: 'xinchuanlu',   name: '新川路',     kind: 'intermediate', x: 810, y: 745, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M6'], sub: 'M6 望丛天府线', note: '高新南区新川创新科技园片区重要车站，位于金融城东与麓山大道之间。' },
         { id: 'lushandadao',  name: '麓山大道',   kind: 'intermediate', x: 810, y: 818, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M6'], sub: 'M6 望丛天府线', note: '天府新区万安与麓山片区关键车站，位于新川路与西博城之间。' },
+        { id: 'jingronghui',  name: '菁蓉汇',     kind: 'intermediate', sharedPair: 'h', x: 595, y: 760, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 高新南区', note: '高新南区益州大道核心创新创业片区车站，M16 益州线与 M23 红星线共轨停靠。' },
+        { id: 'zhanhualu',    name: '站华路',     kind: 'intermediate', sharedPair: 'h', x: 595, y: 796, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 华阳片区', note: '益州大道南段华阳居住与通勤片区车站，位于菁蓉汇与天保大道之间，M16 与 M23 共轨停靠。' },
+        { id: 'tianbaodadao', name: '天保大道',   kind: 'intermediate', sharedPair: 'h', x: 595, y: 850, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 天府新区', note: '天府新区益州大道南段重要中间站，位于站华路与红莲之间，M16 与 M23 共轨停靠并向南衔接 S5 眉山线。' },
 
         // 国铁市域 C 线及市域快线 E / S 线区县级车站（20 个非换乘中间站 + 2 个换乘站）
         { id: 'dujiangyan',    name: '都江堰',   kind: 'intermediate', x: 80,   y: 60,   dx: -5,  dy: -11, anchor: 'middle', lines: ['CG'], sub: 'CG 成灌线 · 都江堰市', note: '成灌线都江堰市核心车站，位于聚源与青城山之间，普快车均停靠。' },
@@ -8004,7 +8013,6 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'xinjin_ck',     name: '新津',     kind: 'intermediate', x: 343,  y: 815,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 新津区', note: '成昆线市域段新津区车站，位于双流南与彭山之间。' },
         { id: 'pengshan',      name: '彭山',     kind: 'intermediate', x: 303,  y: 855,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山彭山区', note: '成昆线市域段眉山市彭山区车站，位于新津与眉山之间。' },
         { id: 'meishan_ck',    name: '眉山',     kind: 'intermediate', x: 263,  y: 895,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山市', note: '成昆线市域段眉山市核心车站，部分市域普通车在此终到或继续南下夹江、峨眉。' },
-        { id: 'xindudong',     name: '新都东',   kind: 'intermediate', x: 714,  y: 0,    dx: 0,   dy: 18,  anchor: 'middle', lines: ['CQ'], sub: 'CQ 成青金线 · 新都区', note: '成青金线新都区车站，位于成都站与青白江东之间。' },
         { id: 'banzhuyuan',    name: '斑竹园',   kind: 'intermediate', x: 656,  y: 56,   dx: -10, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 新都区', note: 'S11 德阳线新都区核心车站，位于凤台三路与濛阳之间。' },
         { id: 'mengyang',      name: '濛阳',     kind: 'intermediate', x: 640,  y: -34,  dx: 11,  dy: -4,  anchor: 'start',  lines: ['S11'], sub: 'S11 德阳线 · 彭州濛阳', note: 'S11 德阳线彭州市濛阳片区车站，衔接彭州东部与广汉三星堆。' },
         { id: 'deyangnan',     name: '德阳南',   kind: 'intermediate', x: 584,  y: -132, dx: -11, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 德阳旌阳区', note: 'S11 德阳线进入德阳主城区南门户核心车站，位于广汉三星堆与德阳北站之间。' },
@@ -8077,7 +8085,7 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'CK', isRail: true, width: 4.8,
           paths: [
-            // 自成都南站国铁下区 (660,635) 先水平平行向西 137px，越过中心密集区后于 (523,635) 再向西南 45° 直奔双流南 (383,775) -> 新津 -> 彭山 -> 眉山 -> 夹江（乐山北） -> 峨眉！
+            // 自成都南站国铁下区 (660,635) 先水平平行向西 137px，越过中心密集区后于 (523,635) 再向西南 45° 直奔双流南 (383,775) -> 新津 -> 彭山 -> 眉山 -> 夹江 -> 峨眉！
             [[660, 635], [523, 635], [383, 775], [183, 975]]
           ],
           endBadges: [{ x: 166, y: 992, tx: 183, ty: 975, label: '峨眉', ldx: -18, ldy: 4, lanchor: 'end' }]
@@ -8124,10 +8132,10 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M2', width: 4.2,
           paths: [
-            // 犀浦(226,165 与CG平行错开8.5px) -> 迎宾大道(M12) -> 羊犀立交(M27) -> 一品天下 -> 中医大 -> 人民公园 -> 天府广场 -> 春熙路 -> 牛王庙 -> 东大路 -> 成都东客站 -> 南下惠王陵(M30) -> 东行龙泉驿火车站(M30) -> 龙泉驿
-            [[222, 169], [378, 325], [440, 325], [475, 360], [530, 360], [580, 410], [760, 410], [805, 455], [1050, 455], [1070, 475], [1070, 610], [1085, 625], [1180, 625], [1210, 655]]
+            // 犀浦(226,165 与CG平行错开8.5px) -> 迎宾大道(M12) -> 羊犀立交(M27) -> 一品天下 -> 中医大 -> 人民公园 -> 天府广场 -> 春熙路 -> 牛王庙 -> 东大路 -> 成都东客站 -> 南下惠王陵 -> 东行龙泉驿火车站(出站换乘M30/国铁) -> 龙泉驿
+            [[222, 169], [378, 325], [440, 325], [475, 360], [530, 360], [580, 410], [760, 410], [805, 455], [1050, 455], [1070, 475], [1070, 595], [1242, 595]]
           ],
-          endBadges: [{ x: 1226, y: 670, tx: 1210, ty: 655, label: '龙泉驿', ldx: 16, ldy: 4, lanchor: 'start' }]
+          endBadges: [{ x: 1266, y: 595, tx: 1242, ty: 595, label: '龙泉驿', ldx: 16, ldy: 4, lanchor: 'start' }]
         },
         {
           code: 'M3', width: 4.2,
@@ -8226,11 +8234,11 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M30', width: 4.0,
           paths: [
-            // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 娇子立交 -> 惠王陵(换乘 M2) -> 龙泉驿火车站(再次换乘 M2)
-            [[335, 670], [462, 670], [480, 652], [848, 652], [905, 595], [1100, 595], [1150, 645]]
+            // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 娇子立交 -> 惠王陵(换乘 M2) -> 龙泉驿火车站南(出站换乘 M2 龙泉驿火车站/国铁)
+            [[335, 670], [462, 670], [480, 652], [848, 652], [905, 595], [1070, 595], [1070, 615], [1114, 659], [1160, 659]]
           ],
           endBadges: [
-            { x: 1168, y: 663, tx: 1150, ty: 645, label: '龙泉驿火车站南', ldx: 0, ldy: 22, lanchor: 'middle' }
+            { x: 1160, y: 685 }
           ]
         },
 
@@ -8607,7 +8615,7 @@ body[data-view="map"] .brand small::after{content:""}
             '<text x="508" y="692" text-anchor="end" class="netmap-label-sub" style="font-size:8.5px;">△ CK三角线(不经南站)</text>' +
             '<text x="1030" y="1114" text-anchor="start" class="netmap-label-junc-sub" style="font-size:8.6px;">△ S3福田三角线(往机场不经福田)</text>' +
             '<text x="584" y="104" text-anchor="start" class="netmap-label-sub" style="font-size:8.8px;">CQ 往金堂</text>' +
-            '<text x="584" y="800" text-anchor="end" class="netmap-label-junc-sub">M16/M23共轨</text>' +
+            '<text x="584" y="781" text-anchor="end" class="netmap-label-junc-sub">M16/M23共轨</text>' +
             '<text x="1156" y="983" text-anchor="end" class="netmap-label-junc-sub">南北向四线通道</text>' +
           '</g>'
         );
@@ -8707,10 +8715,23 @@ body[data-view="map"] .brand small::after{content:""}
             );
             labelHtml = '<text class="netmap-label" x="' + n.dx + '" y="' + n.dy + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.name) + '</text>';
           } else if (n.kind === 'intermediate') {
-            var iCode = (n.lines || [])[0] || '';
-            var iLine = LINE_MAP[iCode];
-            var iHex = iLine ? iLine.hex : 'var(--map-node-stroke)';
-            marker = '<circle class="netmap-node-intermediate" data-line="' + escapeHtml(iCode) + '" cx="0" cy="0" r="3.7" stroke="' + iHex + '"/>';
+            if (n.sharedPair === 'h' && n.lines && n.lines.length >= 2) {
+              var c0 = n.lines[0], c1 = n.lines[1];
+              var h0 = (LINE_MAP[c0] && LINE_MAP[c0].hex) || 'var(--map-node-stroke)';
+              var h1 = (LINE_MAP[c1] && LINE_MAP[c1].hex) || 'var(--map-node-stroke)';
+              marker = (
+                '<g class="netmap-node-intermediate-pair">' +
+                  '<rect x="-8.4" y="-4.4" width="16.8" height="8.8" rx="4.4" fill="var(--map-halo)" style="pointer-events:none;"/>' +
+                  '<circle class="netmap-node-intermediate" data-line="' + escapeHtml(c0) + '" cx="-4" cy="0" r="3.2" stroke="' + h0 + '"/>' +
+                  '<circle class="netmap-node-intermediate" data-line="' + escapeHtml(c1) + '" cx="4" cy="0" r="3.2" stroke="' + h1 + '"/>' +
+                '</g>'
+              );
+            } else {
+              var iCode = (n.lines || [])[0] || '';
+              var iLine = LINE_MAP[iCode];
+              var iHex = iLine ? iLine.hex : 'var(--map-node-stroke)';
+              marker = '<circle class="netmap-node-intermediate" data-line="' + escapeHtml(iCode) + '" cx="0" cy="0" r="3.7" stroke="' + iHex + '"/>';
+            }
             labelHtml = '<text class="netmap-label" x="' + n.dx + '" y="' + n.dy + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.name) + '</text>';
           } else if (n.lines.length >= 3) {
             marker = (
@@ -8739,13 +8760,15 @@ body[data-view="map"] .brand small::after{content:""}
           if (n.railMark) {
             // 与枢纽同一视觉语言：连接桥 + 深色国铁站块（火车头图标），站名下方加注国铁站名
             var rm = n.railMark;
-            var rmBridge = n.outTransfer
-              ? '<line class="netmap-hub-bridge is-osi" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>'
-              : '<line class="netmap-hub-bridge" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>' +
-                '<line class="netmap-hub-bridge-core" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>';
+            var rmBridge = (n.outTransfer && n.osiTo)
+              ? ''
+              : (n.outTransfer
+                ? '<line class="netmap-hub-bridge is-osi" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>'
+                : '<line class="netmap-hub-bridge" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>' +
+                  '<line class="netmap-hub-bridge-core" x1="0" y1="0" x2="' + rm.x + '" y2="' + rm.y + '"/>');
             marker = (
               '<g class="netmap-hub-body">' +
-                '<rect x="' + (rm.x - 10) + '" y="' + (rm.y - 10) + '" width="20" height="20" rx="8" fill="var(--map-halo)"/>' +
+                '<rect x="' + (rm.x - 9) + '" y="' + (rm.y - 9) + '" width="18" height="18" rx="7" fill="var(--map-halo)"/>' +
                 rmBridge +
                 marker +
                 '<rect class="netmap-hub-railblock" x="' + (rm.x - 7.5) + '" y="' + (rm.y - 7.5) + '" width="15" height="15" rx="4.5"/>' +
@@ -8937,14 +8960,14 @@ body[data-view="map"] .brand small::after{content:""}
           note: '仅开行普通车，全部列车停靠双流南。',
           groups: [{ title: '', stations: [
             ['成都南', 1, 'o', 'south'], ['双流南', 4, 'o', 'shuangliu_c'], ['新津', 7, 'o', 'xinjin_ck'], ['彭山', 10, 'o', 'pengshan'],
-            ['眉山', 13, 'o', 'meishan_ck'], ['夹江（乐山北）', 17, 'o', 'jiajiang'], ['峨眉', 20, 'o']
+            ['眉山', 13, 'o', 'meishan_ck'], ['夹江', 17, 'o', 'jiajiang'], ['峨眉', 20, 'o']
           ] }]
         },
         {
           code: 'CQ', tiers: ['普通车'],
           note: '仅开行普通车；自西向东接入成都站。',
           groups: [{ title: '', stations: [
-            ['成都站', 1, 'o', 'north'], ['新都东', 4, 'o', 'xindudong'], ['青白江东', 7, 'o', 'qingbaijiang'], ['金堂', 10, 'o']
+            ['成都站', 1, 'o', 'north'], ['青白江东', 7, 'o', 'qingbaijiang'], ['金堂', 10, 'o']
           ] }]
         },
         {
