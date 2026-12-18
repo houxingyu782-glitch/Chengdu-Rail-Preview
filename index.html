@@ -8019,7 +8019,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'jr_east',      name: '金融城东',   kind: 'transfer', x: 810, y: 672, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M6', 'M9'] },
         { id: 'jiaozi',       name: '娇子立交',   kind: 'transfer', x: 965, y: 600, dx: 4,   dy: -16, anchor: 'middle', lines: ['M30', 'E13'] },
         { id: 'chengyulijiao', name: '成渝立交',  kind: 'intermediate', x: 1015, y: 520, dx: 11, dy: 4, anchor: 'start', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '三环东段门户车站，位于成都东客站与惠王陵之间。' },
-        { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1055, y: 600, dx: -10, dy: 20, anchor: 'end', lines: ['M2', 'M30'] },
+        { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1038, y: 583, dx: 7, dy: 34, anchor: 'middle', lines: ['M2', 'M30'] },
         { id: 'honghe',       name: '洪河',       kind: 'intermediate', x: 1102, y: 600, dx: 0, dy: 18, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '三圣乡与大面之间重要接驳车站，位于惠王陵与成都行政学院之间。' },
         { id: 'xzxy',         name: '成都行政学院', kind: 'intermediate', x: 1154, y: 600, dx: -4, dy: 18, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿西部门户重要车站，位于洪河与龙泉驿火车站之间。' },
         { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1218, y: 600, dx: 0, dy: -46, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: -21 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -58, note: 'M2 龙泉驿火车站与紧邻南侧的 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
@@ -8303,8 +8303,8 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M30', width: 4.0,
           paths: [
-            // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 保持在 CO(r=62) 外侧 45° 转至娇子立交 -> 惠王陵(换乘 M2 并短斜向北穿过 M2) -> 紧贴 M2 北侧 14px 平行东行 -> 龙泉驿火车站西侧垂直向南穿过 M2(90° 交叉) -> 东折终到龙泉驿火车站南(出站换乘 M2/国铁)
-            [[335, 670], [462, 670], [480, 652], [913, 652], [965, 600], [1055, 600], [1069, 586], [1194, 586], [1194, 624], [1218, 624]]
+            // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 保持在 CO(r=62) 外侧 45° 转至娇子立交 -> 45° 斜上穿过惠王陵(与 M2 斜段呈 X 形交叉) -> M2 北侧 28px 平行东行 -> 龙泉驿火车站西侧垂直向南穿过 M2(90° 交叉) -> 东折终到龙泉驿火车站南(出站换乘 M2/国铁)
+            [[335, 670], [462, 670], [480, 652], [913, 652], [965, 600], [1021, 600], [1049, 572], [1194, 572], [1194, 624], [1218, 624]]
           ],
           endBadges: [
             { x: 1247, y: 624 }
