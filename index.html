@@ -4745,10 +4745,10 @@ body[data-view="map"] .brand small::after{content:""}
 </section>
 
 <header class="hero-card" data-page="directory">
-      <!-- 分层交互式 Pantone 色卡导览条（M 14 / E 5 / S 4 / C 5） -->
+      <!-- 分层交互式 Pantone 色卡导览条（M 16 / E 5 / S 4 / C 5） -->
       <div class="spectrum-box" aria-label="标准色卡导览条">
         <div class="spectrum-head">
-          <span class="spectrum-title mono">线路标准色  /  28 LINES</span>
+          <span class="spectrum-title mono">线路标准色  /  30 LINES</span>
           <div class="spectrum-readout" id="spectrumReadout">
             <span class="spectrum-readout-placeholder">点选色块查看线路详情</span>
           </div>
@@ -4805,7 +4805,7 @@ body[data-view="map"] .brand small::after{content:""}
       </div>
     </section>
 
-    <!-- ==================== 第四章节：多维筛选与 28 条线路总览区 ==================== -->
+    <!-- ==================== 第四章节：多维筛选与 30 条线路总览区 ==================== -->
     <section class="controls-bar" data-page="directory" aria-label="线路多维筛选与视图切换">
       <div class="section-header controls-header">
         <span class="section-bar" style="background:#10069F;"></span>
@@ -4816,8 +4816,8 @@ body[data-view="map"] .brand small::after{content:""}
       </div>
       <div class="controls-row">
         <div class="tier-tabs" id="tierTabs">
-          <button type="button" class="btn active" data-tier="ALL">全部 (28)</button>
-          <button type="button" class="btn" data-tier="M">市区普线 M (14)</button>
+          <button type="button" class="btn active" data-tier="ALL">全部 (30)</button>
+          <button type="button" class="btn" data-tier="M">市区普线 M (16)</button>
           <button type="button" class="btn" data-tier="E">市域快线 E (5)</button>
           <button type="button" class="btn" data-tier="S">市域铁路 S (4)</button>
           <button type="button" class="btn" data-tier="C">国铁市域 C (5)</button>
@@ -4834,7 +4834,7 @@ body[data-view="map"] .brand small::after{content:""}
 
           <input type="search" class="search-input" id="searchInput" placeholder="搜索代号、线路名、起讫点或关键词..." aria-label="实时搜索线路" />
 
-          <span class="filter-count-badge mono" id="filterCountBadge">当前显示 28 / 28 条</span>
+          <span class="filter-count-badge mono" id="filterCountBadge">当前显示 30 / 30 条</span>
           <button type="button" class="btn" id="resetFilterBtn" disabled>重置筛选</button>
 
           <div class="view-toggle" role="group" aria-label="视图切换">
@@ -5041,11 +5041,11 @@ body[data-view="map"] .brand small::after{content:""}
     (function () {
       'use strict';
 
-      // ==================== 1. 层级元信息（M 14 / E 5 / S 4 / C 5） ====================
+      // ==================== 1. 层级元信息（M 16 / E 5 / S 4 / C 5） ====================
       var TIER_META = {
         M: {
-          chipLabel: 'M (14)',
-          title: '市区普线 M（14条）',
+          chipLabel: 'M (16)',
+          title: '市区普线 M（16条）',
           short: '市区普线 M',
           sub: 'URBAN METRO · 圆形白底粗彩环徽标 · 覆盖运营、在建及五期已批复主城骨干线网',
           color: '#10069F'
@@ -5174,6 +5174,24 @@ body[data-view="map"] .brand small::after{content:""}
           tiers: ['普通车'],
           desc: '五期已批复南北向加密干线，北起华西坝站与 M1 / E13 换乘，沿益州大道向南敷设；在天府一街以南与 M23 红星线共轨直通，并于红莲站衔接跨线直通 S5 眉山线。',
           relatedThrough: ['M23', 'S5']
+        },
+        {
+          code: 'M20', name: '锦江线', en: 'Line M20 · Jinjiang Line', tier: 'M', badgeType: 'ring',
+          status: '已批复', hex: '#7C4DFF', colorName: '鸢尾紫',
+          phase5Extension: false, phase5Note: '',
+          route: '应龙—林家坝—棬子树—四川师大—成都东客站—胜天路（应龙跨线直通 M22）',
+          tiers: ['普通车'],
+          desc: '五期已批复城东南南北向加密干线，北起胜天路，经成都东客站（换乘 M2 / M7 / CO）、四川师大（换乘 M7 / E13）、棬子树（换乘 M30）与林家坝（换乘 M9）至应龙，并与 M22 大源线跨线贯通运营。',
+          relatedThrough: ['M22']
+        },
+        {
+          code: 'M22', name: '大源线', en: 'Line M22 · Dayuan Line', tier: 'M', badgeType: 'ring',
+          status: '已批复', hex: '#16A37F', colorName: '碧玉绿',
+          phase5Extension: false, phase5Note: '',
+          route: '临江村—大源—金融后台—天府三街—陆肖—应龙（应龙跨线直通 M20）',
+          tiers: ['普通车'],
+          desc: '五期已批复高新南东西向加密干线，西起临江村，横穿大源（换乘 M5）、金融后台（换乘 M16 / M23）、天府三街（换乘 M1）与陆肖（换乘 M6）至应龙，并与 M20 锦江线跨线贯通运营。',
+          relatedThrough: ['M20']
         },
         {
           code: 'M23', name: '红星线', en: 'Line M23 · Hongxing Line', tier: 'M', badgeType: 'ring',
@@ -5432,15 +5450,17 @@ body[data-view="map"] .brand small::after{content:""}
           railStationLabel: '国铁：成都东站',
           en: 'Chengdu East Railway Station',
           sub: '东向主枢纽（对应国铁成都东站）· 国铁市域仅物理经过 CO 环线（CQ / CK 跨线经 CO 停靠）',
-          metroLines: ['M2', 'M7'],
+          metroLines: ['M2', 'M7', 'M20'],
           railLines: ['CO'],
-          metroZoneTitle: '地铁站台区 · 成都东客站（M2 · M7）',
+          metroZoneTitle: '地铁站台区 · 成都东客站（M2 · M7 · M20）',
           railZoneTitle: '国铁市域站台区 · 成都东站（仅 CO 环线 · CQ / CK 跨线停靠）',
           platformDirs: {
             '地铁 1站台': 'M2 西行 · 犀浦方向',
             '地铁 2站台': 'M2 东行 · 龙泉驿方向',
             '地铁 3站台': 'M7 内环（顺时针）· 火车南站方向',
             '地铁 4站台': 'M7 外环（逆时针）· 理工大学 / 火车北站方向',
+            '地铁 5站台': 'M20 南行 · 四川师大 / 应龙 / 跨线 M22 往天府三街 / 临江村方向',
+            '地铁 6站台': 'M20 北行 · 胜天路方向',
             '国铁 21站台': 'CO 内环南下 · 经成都南切入 CK 往双流南 / 眉山 / 夹江 / 峨眉，及往雅安 / 环城内环方向',
             '国铁 22站台': 'CO 外环北上 · 经成都站切入 CQ 往青白江 / 金堂，及往青城山 / 环城外环方向'
           },
@@ -5642,11 +5662,14 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: null,               activeIdx: 0, tier: '快车',   dest: '青城山',           stops: '犀浦 · 都江堰 · 青城山',                                 countdownSec: 790, headwaySec: 1500 },
 
         // ==================== 成都东客站 (east) ====================
-        // 地铁：M2(双向), M7(内外环)
+        // 地铁：M2(双向), M7(内外环), M20(双向·南行跨线直通 M22)
         { hubId: 'east', zone: 'metro', platform: '地铁 1站台', line: 'M2', through: null, activeIdx: 0, tier: '普通车', dest: '犀浦',                 stops: '沿途各站停靠 · 终到 犀浦（国铁犀浦站 2F 同台）', countdownSec: 18,  headwaySec: 240 },
         { hubId: 'east', zone: 'metro', platform: '地铁 2站台', line: 'M2', through: null, activeIdx: 0, tier: '普通车', dest: '龙泉驿',               stops: '沿途各站停靠 · 经 龙泉驿火车站（换乘国铁成都龙泉驿）', countdownSec: 145, headwaySec: 240 },
         { hubId: 'east', zone: 'metro', platform: '地铁 3站台', line: 'M7', through: null, activeIdx: 0, tier: '普通车', dest: '内环（火车南站方向）',   stops: '沿途各站停靠 · 经 火车南站 · 火车北站', countdownSec: 52,  headwaySec: 300 },
         { hubId: 'east', zone: 'metro', platform: '地铁 4站台', line: 'M7', through: null, activeIdx: 0, tier: '普通车', dest: '外环（理工大学方向）',   stops: '沿途各站停靠 · 经 火车北站 · 火车南站', countdownSec: 215, headwaySec: 300 },
+        { hubId: 'east', zone: 'metro', platform: '地铁 5站台', line: 'M20', through: ['M20', 'M22'], activeIdx: 0, tier: '普通车', dest: '临江村', stops: '沿途各站停靠 · 经 四川师大 · 应龙 · 陆肖 · 天府三街 · 大源', countdownSec: 75,  headwaySec: 360 },
+        { hubId: 'east', zone: 'metro', platform: '地铁 5站台', line: 'M20', through: null,           activeIdx: 0, tier: '普通车', dest: '应龙',   stops: '沿途各站停靠 · 经 四川师大 · 棬子树 · 林家坝', countdownSec: 255, headwaySec: 360 },
+        { hubId: 'east', zone: 'metro', platform: '地铁 6站台', line: 'M20', through: null,           activeIdx: 0, tier: '普通车', dest: '胜天路', stops: '沿途各站停靠', countdownSec: 110, headwaySec: 300 },
         // 国铁市域：仅物理经过 CO（跨线车在 CO 环线段统一按快车运行，CO 本线环城为各站停普通车）
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CQ', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山',                 countdownSec: 18,  headwaySec: 1080 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CK'],       activeIdx: 0, tier: '快车',   dest: '峨眉',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',   countdownSec: 175, headwaySec: 1500 },
@@ -7860,7 +7883,7 @@ body[data-view="map"] .brand small::after{content:""}
       var MAP_NODES = [
         // 七大核心示范枢纽（全部采用现代微圆角方形综合大枢纽标，彻底拉直经站主干线）
         { id: 'north',       name: '火车北站',             rail: '国铁·成都站',          hubId: 'north',   kind: 'hub',      hubMarks: { rail: { x: 0, y: -8, w: 26, h: 27 }, metro: { x: 0, y: 16, w: 24, h: 15 } }, x: 660,  y: 244, dx: 18,  dy: -28, subDy: 13, anchor: 'start',  lines: ['M1', 'M7', 'E18', 'CO', 'CG', 'CQ'], note: '国铁成都站西端，CO、CG 与 CQ 一同出站向北转弯。三线并行一段后，CO 和 CG 向西折往安靖，CQ 继续北行再折向东往金堂。下方为地铁火车北站（M1 / M7 / E18）。' },
-        { id: 'east',        name: '成都东客站',           rail: '国铁·成都东站',        hubId: 'east',    kind: 'hub',      hubMarks: { metro: { x: -20, y: 0, w: 17, h: 17 }, rail: { x: 20, y: 0, w: 22, h: 24 } },  x: 930,  y: 455, dx: 36,  dy: -18,  anchor: 'start',  lines: ['M2', 'M7', 'CO'], note: '左区地铁成都东客站（M2/M7），右区国铁成都东站（仅物理经过 CO 环线，CQ/CK 跨线经 CO 停靠）' },
+        { id: 'east',        name: '成都东客站',           rail: '国铁·成都东站',        hubId: 'east',    kind: 'hub',      hubMarks: { metro: { x: -16.5, y: 0, w: 23, h: 17 }, rail: { x: 20, y: 0, w: 22, h: 24 } },  x: 930,  y: 455, dx: 36,  dy: -18,  anchor: 'start',  lines: ['M2', 'M7', 'M20', 'CO'], note: '左区地铁成都东客站（M2/M7/M20，M20 南下于应龙跨线直通 M22），右区国铁成都东站（仅物理经过 CO 环线，CQ/CK 跨线经 CO 停靠）' },
         { id: 'south',       name: '火车南站',             rail: '国铁·成都南站',        hubId: 'south',   kind: 'hub',      hubMarks: { metro: { x: 0, y: -17.5, w: 24, h: 15 }, rail: { x: 0, y: 13, w: 26, h: 25 } }, x: 660,  y: 617.5, dx: 18,  dy: 1.5, subDy: 27.5, anchor: 'start',  lines: ['M1', 'M7', 'E18', 'CO', 'CK'], note: '上区地铁火车南站（M1/M7/E18），下区国铁成都南站（CO 与 CK 平行向西直出）' },
         { id: 'west',        name: '成都西站',             rail: '国铁·成都西站',        hubId: 'west',    kind: 'hub',      hubMarks: { metro: { x: -9, y: 0, w: 16, h: 16 }, rail: { x: 9.5, y: 0, w: 18, h: 22 } }, x: 275,  y: 410, dx: -22, dy: -20, anchor: 'end',    lines: ['M4', 'M9', 'CO', 'CY'], note: '左区地铁（M4/M9 靠外侧贯通），右区国铁成都西站（CO/CY 靠城内侧，CY 经南咽喉对称平滑三角线双向接轨 CO）' },
         { id: 'xipu',        name: '犀浦站',               rail: '国铁·犀浦站 2F同台',   hubId: 'xipu',    kind: 'hub', minViewWidth: 440,      x: 226,  y: 165, dx: 14,  dy: -27, anchor: 'start',    lines: ['M2', 'M6', 'CG'], note: '高架 2F 地铁 M2 与国铁 CG 零距离同台换乘，地下换乘 M6' },
@@ -7883,6 +7906,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'airport_t34', name: '天府机场3号4号航站楼', sub: '四线共经 · S13终点', kind: 'junction', juncPill: { w: 36, h: 15, orient: 'h', splitX: 7, rx: 4.2 }, x: 1181, y: 1015, dx: 26,  dy: 2,   anchor: 'start',  lines: ['E18', 'E19', 'S3', 'S13'], note: '位于福田与 T1/T2 之间，经过线路与 T1/T2 一致（E18·E19·S3 共轨 + S13 终点）' },
         { id: 'tf_north',    name: '天府机场北', sub: 'E19/S3终点',          kind: 'junction', juncPill: { w: 36, h: 15, orient: 'h', splitX: 7, rx: 4.2 }, x: 1181, y: 885, dx: -24, dy: -4,  anchor: 'end',    lines: ['E18', 'E19', 'S3', 'S13'], note: 'E19 与 S3 共轨运行终点；E18 五期东延至简阳南站；S13 北接龙安/E13' },
         { id: 'longan',      name: '龙安',     sub: 'E13·S13 跨线',          kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 1045, y: 680, dx: -15, dy: 14,  anchor: 'end',    lines: ['E13', 'S13'], note: 'E13 滨江快线与 S13 天府空港·龙泉线跨线直通接轨站，构成城东第二空港快线走廊' },
+        { id: 'yinglong',    name: '应龙',     sub: 'M20·M22 跨线',          kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 892,  y: 746, dx: 15,  dy: 4,   anchor: 'start',  lines: ['M20', 'M22'], note: 'M20 锦江线与 M22 大源线跨线直通接轨站，串联高新南大源、天府三街、陆肖与四川师大、成都东客站' },
 
         // M7 环线全部换乘站
         { id: 'chadianzi',    name: '茶店子',     kind: 'transfer', x: 440, y: 290, dx: -6,  dy: 27,  anchor: 'end',    lines: ['M7', 'M12'] },
@@ -7895,7 +7919,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'cdut',         name: '理工大学',   kind: 'transfer', x: 910, y: 300, dx: -10, dy: -6,  anchor: 'end',  lines: ['M7', 'M8'] },
         { id: 'shuangdian',   name: '双店路',     kind: 'transfer', x: 910, y: 335, dx: 11,  dy: -5,  anchor: 'start',  lines: ['M7', 'M12'] },
         { id: 'huaishudian',  name: '槐树店',     kind: 'transfer', x: 910, y: 360, dx: 11,  dy: 13,  anchor: 'start',  lines: ['M4', 'M7'] },
-        { id: 'sicnu',        name: '四川师大',   kind: 'transfer', x: 910, y: 545, dx: 11,  dy: -6,  anchor: 'start',  lines: ['M7', 'E13'] },
+        { id: 'sicnu',        name: '四川师大',   kind: 'transfer', x: 913.5, y: 548.5, dx: 12,  dy: -8,  anchor: 'start',  lines: ['M7', 'E13', 'M20'] },
         { id: 'liulichang',   name: '琉璃场',     kind: 'transfer', x: 810, y: 600, dx: 10,  dy: 13,  anchor: 'start',  lines: ['M6', 'M7'] },
         { id: 'sanwayao',     name: '三瓦窑',     kind: 'transfer', x: 764, y: 600, dx: 10,  dy: -9,  anchor: 'start',  lines: ['M7', 'M23'] },
         { id: 'shenxianshu',  name: '神仙树',     kind: 'transfer', x: 530, y: 600, dx: 9,   dy: -9,  anchor: 'start',  lines: ['M5', 'M7'] },
@@ -7998,23 +8022,29 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'lianshanpo',   name: '连山坡',     kind: 'intermediate', x: 1292, y: 600, dx: 0, dy: 26, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿东安湖及连山坡片区车站，位于大面铺与龙平路之间。' },
         { id: 'longpinglu',   name: '龙平路',     kind: 'intermediate', x: 1326, y: 600, dx: 0, dy: -11, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿主城核心商圈车站，位于连山坡与龙泉驿终点之间。' },
         { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 982.5, y: 617.5, dx: 9,   dy: 22,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
-        { id: 'century',      name: '世纪城',     kind: 'transfer', x: 660, y: 732, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'] },
-        { id: 'tianfu5th',    name: '天府五街',   kind: 'intermediate', x: 656, y: 766, dx: 16,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '高新南区软件园与天府大道南段核心车站，位于世纪城与海昌路之间。' },
+        { id: 'quanzishu',    name: '棬子树',     kind: 'transfer', x: 892, y: 652, dx: -10, dy: 14,  anchor: 'end',    lines: ['M20', 'M30'], note: 'M20 锦江线与 M30 金融城线换乘站' },
+        { id: 'linjiaba',     name: '林家坝',     kind: 'transfer', x: 892, y: 672, dx: 10,  dy: 14,  anchor: 'start',  lines: ['M9', 'M20'], note: 'M9 外环线与 M20 锦江线换乘站' },
+        { id: 'sanshenghuaxiang', name: '三圣花乡', kind: 'intermediate', x: 892, y: 710, dx: 11, dy: 4, anchor: 'start', lines: ['M20'], sub: 'M20 锦江线', note: '锦江区三圣花乡片区车站，位于林家坝与应龙之间。' },
+        { id: 'century',      name: '世纪城',     kind: 'transfer', x: 660, y: 710, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'] },
+        { id: 'tianfu3rd',    name: '天府三街',   kind: 'transfer', x: 656, y: 746, dx: 16,  dy: -7,  anchor: 'start',  lines: ['M1', 'M22'], note: '高新南核心商务区换乘站，M1 天府南北线与 M22 大源线十字交汇' },
+        { id: 'tianfu5th',    name: '天府五街',   kind: 'intermediate', x: 656, y: 774, dx: 16,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '高新南区软件园与天府大道南段核心车站，位于天府三街与海昌路之间。' },
         { id: 'haichanglu',   name: '海昌路',     kind: 'transfer', x: 660, y: 802, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'], note: 'M1 天府南北线与 E18 天府空港快线在华阳片区的重要换乘站，E18 部分快车停靠本站。' },
         { id: 'guangfu',      name: '广福',       kind: 'intermediate', sub: 'M1 主线 / 五根松支线分岔', x: 656, y: 832, dx: -10, dy: 4,  anchor: 'end',      lines: ['M1'], note: 'M1 主线（往科学城）与五根松支线分岔站' },
         { id: 'luhu',         name: '麓湖',       kind: 'intermediate', x: 656, y: 862, dx: -10, dy: 4,   anchor: 'end',    lines: ['M1'], sub: 'M1 天府南北线', note: '天府大道南段麓湖生态城片区核心车站，位于广福与西博城之间。' },
         { id: 'tf_cbd',       name: '天府商务区', kind: 'transfer', x: 656, y: 890, dx: 16,  dy: -7,  anchor: 'start',  lines: ['M1', 'E19'] },
         { id: 'xibocheng',    name: '西博城',     kind: 'transfer', x: 660, y: 930, dx: -14, dy: -6,  anchor: 'end',    lines: ['M1', 'M6', 'E18'], note: '天府新区南部三线枢纽，M1、E18 南北普快并行通道在此换乘 M6 望丛天府线' },
         { id: 'xinglonghu',   name: '兴隆湖',     kind: 'intermediate', x: 656, y: 990, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '天府新区兴隆湖科学城片区核心车站，位于西博城与科学城终点之间。' },
-        { id: 'dayuan',       name: '大源',       kind: 'intermediate', x: 530, y: 734, dx: -10, dy: 4,   anchor: 'end',    lines: ['M5'], sub: 'M5 大丰剑南线', note: '高新南区大源商务与居住片区核心车站，位于锦城大道与南湖立交之间。' },
+        { id: 'dayuan',       name: '大源',       kind: 'transfer', x: 530, y: 746, dx: -10, dy: -7,  anchor: 'end',    lines: ['M5', 'M22'], note: '高新南区大源商务与居住片区核心换乘站，M5 大丰剑南线与 M22 大源线十字交汇。' },
         { id: 'nanhu',        name: '南湖立交',   kind: 'intermediate', x: 530, y: 824, dx: -10, dy: 4,   anchor: 'end',    lines: ['M5'], sub: 'M5 大丰剑南线', note: '剑南大道南段与天府新区北部门户关键节点，位于大源与怡心湖之间。' },
         { id: 'yixinhu',      name: '怡心湖',     kind: 'transfer', x: 530, y: 890, dx: -11, dy: 15,  anchor: 'end',    lines: ['M5', 'E19'] },
         { id: 'huilong',      name: '回龙',       kind: 'transfer', x: 530, y: 975, dx: 11,  dy: 14,  anchor: 'start',  lines: ['M5', 'M6'], note: 'M5 大丰剑南线与 M6 望丛天府线南段核心换乘站' },
-        { id: 'xinchuanlu',   name: '新川路',     kind: 'intermediate', x: 810, y: 745, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M6'], sub: 'M6 望丛天府线', note: '高新南区新川创新科技园片区重要车站，位于金融城东与麓山大道之间。' },
-        { id: 'lushandadao',  name: '麓山大道',   kind: 'intermediate', x: 810, y: 818, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M6'], sub: 'M6 望丛天府线', note: '天府新区万安与麓山片区关键车站，位于新川路与西博城之间。' },
-        { id: 'jingronghui',  name: '菁蓉汇',     kind: 'intermediate', sharedPair: 'h', x: 595, y: 760, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 高新南区', note: '高新南区益州大道核心创新创业片区车站，M16 益州线与 M23 红星线共轨停靠。' },
-        { id: 'zhanhualu',    name: '站华路',     kind: 'intermediate', sharedPair: 'h', x: 595, y: 796, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 华阳片区', note: '益州大道南段华阳居住与通勤片区车站，位于菁蓉汇与天保大道之间，M16 与 M23 共轨停靠。' },
-        { id: 'tianbaodadao', name: '天保大道',   kind: 'intermediate', sharedPair: 'h', x: 595, y: 850, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 天府新区', note: '天府新区益州大道南段重要中间站，位于站华路与红莲之间，M16 与 M23 共轨停靠并向南衔接 S5 眉山线。' },
+        { id: 'luxiao',       name: '陆肖',       kind: 'transfer', x: 810, y: 746, dx: -10, dy: -7,  anchor: 'end',    lines: ['M6', 'M22'], note: '高新南区中和片区重要换乘站，M6 望丛天府线与 M22 大源线交汇。' },
+        { id: 'xinchuanlu',   name: '新川路',     kind: 'intermediate', x: 810, y: 790, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M6'], sub: 'M6 望丛天府线', note: '高新南区新川创新科技园片区重要车站，位于陆肖与麓山大道之间。' },
+        { id: 'lushandadao',  name: '麓山大道',   kind: 'intermediate', x: 810, y: 832, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M6'], sub: 'M6 望丛天府线', note: '天府新区万安与麓山片区关键车站，位于新川路与西博城之间。' },
+        { id: 'jinronghoutai', name: '金融后台',  kind: 'transfer', x: 595, y: 746, dx: -11, dy: -8,  anchor: 'end',    lines: ['M16', 'M23', 'M22'], note: '高新南区金融后台片区三线换乘站，M16 / M23 共轨段与 M22 大源线十字交汇。' },
+        { id: 'jingronghui',  name: '菁蓉汇',     kind: 'intermediate', sharedPair: 'h', x: 595, y: 780, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 高新南区', note: '高新南区益州大道核心创新创业片区车站，M16 益州线与 M23 红星线共轨停靠。' },
+        { id: 'zhanhualu',    name: '站华路',     kind: 'intermediate', sharedPair: 'h', x: 595, y: 816, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 华阳片区', note: '益州大道南段华阳居住与通勤片区车站，位于菁蓉汇与天保大道之间，M16 与 M23 共轨停靠。' },
+        { id: 'tianbaodadao', name: '天保大道',   kind: 'intermediate', sharedPair: 'h', x: 595, y: 854, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 天府新区', note: '天府新区益州大道南段重要中间站，位于站华路与红莲之间，M16 与 M23 共轨停靠并向南衔接 S5 眉山线。' },
 
         // 国铁市域 C 线及市域快线 E / S 线区县级车站（20 个非换乘中间站 + 2 个换乘站）
         { id: 'dujiangyan',    name: '都江堰',   kind: 'intermediate', x: 80,   y: 60,   dx: -5,  dy: -11, anchor: 'middle', lines: ['CG'], sub: 'CG 成灌线 · 都江堰市', note: '成灌线都江堰市核心车站，位于聚源与青城山之间，普快车均停靠。' },
@@ -8222,6 +8252,26 @@ body[data-view="map"] .brand small::after{content:""}
           ],
           endBadges: [
             { x: 626, y: 490 }
+          ]
+        },
+        {
+          code: 'M20', width: 4.0,
+          paths: [
+            // 应龙(接轨M22) -> 三圣花乡 -> 林家坝(M9) -> 棬子树(M30) -> 45°东北平行M30跨CO -> 沿 x=917(距M7 7px) 经四川师大 -> 成都东客站 -> 东折胜天路
+            [[892, 746], [892, 652], [917, 627], [917, 412], [931, 398], [1048, 398]]
+          ],
+          endBadges: [
+            { x: 1072, y: 398, tx: 1048, ty: 398, label: '胜天路', ldx: 16, ldy: 4, lanchor: 'start' }
+          ]
+        },
+        {
+          code: 'M22', width: 4.0,
+          paths: [
+            // 临江村 -> 大源(M5) -> 金融后台(M16/M23) -> 天府三街(M1) -> 陆肖(M6) -> 应龙(接轨直通M20)
+            [[478, 746], [892, 746]]
+          ],
+          endBadges: [
+            { x: 478, y: 770, tx: 478, ty: 746, label: '临江村', ldx: 0, ldy: 22, lanchor: 'middle' }
           ]
         },
         {
@@ -8628,7 +8678,7 @@ body[data-view="map"] .brand small::after{content:""}
             '<text x="508" y="692" text-anchor="end" class="netmap-label-sub" style="font-size:8.5px;">△ CK三角线(不经南站)</text>' +
             '<text x="1030" y="1114" text-anchor="start" class="netmap-label-junc-sub" style="font-size:8.6px;">△ S3福田三角线(往机场不经福田)</text>' +
             '<text x="584" y="104" text-anchor="start" class="netmap-label-sub" style="font-size:8.8px;">CQ 往金堂</text>' +
-            '<text x="584" y="781" text-anchor="end" class="netmap-label-junc-sub">M16/M23共轨</text>' +
+            '<text x="584" y="800" text-anchor="end" class="netmap-label-junc-sub">M16/M23共轨</text>' +
             '<text x="1156" y="983" text-anchor="end" class="netmap-label-junc-sub">南北向四线通道</text>' +
           '</g>'
         );
@@ -9183,7 +9233,7 @@ body[data-view="map"] .brand small::after{content:""}
       const codes=n=>[...new Set(n.lines.concat(n.extraLines||[]))];
       const hasStops=c=>STATION_NUMBERING.some(l=>l.code===c);
       const corridorNames=['南北干线与天府机场','城东空港','成眉直通','国铁环射'];
-      const compactRoutes=['韦家碾 — 科学城 / 五根松','犀浦 — 龙泉驿','成都医学院 — 双流西站','万盛 — 西河','华桂路 — 回龙','望丛祠 — 兰家沟','崔家店 · 内环 / 外环','桂龙路 — 龙港','金融城东 — 黄田坝','普安 — 舜和家园','华西坝 — 红莲','新都 — 红莲','石佛 — 蜀鑫路','双流机场 T2 东 — 龙泉驿火车站南','太平园 / 骡马市 — 新平','瓦窑滩 — 龙安','九江北 — 高洪','火车南站 — 天府机场北','金星 — 合江 / 天府机场北','资阳北站 — 福田 / 天府机场北','红莲 — 眉山东站','韦家碾 / 凤台三路 — 德阳北站','龙安 — 天府机场','成都站 · 东站 · 南站 · 西站','成都站 — 青城山等','成都西 — 雅安等','成都南 — 峨眉','成都站 — 金堂'];
+      const compactRoutes=['韦家碾 — 科学城 / 五根松','犀浦 — 龙泉驿','成都医学院 — 双流西站','万盛 — 西河','华桂路 — 回龙','望丛祠 — 兰家沟','崔家店 · 内环 / 外环','桂龙路 — 龙港','金融城东 — 黄田坝','普安 — 舜和家园','华西坝 — 红莲','应龙 — 胜天路','临江村 — 应龙','新都 — 红莲','石佛 — 蜀鑫路','双流机场 T2 东 — 龙泉驿火车站南','太平园 / 骡马市 — 新平','瓦窑滩 — 龙安','九江北 — 高洪','火车南站 — 天府机场北','金星 — 合江 / 天府机场北','资阳北站 — 福田 / 天府机场北','红莲 — 眉山东站','韦家碾 / 凤台三路 — 德阳北站','龙安 — 天府机场','成都站 · 东站 · 南站 · 西站','成都站 — 青城山等','成都西 — 雅安等','成都南 — 峨眉','成都站 — 金堂'];
       const compact=l=>compactRoutes[LINES.indexOf(l)] || l.route;
       const clean=s=>String(s||'').toLowerCase().replace(/[\s·/\-—]/g,'');
       const nodeTerms=n=>clean([n.name,n.rail,n.sub,n.id,n.hubId&&HUB_MAP[n.hubId]?.en,n.isAirport?'机场':'',({north:'成都北站 成都站',west:'成都西站',south:'成都南站',east:'成都东站',airport:'天府机场T1 天府机场T2',airport_t34:'天府机场T3 天府机场T4',shuangliu_t2:'双流机场T2'})[n.id],...getStationNumbersFor(n).map(x=>formatStationNumber(x.code,x.num))].join(' '));
