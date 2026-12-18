@@ -397,18 +397,21 @@
       user-select: none;
     }
 
+    /* 国铁市域 C：JR 东日本风格白底粗彩框空心正方形徽标 */
     .badge-square {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 44px;
       height: 44px;
-      border-radius: 9px;
-      background: #475569;
-      color: #ffffff;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 5px solid #475569;
+      color: #0f172a;
       font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.02em;
+      font-size: 13.5px;
+      line-height: 1;
+      letter-spacing: -0.02em;
       flex-shrink: 0;
       box-shadow: var(--shadow-sm);
       user-select: none;
@@ -421,7 +424,7 @@
       font-size: 10px;
     }
     .badge-ring.pids-main { border-width: 3px; }
-    .badge-square.pids-main { border-radius: 6px; }
+    .badge-square.pids-main { border-width: 3.4px; border-radius: 4.5px; }
 
     .badge-ring.sm, .badge-square.sm {
       width: 32px;
@@ -429,7 +432,7 @@
       font-size: 10.5px;
     }
     .badge-ring.sm { border-width: 3.2px; }
-    .badge-square.sm { border-radius: 6px; }
+    .badge-square.sm { border-width: 3.8px; border-radius: 5px; }
 
     .badge-ring.xs, .badge-square.xs {
       width: 23px;
@@ -437,7 +440,7 @@
       font-size: 8.8px;
     }
     .badge-ring.xs { border-width: 2.6px; }
-    .badge-square.xs { border-radius: 5px; }
+    .badge-square.xs { border-width: 2.8px; border-radius: 4px; }
 
     .badge-ring.lg, .badge-square.lg {
       width: 64px;
@@ -445,7 +448,7 @@
       font-size: 19px;
     }
     .badge-ring.lg { border-width: 6px; }
-    .badge-square.lg { border-radius: 13px; }
+    .badge-square.lg { border-width: 7px; border-radius: 9px; }
 
     /* 列车等级：仅允许 普通车 / 快车 / 直达 */
     .pill {
@@ -1541,7 +1544,7 @@
     }
 
     body.dark-pids .cd-line-hit[data-open-line="CO"] .cd-badge-rect {
-      fill: #64748b;
+      stroke: #64748b;
     }
 
     body.dark-pids .cd-zone-north {
@@ -4340,7 +4343,7 @@ body.poster-mode .mapMini{display:none}
 @media(max-width:930px){.corridors-grid{grid-template-columns:minmax(0,1fr)}}
 body.dark-pids :is(.netmap-route:is([data-map-line="M1"],[data-map-line="E10"],[data-map-line="E18"],[data-map-line="CO"],[data-map-line="S11"]) .netmap-route-line,.netmap-end-badge:is([data-map-line="M1"],[data-map-line="E10"],[data-map-line="E18"],[data-map-line="S11"]) .netmap-badge-ring,.netmap-terminal-dot:is([data-map-line="M1"],[data-map-line="E10"],[data-map-line="E18"],[data-map-line="S11"]) .netmap-terminal-core,.netmap-node-intermediate:is([data-line="M1"],[data-line="E10"],[data-line="E18"],[data-line="CO"],[data-line="S11"])){filter:brightness(1.75) saturate(.8)!important}
 body.dark-pids :is(.netmap-route[data-map-line="S13"] .netmap-route-line,.netmap-end-badge[data-map-line="S13"] .netmap-badge-ring,.netmap-terminal-dot[data-map-line="S13"] .netmap-terminal-core,.netmap-node-intermediate[data-line="S13"]){filter:brightness(1.42) saturate(1.05)!important}
-body.dark-pids .netmap-end-badge[data-map-line="CO"] .netmap-badge-rect{fill:#64748b}
+body.dark-pids .netmap-end-badge[data-map-line="CO"] .netmap-badge-rect{stroke:#64748b}
 #netmapSvg .netmap-node.is-selected .netmap-label,#netmapSvg .netmap-node.is-selected .netmap-label-hub{fill:var(--accent)}
 body[data-view="map"] .brand small::after{content:""}
 @media(max-width:860px){
@@ -4624,7 +4627,7 @@ body[data-view="map"] .brand small::after{content:""}
 .pair-card .dir-detail{min-width:0}
 .dir-detail+.dir-detail{border-top:2px solid var(--edge)}
 .pair-card .pf-sign{background:color-mix(in srgb,var(--sign) 57%,#101a2c);border-bottom:1px solid var(--edge)}
-.pair-card .badge-square:not(:where(.is-through *)){box-shadow:inset 0 0 0 1px #ffffff38}
+.pair-card .badge-square:not(:where(.is-through *)){outline:1px solid #ffffff2a;box-shadow:none}
 .pair-card .badge-ring{outline:1px solid #ffffff35;color:#fff;background:#091427}
 .run-detail .pids-line-cell{min-width:0;color:#c9d8ec;gap:6px 10px;font-size:12px;font-weight:550}
 .run-detail .shared-track-pill{min-width:0;max-width:100%;gap:6px;transform:none;white-space:normal;font-size:12px;color:#d0dded}
@@ -4762,7 +4765,7 @@ body[data-view="map"] .brand small::after{content:""}
           <span class="legend-item"><span class="badge-ring xs" style="border-color:#10069F;">M1</span> M 市区普线（圆形色环）</span>
           <span class="legend-item"><span class="badge-ring xs" style="border-color:#006271;">E18</span> E 市域快线（圆形色环）</span>
           <span class="legend-item"><span class="badge-ring xs" style="border-color:#E56A54;">S3</span> S 市域铁路（圆形色环）</span>
-          <span class="legend-item"><span class="badge-square xs" style="background:#475569;">CO</span> C 国铁市域（实心方块）</span>
+          <span class="legend-item"><span class="badge-square xs" style="border-color:#475569;">CO</span> C 国铁市域（空心方框）</span>
         </div>
         <div class="legend-group">
           <span class="legend-item"><span class="pill pill-normal">普通车</span> 站站停靠</span>
@@ -5068,7 +5071,7 @@ body[data-view="map"] .brand small::after{content:""}
           chipLabel: 'C (5)',
           title: '国铁市域 C（5条）',
           short: '国铁市域 C',
-          sub: 'COMMUTER RAIL · 圆角实心色块方块白字徽标 · 环射跨线贯通与公交化运营',
+          sub: 'COMMUTER RAIL · JR东风格空心彩框正方形徽标 · 环射跨线贯通与公交化运营',
           color: '#475569'
         }
       };
@@ -5966,7 +5969,7 @@ body[data-view="map"] .brand small::after{content:""}
         if (!line) return '';
         var sz = sizeClass ? ' ' + sizeClass : '';
         if (line.badgeType === 'square') {
-          return '<span class="badge-square' + sz + '" style="background:' + line.hex + ';">' + escapeHtml(line.code) + '</span>';
+          return '<span class="badge-square' + sz + '" style="border-color:' + line.hex + ';">' + escapeHtml(line.code) + '</span>';
         }
         return '<span class="badge-ring' + sz + '" style="border-color:' + line.hex + ';">' + escapeHtml(line.code) + '</span>';
       }
@@ -6243,10 +6246,9 @@ body[data-view="map"] .brand small::after{content:""}
         var body = '';
         if (isSquare) {
           body = (
-            '<rect x="-14" y="-10.5" width="28" height="21" rx="5.4" fill="var(--map-halo)"/>' +
-            '<rect class="cd-badge-rect" x="-12.4" y="-9" width="24.8" height="18" rx="4.2" fill="' + l.hex + '"/>' +
-            '<line x1="-8" y1="-6.3" x2="8" y2="-6.3" stroke="rgba(255,255,255,0.32)" stroke-width="1" stroke-linecap="round"/>' +
-            '<text x="0" y="3.4" text-anchor="middle" font-size="9.4" font-weight="800" fill="#ffffff" class="mono" style="pointer-events:none;">' + escapeHtml(code) + '</text>'
+            '<rect x="-12.5" y="-12.5" width="25" height="25" rx="4.4" fill="var(--map-halo)"/>' +
+            '<rect class="cd-badge-rect" x="-10.5" y="-10.5" width="21" height="21" rx="3.2" fill="#ffffff" stroke="' + l.hex + '" stroke-width="3.2"/>' +
+            '<text x="0" y="3.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a" class="mono" style="pointer-events:none;">' + escapeHtml(code) + '</text>'
           );
         } else {
           var innerAccent = l.tier === 'E'
@@ -6284,9 +6286,9 @@ body[data-view="map"] .brand small::after{content:""}
           var shape = '';
           if (l.badgeType === 'square') {
             shape = (
-              '<rect x="-8.6" y="-6.6" width="17.2" height="13.2" rx="3.4" fill="var(--map-halo)"/>' +
-              '<rect class="cd-badge-rect" x="-7.4" y="-5.4" width="14.8" height="10.8" rx="2.6" fill="' + l.hex + '"/>' +
-              '<text x="0" y="2.4" text-anchor="middle" font-size="6.8" font-weight="800" fill="#ffffff" class="mono" style="pointer-events:none;">' + escapeHtml(code) + '</text>'
+              '<rect x="-8.0" y="-8.0" width="16" height="16" rx="3.0" fill="var(--map-halo)"/>' +
+              '<rect class="cd-badge-rect" x="-6.6" y="-6.6" width="13.2" height="13.2" rx="2.2" fill="#ffffff" stroke="' + l.hex + '" stroke-width="2.1"/>' +
+              '<text x="0" y="2.4" text-anchor="middle" font-size="6.8" font-weight="800" fill="#0f172a" class="mono" style="pointer-events:none;">' + escapeHtml(code) + '</text>'
             );
           } else {
             shape = (
@@ -8102,7 +8104,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[125, 60], [65, 0]]
           ],
           endBadges: [
-            { x: 26,  y: 60,  tx: 48,  ty: 60,  label: '青城山', ldx: 0, ldy: 22, lanchor: 'middle' },
+            { x: 26,  y: 60,  tx: 48,  ty: 60,  label: '青城山', ldx: 0, ldy: 25, lanchor: 'middle' },
             { x: 250, y: -62, tx: 233, ty: -45, label: '彭州（彭州支线）', ldx: 18,  ldy: 4,  lanchor: 'start' },
             { x: 48,  y: -17, tx: 65,  ty: 0,   label: '离堆公园（离堆支线）', ldx: 18, ldy: 4, lanchor: 'start' }
           ]
@@ -8593,7 +8595,7 @@ body[data-view="map"] .brand small::after{content:""}
         refreshLabels();
       }
 
-      // 统一 VI 矢量徽标渲染器：M/E/S 圆形白底粗彩环 · C 圆角实心色块方块白字
+      // 统一 VI 矢量徽标渲染器：M/E/S 圆形白底粗彩环 · C JR东风格空心彩框正方形
       function renderSvgLineBadgeInner(line) {
         var isSquare = line.badgeType === 'square';
         var code = line.code;
@@ -8601,10 +8603,9 @@ body[data-view="map"] .brand small::after{content:""}
         if (isSquare) {
           return (
             '<g class="netmap-badge-shape">' +
-              '<rect x="-13.8" y="-10.6" width="27.6" height="21.2" rx="5.5" fill="var(--map-halo)"/>' +
-              '<rect class="netmap-badge-rect" x="-12.2" y="-9" width="24.4" height="18" rx="4.2" fill="' + line.hex + '"/>' +
-              '<line x1="-8" y1="-6.4" x2="8" y2="-6.4" stroke="rgba(255,255,255,0.32)" stroke-width="1" stroke-linecap="round"/>' +
-              '<text x="0" y="3.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#ffffff" class="mono" style="pointer-events:none;">' + escapeHtml(code) + '</text>' +
+              '<rect x="-12.5" y="-12.5" width="25" height="25" rx="4.4" fill="var(--map-halo)"/>' +
+              '<rect class="netmap-badge-rect" x="-10.5" y="-10.5" width="21" height="21" rx="3.2" fill="#ffffff" stroke="' + line.hex + '" stroke-width="3.2"/>' +
+              '<text x="0" y="3.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a" class="mono" style="pointer-events:none;">' + escapeHtml(code) + '</text>' +
             '</g>'
           );
         }
