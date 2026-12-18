@@ -7957,6 +7957,7 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'yangxi',       name: '羊犀立交',   kind: 'transfer', x: 346.5, y: 293.5, dx: 13,  dy: 10,   anchor: 'start',  lines: ['M2', 'M27'] },
         { id: 'huangtianba',  name: '黄田坝',     kind: 'transfer', x: 266, y: 315, dx: -10, dy: 14,  anchor: 'end',    lines: ['M9', 'M27'], note: 'M9 北端起点，与 M27 换乘' },
         { id: 'laijiadian',   name: '赖家店',     kind: 'transfer', x: 715, y: 195, dx: 15,  dy: 13,  anchor: 'start',  lines: ['M3', 'M27', 'E10'] },
+        { id: 'baicaolu',     name: '百草路',     kind: 'intermediate', x: 253, y: 200, dx: -10, dy: 4, anchor: 'end', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '高新西区核心通勤车站，位于犀浦站与迎宾大道之间。' },
 
         // 城西 / 西南外围换乘站
         { id: 'fengxihe',     name: '凤溪河',         kind: 'transfer', x: 155, y: 410, dx: -11, dy: -7,  anchor: 'end',    lines: ['M4', 'E19'] },
@@ -7980,11 +7981,15 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'fuchengqiao',  name: '府城桥',     kind: 'transfer', x: 757, y: 652, dx: 9,   dy: -6,  anchor: 'start',  lines: ['M23', 'M30'] },
         { id: 'jinshilu',     name: '金石路',     kind: 'transfer', x: 810, y: 652, dx: 9,   dy: -6,  anchor: 'start',  lines: ['M6', 'M30'] },
         { id: 'jr_east',      name: '金融城东',   kind: 'transfer', x: 810, y: 672, dx: 9,   dy: 14,  anchor: 'start',  lines: ['M6', 'M9'] },
-        { id: 'jiaozi',       name: '娇子立交',   kind: 'transfer', x: 960, y: 595, dx: 12,  dy: -6,  anchor: 'start',  lines: ['M30', 'E13'] },
-        { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1070, y: 595, dx: 10, dy: 18, anchor: 'start', lines: ['M2', 'M30'] },
-        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1160, y: 595, dx: 0, dy: -26, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 26 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -38, note: 'M2 龙泉驿火车站与南侧 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
-        { id: 'longquanyi_rs_south', name: '龙泉驿火车站南', kind: 'transfer', x: 1160, y: 647, dx: 14, dy: 4, anchor: 'start', lines: ['M30'], sub: 'M30 东端终点 · 出站换乘 M2 / 国铁', outTransfer: 'M30（龙泉驿火车站南）↔ M2（龙泉驿火车站）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiHideLabel: true, note: 'M30 金融城线东端终点站，可地面出闸换乘北侧 M2 龙泉驿火车站（30 分钟内连续计费）及国铁·成都龙泉驿站' },
-        { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 978.5, y: 613.5, dx: 9,   dy: -4,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
+        { id: 'jiaozi',       name: '娇子立交',   kind: 'transfer', x: 967.4, y: 602.4, dx: 7,   dy: -15, anchor: 'start',  lines: ['M30', 'E13'] },
+        { id: 'chengyulijiao', name: '成渝立交',  kind: 'intermediate', x: 1070, y: 520, dx: 11, dy: 4, anchor: 'start', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '三环东段门户车站，位于成都东客站与惠王陵之间。' },
+        { id: 'huiwangling',  name: '惠王陵',     kind: 'transfer', x: 1070, y: 595, dx: 6, dy: -14, anchor: 'start', lines: ['M2', 'M30'] },
+        { id: 'xzxy',         name: '成都行政学院', kind: 'intermediate', x: 1140, y: 595, dx: -8, dy: 27, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿西部门户重要车站，位于惠王陵与龙泉驿火车站之间。' },
+        { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1208, y: 595, dx: 0, dy: -26, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: 26 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -38, note: 'M2 龙泉驿火车站与南侧 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
+        { id: 'longquanyi_rs_south', name: '龙泉驿火车站南', kind: 'transfer', x: 1208, y: 647, dx: 14, dy: 4, anchor: 'start', lines: ['M30'], sub: 'M30 东端终点 · 出站换乘 M2 / 国铁', outTransfer: 'M30（龙泉驿火车站南）↔ M2（龙泉驿火车站）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiHideLabel: true, note: 'M30 金融城线东端终点站，可地面出闸换乘北侧 M2 龙泉驿火车站（30 分钟内连续计费）及国铁·成都龙泉驿站' },
+        { id: 'damianpu',     name: '大面铺',     kind: 'intermediate', x: 1252, y: 595, dx: 0, dy: 27, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿大面片区核心车站，位于龙泉驿火车站与龙平路之间。' },
+        { id: 'longpinglu',   name: '龙平路',     kind: 'intermediate', x: 1294, y: 595, dx: 4, dy: -18, anchor: 'start', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿主城核心商圈车站，位于大面铺与龙泉驿终点之间。' },
+        { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 985.8, y: 620.8, dx: 11,  dy: 4,   anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
         { id: 'century',      name: '世纪城',     kind: 'transfer', x: 660, y: 732, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'] },
         { id: 'tianfu5th',    name: '天府五街',   kind: 'intermediate', x: 656, y: 766, dx: 16,  dy: 4,   anchor: 'start',  lines: ['M1'], sub: 'M1 天府南北线', note: '高新南区软件园与天府大道南段核心车站，位于世纪城与海昌路之间。' },
         { id: 'haichanglu',   name: '海昌路',     kind: 'transfer', x: 660, y: 802, dx: 12,  dy: 4,   anchor: 'start',  lines: ['M1', 'E18'], note: 'M1 天府南北线与 E18 天府空港快线在华阳片区的重要换乘站，E18 部分快车停靠本站。' },
@@ -8107,10 +8112,9 @@ body[data-view="map"] .brand small::after{content:""}
         },
         {
           code: 'M9', width: 4.2,
-          paths: [
-            // 黄田坝 -> 沿 x=266（环线外侧）穿过成都西站左区 -> 培风 (266,460) -> 机投桥 (284,490) -> 武青南路 (341,547) -> 华兴 (399.5,605.5) -> 三元 (439.5,645.5) -> 锦城大道(y=672) -> 孵化园 -> 心岛 -> 金融城东 -> 三圣乡(终点，换乘 E13)
-            [[266, 315], [266, 472], [466, 672], [920, 672], [978.5, 613.5]]
-          ],
+          // 黄田坝 -> 沿 x=266（环线外侧）穿过成都西站左区 -> 培风 -> 机投桥 -> 武青南路 -> 华兴 -> 三元 -> 锦城大道(y=672) -> 孵化园 -> 心岛 -> 金融城东 -> 东南同心大圆弧 r=108 至三圣乡(换乘 E13)
+          northPath: 'M 266 315 V 460 Q 266 472 274.5 480.5 L 457.5 663.5 Q 466 672 478 672 H 894 A 108 108 0 0 0 985.84 620.84',
+          paths: [],
           endBadges: [
             { x: 266, y: 297 }
           ]
@@ -8132,10 +8136,10 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M2', width: 4.2,
           paths: [
-            // 犀浦(226,165 与CG平行错开8.5px) -> 迎宾大道(M12) -> 羊犀立交(M27) -> 一品天下 -> 中医大 -> 人民公园 -> 天府广场 -> 春熙路 -> 牛王庙 -> 东大路 -> 成都东客站 -> 南下惠王陵 -> 东行龙泉驿火车站(出站换乘M30/国铁) -> 龙泉驿
-            [[222, 169], [378, 325], [440, 325], [475, 360], [530, 360], [580, 410], [760, 410], [805, 455], [1050, 455], [1070, 475], [1070, 595], [1242, 595]]
+            // 犀浦(226,165 与CG平行错开8.5px) -> 百草路 -> 迎宾大道(M12) -> 羊犀立交(M27) -> 一品天下 -> 中医大 -> 人民公园 -> 天府广场 -> 春熙路 -> 牛王庙 -> 东大路 -> 成都东客站 -> 成渝立交 -> 南下惠王陵 -> 成都行政学院 -> 东行龙泉驿火车站(出站换乘M30/国铁) -> 大面铺 -> 龙平路 -> 龙泉驿
+            [[222, 169], [378, 325], [440, 325], [475, 360], [530, 360], [580, 410], [760, 410], [805, 455], [1050, 455], [1070, 475], [1070, 595], [1328, 595]]
           ],
-          endBadges: [{ x: 1266, y: 595, tx: 1242, ty: 595, label: '龙泉驿', ldx: 16, ldy: 4, lanchor: 'start' }]
+          endBadges: [{ x: 1352, y: 595, tx: 1328, ty: 595, label: '龙泉驿', ldx: 16, ldy: 4, lanchor: 'start' }]
         },
         {
           code: 'M3', width: 4.2,
@@ -8171,11 +8175,11 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M6', width: 4.2,
           paths: [
-            // 往望丛祠方向东西向穿过犀浦站，再折向西北，沿 y=x-32 与 M12 并行。
-            [[128, 96], [197, 165], [292, 165], [337, 210], [430, 210], [505, 285], [800, 285], [810, 295], [810, 850], [730, 930], [660, 930], [615, 975], [450, 975]]
+            // 往望丛祠方向东西向穿过犀浦站，折向西北（与 CG 保持 23.3px 平行间距）后水平西出收口，与 M12 末端对齐。
+            [[120, 122], [154, 122], [197, 165], [292, 165], [337, 210], [430, 210], [505, 285], [800, 285], [810, 295], [810, 850], [730, 930], [660, 930], [615, 975], [450, 975]]
           ],
           endBadges: [
-            { x: 112, y: 80, tx: 128, ty: 96, label: '望丛祠', ldx: -16, ldy: 11, lanchor: 'end' },
+            { x: 96, y: 122, tx: 120, ty: 122, label: '望丛祠', ldx: -16, ldy: 4, lanchor: 'end' },
             { x: 428, y: 975, tx: 450, ty: 975, label: '兰家沟', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
@@ -8193,11 +8197,11 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M12', width: 4.0,
           paths: [
-            // 普安(西北) -> 45° 东南斜下 -> 迎宾大道(M2) -> 金牛公园(M27) -> 茶店子(M7) -> 花牌坊(M5) -> y=323 经西大街/文殊院/猛追湾/新鸿路/杉板桥 -> 双店路(M7) -> 舜和家园
-            [[135, 126], [274, 265], [415, 265], [440, 290], [455, 290], [488, 323], [870, 323], [882, 335], [1015, 335]]
+            // 普安(水平西端与 M6 对齐) -> 45° 东南斜下 -> 平直西穿 CO -> 迎宾大道(M2) -> 金牛公园(M27) -> 茶店子(M7) -> 花牌坊(M5) -> y=323 经西大街/文殊院/猛追湾/新鸿路/杉板桥 -> 双店路(M7) -> 舜和家园
+            [[120, 173], [154, 173], [246, 265], [415, 265], [440, 290], [455, 290], [488, 323], [870, 323], [882, 335], [1015, 335]]
           ],
           endBadges: [
-            { x: 119, y: 110, tx: 135, ty: 126, label: '普安', ldx: -16, ldy: 4, lanchor: 'end' },
+            { x: 96, y: 173, tx: 120, ty: 173, label: '普安', ldx: -16, ldy: 4, lanchor: 'end' },
             { x: 1036, y: 335, tx: 1015, ty: 335, label: '舜和家园', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
         },
@@ -8233,12 +8237,11 @@ body[data-view="map"] .brand small::after{content:""}
         },
         {
           code: 'M30', width: 4.0,
-          paths: [
-            // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 娇子立交 -> 惠王陵(换乘 M2) -> 龙泉驿火车站南(出站换乘 M2 龙泉驿火车站/国铁)
-            [[335, 670], [462, 670], [480, 652], [848, 652], [905, 595], [1070, 595], [1070, 610], [1107, 647], [1160, 647]]
-          ],
+          // 双流机场T2 -> 珠江路 -> 市一医院(y=652) -> 益州大道 -> 府城桥 -> 金石路 -> 沿 CO(r=62) 同心外侧圆弧 r=88 绕出至娇子立交 -> 惠王陵(换乘 M2) -> 龙泉驿火车站南(出站换乘 M2 龙泉驿火车站/国铁)
+          northPath: 'M 335 670 H 451.3 Q 462 670 469.6 662.4 L 472.4 659.6 Q 480 652 490.7 652 H 888 A 88 88 0 0 0 966.04 604.68 A 18 18 0 0 1 982 595 H 1066 Q 1070 595 1070 599 V 603.7 Q 1070 610 1074.5 614.5 L 1098.5 638.5 Q 1107 647 1119 647 H 1208',
+          paths: [],
           endBadges: [
-            { x: 1160, y: 672 }
+            { x: 1208, y: 672 }
           ]
         },
 
