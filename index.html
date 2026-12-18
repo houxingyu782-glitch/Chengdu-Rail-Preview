@@ -4637,7 +4637,11 @@ body[data-view="map"] .brand small::after{content:""}
 .run-detail.is-through .line-words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .run-detail.is-through .pids-line-cell{flex-wrap:nowrap}
 .route-chain-chevron{min-width:6px}
-@media(max-width:420px){
+/* 跨线链已含当前线路（白色外环），不再重复显示单独的当前线路标志。 */
+.run-detail.is-through .pids-main-badge-btn{display:none}
+.run-detail.is-through .route-chain-item :is(.badge-ring,.badge-square){width:24px;height:24px;font-size:9px}
+.run-detail.is-through .route-chain-item.is-upstream{opacity:.62}
+@media(max-width:340px){
  .run-detail.is-through{grid-template-columns:minmax(0,1fr);row-gap:7px}
  .run-detail.is-through .pids-seq-badge{justify-self:start}
 }
