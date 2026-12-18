@@ -4526,6 +4526,8 @@ body[data-view="map"] .brand small::after{content:""}
 .run-stops{grid-column:1/-1;grid-row:3;margin-top:7px;color:#bccce1;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .run-stop{color:#c5d7ef;font-weight:600}
 .run-stop.air{color:#92d4f3}
+.run-stop-lead{white-space:nowrap}
+.run-stop .run-via-air{vertical-align:-.17em;margin-right:3px}
 .run-stop.pass{font-weight:400;color:#98a9c2}
 .run-detail .shared-track-pill{border-radius:5px}
 @media(min-width:800px) and (max-width:1049px){
@@ -6827,7 +6829,11 @@ body[data-view="map"] .brand small::after{content:""}
         let pos=0, out='';
         for(const node of extractPidsViaNodes(raw,dest)){
           out+=escapeHtml(raw.slice(pos,node.idx));
-          out+='<span class="run-stop '+node.type+(node.pass?' pass':'')+'">'+escapeHtml(node.match)+'</span>';
+          // 机场节点前加飞机标志，图标与首字不拆行。
+          const name=node.type==='air'
+            ? '<span class="run-stop-lead"><span class="run-via-air" title="机场">'+PIDS_VIA_ICON.air+'</span>'+escapeHtml(node.match.slice(0,1))+'</span>'+escapeHtml(node.match.slice(1))
+            : escapeHtml(node.match);
+          out+='<span class="run-stop '+node.type+(node.pass?' pass':'')+'">'+name+'</span>';
           pos=node.idx+node.match.length;
         }
         return out+escapeHtml(raw.slice(pos));
