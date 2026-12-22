@@ -1027,23 +1027,39 @@
 
     /* ===== 站点编号与种别停站表 ===== */
     .numbering-tabs {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .numbering-tier {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 14px;
+    }
+
+    .numbering-tier-name {
+      width: 88px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .numbering-tier-name { width: 100%; }
     }
 
     .numbering-tab {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px 5px 6px;
-      border-radius: 999px;
+      justify-content: center;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 5px;
+      border-radius: 9px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 700;
       cursor: pointer;
       transition: all 0.14s ease;
     }
@@ -1135,7 +1151,7 @@
       background: var(--bg-hover);
     }
 
-    .numbering-table .nt-col-no { width: 62px; }
+    .numbering-table .nt-col-no { width: 84px; }
     .numbering-table .nt-col-tier,
     .numbering-table .nt-cell {
       width: 78px;
@@ -1215,42 +1231,39 @@
       color: var(--text-muted);
     }
 
-    /* 站点编号标（日式：线路代码 + 两位序号，线路色描边） */
+    /* 站点编号标：线路代码 + 两位序号并排的单行胶囊，线路色描边 */
     .stn-num {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 32px;
-      height: 30px;
-      padding: 0 3px;
-      margin-right: 4px;
-      border: 2.5px solid var(--stn-c);
-      border-radius: 6px;
+      gap: 4px;
+      height: 24px;
+      padding: 0 8px;
+      border: 2px solid var(--stn-c);
+      border-radius: 999px;
       background: #ffffff;
       color: #0f172a;
       line-height: 1;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
       vertical-align: middle;
       box-sizing: border-box;
     }
 
     .stn-num-code {
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .stn-num-no {
-      font-size: 13px;
-      font-weight: 900;
-      margin-top: 1px;
+      font-size: 12.5px;
+      font-weight: 800;
     }
 
     .station-number-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 2px;
+      gap: 6px;
       margin-top: 8px;
     }
 
@@ -4277,8 +4290,8 @@ body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){
 .corridor-diagram-box{overflow-x:auto;scrollbar-width:thin}
 .corridor-svg{min-width:540px}
 .corridor-full .corridor-svg{min-width:1020px}
-.nt-col-xfer button{border:none;background:none;padding:2px 0}
-.nt-col-xfer button:hover{outline:1px solid var(--accent)}
+.nt-col-xfer button{border:none;background:none;padding:2px 0;margin-right:5px}
+.nt-col-xfer button:hover .stn-num{background:var(--stn-c);color:#fff}
 #pidsSection .section-title:after{content:none}
 body:has(.modal-backdrop.open){overflow:hidden}
 #netmapSvg .smallMap .netmap-end-name{font-size:17px}
@@ -4294,10 +4307,14 @@ body.poster-mode #netmapSection{position:relative}
  .corridor-full .corridor-svg{min-width:840px}
  .corridor-desc{line-height:1.8}
  .numbering-table td,.numbering-table th{padding:6px 3px}
- .numbering-table .nt-col-no{width:40px}
+ .numbering-table .nt-col-no{width:56px}
+ .numbering-table .stn-num{height:21px;padding:0 5px;gap:3px;border-width:1.5px}
+ .numbering-table .stn-num .stn-num-code{font-size:9.5px}
+ .numbering-table .stn-num .stn-num-no{font-size:11px}
  .numbering-table .nt-col-name{min-width:62px}
- .numbering-table .nt-col-tier,.numbering-table .nt-cell{width:48px}
- .numbering-table .nt-col-xfer{white-space:normal;width:78px}
+ .numbering-table .nt-col-tier,.numbering-table .nt-cell{width:42px}
+ .numbering-table .nt-col-xfer{white-space:normal;width:112px}
+ .numbering-table .nt-col-xfer button{margin-right:2px}
  .numbering-table .nt-col-name button,.numbering-table .nt-col-name span{font-size:12px}
  .numbering-table .pill{font-size:10px;padding:3px 5px}
  .lightbox-name{font-size:18px}
@@ -4716,7 +4733,7 @@ body[data-view="map"] .brand small::after{content:""}
  <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#164cc1"/><path d="M12 36V22a12 12 0 0 1 12-12h12M19 36V23a6 6 0 0 1 6-6h11M27 36V24h9" stroke="white" stroke-width="3.6" fill="none"/><circle cx="35" cy="34" r="4.1" fill="#ffc958"/></svg>
  <span>成都都市圈轨道交通<small>CHENGDU METROPOLITAN RAIL</small></span></button>
  <nav id="nav" aria-label="主要视图">
- <button data-go="map" class="on">线网地图</button><button data-go="directory">线路图鉴</button><button data-go="corridors">直通走廊</button><button data-go="stops">停站表</button><button data-go="pids">模拟发车屏</button>
+ <button data-go="map" class="on">线网地图</button><button data-go="directory">线路图鉴</button><button data-go="corridors">直通走廊</button><button data-go="pids">模拟发车屏</button><button data-go="stops">停站表</button>
  </nav>
  <div class="utilities">
  <button id="about" title="方案说明" aria-label="方案说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>方案说明</span></button>
@@ -4811,7 +4828,7 @@ body[data-view="map"] .brand small::after{content:""}
         <span class="section-bar" style="background:var(--through);"></span>
         <div>
           <h2 class="section-title">车站编号与停站表</h2>
-          <div class="section-sub">仅列出方案中的部分线路和车站。跳号为未收录车站预留，点选可用站名查看详情，点选同站编号切换线路。</div>
+          <div class="section-sub">收录全部 30 条线路的车站与各等级列车停站。点选站名查看详情，点选同站编号切换线路。CO、CK、CQ 暂列主要车站，跳号为未收录车站预留。</div>
         </div>
       </div>
       <div class="numbering-tabs" id="numberingTabs" role="toolbar" aria-label="选择线路"></div>
@@ -4821,7 +4838,7 @@ body[data-view="map"] .brand small::after{content:""}
         <span><b class="nt-part">△</b> 部分列车停靠</span>
         <span><b class="nt-pass">│</b> 通过</span>
         <span><b class="nt-none">—</b> 不经由</span>
-        <span class="numbering-legend-note">停站模式依据本页 PIDS 车次整理，属运行示意。</span>
+        <span class="numbering-legend-note">停站模式依据模拟发车屏车次整理，E10、E17、S5 的快车停站为补充设想，均属示意。</span>
       </div>
     </section>
 
@@ -5747,7 +5764,7 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',                 stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',     countdownSec: 535, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都南 · 成都东 · 成都站 · 安靖）',   countdownSec: 685, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CG', 'CO', 'CY'], activeIdx: 2, tier: '快车',   dest: '雅安',                 stops: '崇州 · 邛崃 · 蒲江 · 名山 · 雅安',             countdownSec: 18,  headwaySec: 1200 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CQ', 'CO', 'CY'], activeIdx: 2, tier: '普通车', dest: '元通（崇州支线）',     stops: '温江 · 崇州 · 道明 · 元通',                     countdownSec: 260, headwaySec: 1200 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CQ', 'CO', 'CY'], activeIdx: 2, tier: '普通车', dest: '元通（崇州支线）',     stops: '沿途各站停靠 · 经 温江 · 崇州',                     countdownSec: 260, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CK', 'CO', 'CY'], activeIdx: 2, tier: '快车',   dest: '邛崃',                 stops: '温江 · 崇州 · 大邑 · 邛崃',                     countdownSec: 470, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CO', 'CY'],       activeIdx: 1, tier: '快车',   dest: '雅安',                 stops: '崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',             countdownSec: 680, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: null,               activeIdx: 0, tier: '普通车', dest: '邛崃',                 stops: '沿途各站停靠',                                 countdownSec: 890, headwaySec: 1200 },
@@ -5804,11 +5821,11 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: ['M16', 'S5'],  activeIdx: 1, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 330, headwaySec: 900 },
         { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: null,           activeIdx: 0, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 520, headwaySec: 900 },
         // 3站台：E19 东行（快车通过本站，仅普通车停靠）
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '天府机场北',   stops: '天府商务区 · 天府站 · 三岔 · 福田 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北', countdownSec: 70,  headwaySec: 900 },
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '合江',         stops: '天府商务区 · 天府站 · 合江',                                 countdownSec: 360, headwaySec: 900 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '天府机场北',   stops: '沿途各站停靠 · 经 天府站 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼', countdownSec: 70,  headwaySec: 900 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '合江',         stops: '沿途各站停靠 · 经 天府站',                                 countdownSec: 360, headwaySec: 900 },
         // 4站台：E19 西行
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '金星',         stops: '怡心湖 · 龙港 · 双流机场2航站楼 · 龙桥路 · 九江北 · 凤溪河 · 金星',   countdownSec: 150, headwaySec: 900 },
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '双流机场2航站楼', stops: '怡心湖 · 龙港 · 双流机场2航站楼',                           countdownSec: 480, headwaySec: 900 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '金星',         stops: '沿途各站停靠 · 经 双流机场2航站楼 · 九江北',   countdownSec: 150, headwaySec: 900 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '双流机场2航站楼', stops: '沿途各站停靠',                           countdownSec: 480, headwaySec: 900 },
       ];
 
       var HUB_MAP = {};
@@ -9263,9 +9280,11 @@ body[data-view="map"] .brand small::after{content:""}
       }
 
       // ==================== 13.5 直通线路站点编号与种别停站表 ====================
-      // 编号规则：线路代码 + 两位序号；中间空号为未收录车站预留，补站不改号；支线自 31 / 41 起编。
+      // 编号规则：线路代码 + 两位序号，沿站序连续编号；支线自 31 / 41 起编（主线超过 30 站的顺延）。
+      // CO、CK、CQ 尚无可靠的完整站序，中间空号为未收录车站预留。
       // 停站符号：o 全部停车 ● ｜ p 部分列车停靠 △ ｜ | 通过 ｜ - 不经由
-      // 每站：[站名, 编号, 停站模式（按 tiers 顺序）, 拓扑图节点 id（可选，用于跨线同站匹配）]
+      // 每站：[站名, 编号, 停站模式（按 tiers 顺序）, 拓扑图节点 id（可选，留空时按本线站名自动补上，用于跨线同站匹配）]
+      // 下表手工维护跨线与多种别线路；其余线路由文件末尾按 LINE_STATIONS 生成。
       var STATION_NUMBERING = [
         {
           code: 'CO', tiers: ['普通车', '快车'], ring: true,
@@ -9280,11 +9299,11 @@ body[data-view="map"] .brand small::after{content:""}
           note: '郫县西：部分快车通过；聚源为离堆支线分岔站，快车通过。',
           groups: [
             { title: '', stations: [
-              ['成都站', 1, 'oo', 'north'], ['安靖', 3, 'oo'], ['犀浦', 6, 'oo', 'xipu'], ['郫县西', 9, 'op'],
-              ['聚源', 12, 'o|'], ['都江堰', 15, 'oo', 'dujiangyan'], ['青城山', 18, 'oo']
+              ['成都站', 1, 'oo', 'north'], ['安靖', 2, 'oo'], ['犀浦东', 3, 'o|'], ['犀浦', 4, 'oo', 'xipu'], ['红光镇', 5, 'o|'], ['郫县东', 6, 'o|'], ['郫县', 7, 'o|'], ['郫县西', 8, 'op'], ['安德', 9, 'o|'],
+              ['聚源', 10, 'o|'], ['都江堰', 11, 'oo', 'dujiangyan'], ['青城山', 12, 'oo']
             ] },
-            { title: '彭州支线（郫县西分岔）', stations: [['彭州', 31, 'oo']] },
-            { title: '离堆支线（聚源分岔）', stations: [['离堆公园', 41, 'oo']] }
+            { title: '彭州支线（郫县西分岔）', stations: [['新民场', 31, 'o|'], ['三道堰', 32, 'o|'], ['马街', 33, 'o|'], ['彭州南', 34, 'o|'], ['步行街', 35, 'o|'], ['彭州', 36, 'oo']] },
+            { title: '离堆支线（聚源分岔）', stations: [['迎宾路', 41, 'o|'], ['李冰广场', 42, 'o|'], ['离堆公园', 43, 'oo']] }
           ]
         },
         {
@@ -9292,10 +9311,10 @@ body[data-view="map"] .brand small::after{content:""}
           note: '温江、大邑、名山：部分快车停靠；崇州支线仅开行普通车；往成都南方向的跨线车在 CO 环线段按快车运行，通过红牌楼。',
           groups: [
             { title: '', stations: [
-              ['成都西', 1, 'oo', 'west'], ['温江', 4, 'op', 'wenjiang'], ['崇州', 8, 'oo', 'chongzhou'], ['大邑', 11, 'op', 'dayi'],
-              ['邛崃', 14, 'oo', 'qionglai'], ['蒲江', 17, 'oo', 'pujiang'], ['名山', 20, 'op', 'mingshan'], ['雅安', 23, 'oo']
+              ['成都西', 1, 'oo', 'west'], ['温江', 2, 'op', 'wenjiang'], ['羊马', 3, 'o|'], ['崇州', 4, 'oo', 'chongzhou'], ['大邑', 5, 'op', 'dayi'],
+              ['邛崃', 6, 'oo', 'qionglai'], ['西来', 7, 'o|'], ['蒲江', 8, 'oo', 'pujiang'], ['朝阳湖', 9, 'o|'], ['名山', 10, 'op', 'mingshan'], ['雅安', 11, 'oo']
             ] },
-            { title: '崇州支线（崇州分岔）', stations: [['道明', 32, 'o-'], ['元通', 34, 'o-']] },
+            { title: '崇州支线（崇州分岔）', stations: [['道明', 31, 'o-'], ['元通', 32, 'o-']] },
             { title: 'CO 跨线段（成都南方向）', stations: [['红牌楼', 41, '||', 'hongpailou_rail']] }
           ]
         },
@@ -9318,12 +9337,12 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'E18', tiers: ['普通车', '快车', '直达'],
           note: '直达为火车南站—天府机场直达，中途仅停天府机场3号4号航站楼；全部列车均停靠天府机场3号4号航站楼；福田仅经 S3 方向的快车停靠。',
           groups: [{ title: '', stations: [
-            ['凤台三路', 1, 'oo-', 'fengtai'], ['双水碾', 3, 'op-', 'shuangshuinian'], ['火车北站', 5, 'oo-', 'north'],
-            ['骡马市', 7, 'oo-'], ['省体育馆', 9, 'o|-'], ['倪家桥', 11, 'o|-'], ['火车南站', 13, 'ooo', 'south'],
-            ['孵化园', 15, 'op|'], ['锦城广场东', 16, 'o||', 'jincheng_sq'], ['世纪城', 17, 'oo|'], ['海昌路', 19, 'op|', 'haichanglu'], ['西博城', 21, 'op|'],
-            ['兴隆', 23, 'oo|'], ['天府站', 25, 'o||', 'tianfuzhan'], ['三岔', 27, 'oo|', 'sancha'], ['福田', 29, 'op|'],
-            ['天府机场3号4号航站楼', 31, 'ooo'], ['天府机场1号2号航站楼', 33, 'ooo', 'airport'],
-            ['天府机场北', 35, 'oo-'], ['简阳南站', 39, 'oo-']
+            ['凤台三路', 1, 'oo-', 'fengtai'], ['双水碾', 2, 'op-', 'shuangshuinian'], ['火车北站', 3, 'oo-', 'north'],
+            ['骡马市', 4, 'oo-'], ['省体育馆', 5, 'o|-'], ['倪家桥', 6, 'o|-'], ['火车南站', 7, 'ooo', 'south'],
+            ['孵化园', 8, 'op|'], ['锦城广场东', 9, 'o||', 'jincheng_sq'], ['世纪城', 10, 'oo|'], ['海昌路', 11, 'op|', 'haichanglu'], ['西博城', 12, 'op|'],
+            ['兴隆', 13, 'oo|'], ['天府站', 14, 'o||', 'tianfuzhan'], ['三岔', 15, 'oo|', 'sancha'], ['福田', 16, 'op|'],
+            ['天府机场3号4号航站楼', 17, 'ooo'], ['天府机场1号2号航站楼', 18, 'ooo', 'airport'],
+            ['天府机场北', 19, 'oo-'], ['简阳南站', 20, 'oo-']
           ] }]
         },
         {
@@ -9331,13 +9350,13 @@ body[data-view="map"] .brand small::after{content:""}
           note: '天府站以东分两支：支一往合江（仅普通车）；支二双向共轨 E18 至天府机场北。',
           groups: [
             { title: '', stations: [
-              ['金星', 1, 'oo'], ['凤溪河', 3, 'o|'], ['九江北', 5, 'oo'], ['龙桥路', 6, 'o|', 'longqiaolu'], ['双流机场2航站楼', 8, 'oo', 'shuangliu_t2'],
-              ['龙港', 11, 'o|'], ['怡心湖', 13, 'o|'], ['红莲', 15, 'o|'], ['天府商务区', 17, 'o|'], ['天府站', 19, 'oo', 'tianfuzhan']
+              ['金星', 1, 'oo'], ['黄石', 2, 'o|'], ['市五医院', 3, 'o|'], ['凤溪河', 4, 'o|'], ['温泉大道', 5, 'o|'], ['明光', 6, 'o|'], ['九江北', 7, 'oo'], ['龙桥路', 8, 'o|', 'longqiaolu'], ['双流机场2航站楼', 9, 'oo', 'shuangliu_t2'],
+              ['龙港', 10, 'o|'], ['温家山', 11, 'o|'], ['牧华路', 12, 'o|'], ['怡心湖', 13, 'o|'], ['正兴湾', 14, 'o|'], ['红莲', 15, 'o|'], ['天府商务区', 16, 'o|'], ['蓝家店', 17, 'o|'], ['天府站', 18, 'oo', 'tianfuzhan']
             ] },
             { title: '支一 · 合江方向（天府站后分叉）', stations: [['合江', 31, 'o-']] },
             { title: '支二 · 共轨 E18 天府机场方向', stations: [
-              ['三岔', 21, 'oo', 'sancha'], ['福田', 23, 'oo'], ['天府机场3号4号航站楼', 25, 'oo'],
-              ['天府机场1号2号航站楼', 27, 'oo', 'airport'], ['天府机场北', 29, 'oo']
+              ['三岔', 19, 'oo', 'sancha'], ['福田', 20, 'oo'], ['天府机场3号4号航站楼', 21, 'oo'],
+              ['天府机场1号2号航站楼', 22, 'oo', 'airport'], ['天府机场北', 23, 'oo']
             ] }
           ]
         },
@@ -9345,22 +9364,72 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'S11', tiers: ['普通车', '快车'],
           note: '快车均为经凤台三路跨线直通 E18 的列车，不经由韦家碾。',
           groups: [{ title: '', stations: [
-            ['韦家碾', 1, 'o-', 'weijianian'], ['凤台三路', 3, 'oo', 'fengtai'], ['斑竹园', 5, 'o|', 'banzhuyuan'],
-            ['濛阳', 8, 'o|', 'mengyang'], ['广汉三星堆', 10, 'oo', 'sanxingdui'], ['德阳南', 14, 'o|', 'deyangnan'], ['德阳北站', 16, 'oo']
+            ['韦家碾', 1, 'o-', 'weijianian'], ['凤台三路', 2, 'oo', 'fengtai'], ['大天路', 3, 'o|'], ['杜家碾', 4, 'o|'], ['聚虹路', 5, 'o|'], ['斑竹园', 6, 'o|', 'banzhuyuan'], ['马家', 7, 'o|'],
+            ['濛阳', 8, 'o|', 'mengyang'], ['广汉三星堆', 9, 'oo', 'sanxingdui'], ['南丰', 10, 'o|'], ['金轮', 11, 'o|'], ['德阳南', 12, 'o|', 'deyangnan'], ['大学', 13, 'o|'], ['五洲广场', 14, 'o|'], ['文庙广场', 15, 'o|'], ['德阳北站', 16, 'oo']
           ] }]
         },
         {
           code: 'S3', tiers: ['普通车', '快车'],
           note: '福田：仅主城方向跨线 E18 的快车停靠；机场方向经福田三角线共轨，不经福田。',
           groups: [
-            { title: '', stations: [['福田', 1, 'op'], ['芦葭', 3, 'o|', 'lujia'], ['资阳临空', 6, 'oo', 'ziyanglinkong'], ['苌弘广场', 8, 'o|', 'changhong'], ['资阳北站', 10, 'oo']] },
+            { title: '', stations: [['福田', 1, 'op'], ['芦葭', 2, 'o|', 'lujia'], ['资阳临空', 3, 'oo', 'ziyanglinkong'], ['幸福大道', 4, 'o|'], ['苌弘广场', 5, 'o|', 'changhong'], ['宝台', 6, 'o|'], ['资阳北站', 7, 'oo']] },
             { title: '机场共轨段（经福田三角线）', stations: [
-              ['天府机场3号4号航站楼', 21, 'oo'], ['天府机场1号2号航站楼', 23, 'oo', 'airport'], ['天府机场北', 25, 'oo']
+              ['天府机场3号4号航站楼', 21, 'oo'], ['天府机场1号2号航站楼', 22, 'oo', 'airport'], ['天府机场北', 23, 'oo']
             ] }
           ]
         }
       ];
 
+      // 其余线路直接取用 LINE_STATIONS 的站序。fast 列出快车停站，未列出的站快车通过；市区普线只有普通车。
+      var STOP_TABLE_EXTRA = {
+        E10: { fast: '白莲池 驷马桥 骡马市 高升桥 太平园 双流机场1航站楼 双流机场2航站楼 新津站 新平', note: '快车停靠主要换乘站、双流机场与新津站，停站方案为示意。' },
+        E13: { fast: '瓦窑滩 华西坝 四川师大 三圣乡 龙安', note: '快车经龙安跨线直通 S13，往返天府机场。' },
+        E17: { fast: '九江北 机投桥 省骨科医院 人民公园 红星桥 二仙桥 高洪', note: '快车停靠主要换乘站，停站方案为示意。' },
+        S5: { fast: '红莲 天府视高 眉山北 眉山东站', note: '现行排班均为普通车，在红莲直通 M16 / M23；快车停站方案为示意。' },
+        S13: { fast: '龙安 简州新城 天府机场北 天府机场1号2号航站楼 天府机场3号4号航站楼', note: '快车经龙安跨线直通 E13，往返中心城区。' },
+        M1: { note: '广福以南分往科学城与五根松，两个方向的列车均站站停车。' },
+        M7: { ring: true, note: '环线自火车北站起编号，内环、外环列车均站站停车。' },
+        M16: { note: '天府一街至红莲与 M23 共轨，在红莲跨线直通 S5。' },
+        M20: { note: '在应龙跨线直通 M22。' },
+        M22: { note: '在应龙跨线直通 M20。' },
+        M23: { note: '天府一街至红莲与 M16 共轨，在红莲跨线直通 S5。' }
+      };
+
+      (function completeStopTables() {
+        var manual = {};
+        STATION_NUMBERING.forEach(function (t) { manual[t.code] = t; });
+        var nodeIdOf = function (code, name) {
+          var n = MAP_NODES.find(function (x) { return x.name === name && x.lines.concat(x.extraLines || []).indexOf(code) !== -1; });
+          return n && n.id;
+        };
+        STATION_NUMBERING = LINES.map(function (line) {
+          var code = line.code;
+          if (manual[code]) return manual[code];
+          var extra = STOP_TABLE_EXTRA[code] || {}, fast = (extra.fast || '').split(' ');
+          return {
+            code: code, tiers: line.tiers, ring: !!extra.ring,
+            note: extra.note || '全部列车站站停车。',
+            groups: LINE_STATIONS[code].map(function (text, i) {
+              // 支线从主线末号之后的整十位起编，且不早于 31。
+              var base = i ? Math.max(20 + i * 10, Math.ceil(LINE_STATIONS[code][0].split(' ').length / 10) * 10) : 0;
+              var names = text.split(' '), from = names[0];
+              if (i) names.shift();
+              else if (extra.ring) names.pop();
+              return {
+                title: i ? names[names.length - 1] + '支线（' + from + '分岔）' : '',
+                stations: names.map(function (name, k) {
+                  return [name, base + k + 1, line.tiers.map(function (t) { return t === '普通车' || fast.indexOf(name) !== -1 ? 'o' : '|'; }).join('')];
+                })
+              };
+            })
+          };
+        });
+        STATION_NUMBERING.forEach(function (t) {
+          t.groups.forEach(function (g) {
+            g.stations.forEach(function (e) { if (!e[3]) { var id = nodeIdOf(t.code, e[0]); if (id) e[3] = id; } });
+          });
+        });
+      })();
       var STOP_SYMBOL = {
         'o': { ch: '●', cls: 'stop', label: '停车' },
         'p': { ch: '△', cls: 'part', label: '部分列车停靠' },
@@ -9368,7 +9437,7 @@ body[data-view="map"] .brand small::after{content:""}
         '-': { ch: '—', cls: 'none', label: '不经由' }
       };
 
-      var numberingState = { line: 'CO' };
+      var numberingState = { line: 'M1' };
 
       function normStationName(name) {
         return String(name || '').replace(/[\s()（）]/g, '').replace(/站$/, '');
@@ -9432,16 +9501,16 @@ body[data-view="map"] .brand small::after{content:""}
 
       function renderNumberingTabs() {
         if (!numberingTabs) return;
-        numberingTabs.innerHTML = STATION_NUMBERING.map(function (ln) {
-          var l = LINE_MAP[ln.code];
-          if (!l) return '';
-          var active = ln.code === numberingState.line;
-          return (
-            '<button type="button" class="numbering-tab' + (active ? ' active' : '') + '" data-numbering-line="' + escapeHtml(ln.code) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-              renderBadge(l, 'xs') +
-              '<span>' + escapeHtml(formatLineFullName(l)) + '</span>' +
-            '</button>'
-          );
+        numberingTabs.innerHTML = ['M', 'E', 'S', 'C'].map(function (tier) {
+          return '<div class="numbering-tier"><span class="numbering-tier-name">' + escapeHtml(TIER_META[tier].short) + '</span>' +
+            LINES.filter(function (l) { return l.tier === tier; }).map(function (l) {
+              var active = l.code === numberingState.line, name = escapeHtml(formatLineFullName(l));
+              return (
+                '<button type="button" class="numbering-tab' + (active ? ' active' : '') + '" data-numbering-line="' + escapeHtml(l.code) + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + name + '" title="' + name + '">' +
+                  renderBadge(l, 'xs') +
+                '</button>'
+              );
+            }).join('') + '</div>';
         }).join('');
       }
 
