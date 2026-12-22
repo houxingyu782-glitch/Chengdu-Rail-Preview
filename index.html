@@ -8040,8 +8040,8 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'tazishan',     name: '塔子山公园', kind: 'intermediate', x: 874, y: 455, dx: 0, dy: -16, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '城东塔子山公园生态门户车站，位于东大路与成都东客站之间。' },
 
         // 城西 / 西南外围换乘站
-        { id: 'fengxihe',     name: '凤溪河',         kind: 'transfer', x: 145, y: 410, dx: -11, dy: -7,  anchor: 'end',    lines: ['M4', 'E19'] },
-        { id: 'jiujiangbei',  name: '九江北',         kind: 'transfer', x: 248, y: 535, dx: -11, dy: 4,   anchor: 'end',    lines: ['E17', 'E19'] },
+        { id: 'fengxihe',     name: '凤溪河',         kind: 'transfer', x: 103, y: 410, dx: 9, dy: -8, anchor: 'start',    lines: ['M4', 'E19'] },
+        { id: 'jiujiangbei',  name: '九江北',         kind: 'transfer', x: 228, y: 535, dx: -12, dy: 1,   anchor: 'end',    lines: ['E17', 'E19'] },
         { id: 'jitouqiao',    name: '机投桥',         kind: 'transfer', x: 314,   y: 490,   dx: -10, dy: -6,  anchor: 'end',    lines: ['M9', 'E17'] },
         { id: 'peifeng',      name: '培风',           kind: 'transfer', x: 314,   y: 460,   dx: -10, dy: -6,  anchor: 'end',    lines: ['M9', 'E13'] },
         { id: 'wuqingnan',    name: '武青南路',       kind: 'transfer', x: 341,   y: 547,   dx: -11, dy: 4,   anchor: 'end',    lines: ['M3', 'M9'] },
@@ -8098,7 +8098,7 @@ body[data-view="map"] .brand small::after{content:""}
 
         // 国铁市域 C 线及市域快线 E / S 线区县级车站（20 个非换乘中间站 + 2 个换乘站）
         { id: 'dujiangyan',    name: '都江堰',   kind: 'intermediate', x: 128,  y: 60,   dx: -5,  dy: -11, anchor: 'middle', lines: ['CG'], sub: 'CG 成灌线 · 都江堰市', note: '成灌线都江堰市核心车站，位于聚源与青城山之间，普快车均停靠。' },
-        { id: 'wenjiang',      name: '温江',     kind: 'intermediate', x: 228,  y: 566,  dx: 0,   dy: 18,  anchor: 'middle', lines: ['CY'], sub: 'CY 成雅线 · 温江区', note: '成雅线温江区车站，位于成都西与崇州之间，部分快车停靠。' },
+        { id: 'wenjiang',      name: '温江',     kind: 'intermediate', x: 258,  y: 566,  dx: 0,   dy: -10,  anchor: 'middle', lines: ['CY'], sub: 'CY 成雅线 · 温江区', note: '成雅线温江区车站，位于成都西与崇州之间，部分快车停靠。' },
         { id: 'dayi',          name: '大邑',     kind: 'intermediate', x: 142,  y: 598,  dx: 11,  dy: 6,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 大邑县', note: '成雅线大邑县核心车站，位于崇州与邛崃之间，部分快车停靠。' },
         { id: 'qionglai',      name: '邛崃',     kind: 'intermediate', x: 110,  y: 630,  dx: 11,  dy: 6,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 邛崃市', note: '成雅线邛崃市核心枢纽站，普快车均停靠并开行邛崃区间车。' },
         { id: 'pujiang',       name: '蒲江',     kind: 'intermediate', x: 84,   y: 682,  dx: 11,  dy: 5,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 蒲江县', note: '成雅线蒲江县核心车站，普快车均停靠。' },
@@ -8182,7 +8182,7 @@ body[data-view="map"] .brand small::after{content:""}
           ],
           endBadges: [
             { x: 84, y: 804, tx: 84, ty: 782, label: '雅安', ldx: 17,  ldy: 4,   lanchor: 'start' },
-            { x: 73, y: 523, tx: 90, ty: 540, label: '元通（崇州支线）',   ldx: -20, ldy: -18, lanchor: 'start' }
+            { x: 73, y: 523, tx: 90, ty: 540, label: '元通',   ldx: -20, ldy: -18, lanchor: 'start' }
           ]
         },
         {
@@ -8254,10 +8254,10 @@ body[data-view="map"] .brand small::after{content:""}
         {
           code: 'M4', width: 4.2,
           paths: [
-            [[100, 410], [480, 410], [530, 360], [1075, 360]]
+            [[55, 410], [480, 410], [530, 360], [1075, 360]]
           ],
           endBadges: [
-            { x: 78, y: 410, tx: 100, ty: 410, label: '万盛', ldx: -16, ldy: 4, lanchor: 'end' },
+            { x: 33, y: 410, tx: 55, ty: 410, label: '万盛', ldx: 0, ldy: -16, lanchor: 'middle' },
             { x: 1096, y: 360, tx: 1075, ty: 360, label: '西河', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
         },
@@ -8391,7 +8391,7 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'E17', width: 4.3,
           paths: [
             // 九江北 -> 机投桥(y=490，位于 E13 以南) -> 龙爪堰 -> 省骨科医院 -> 小南街 -> 人民公园 -> 北上西大街 -> y=303 东行经红星桥 -> 建设北路 -> 二仙桥 -> 高洪
-            [[248, 535], [269, 535], [314, 490], [530, 490], [610, 410], [610, 315], [622, 303], [830, 303], [883, 250], [1085, 250]]
+            [[228, 535], [269, 535], [314, 490], [530, 490], [610, 410], [610, 315], [622, 303], [830, 303], [883, 250], [1085, 250]]
           ],
           endBadges: [
             { x: 1106, y: 250, tx: 1085, ty: 250, label: '高洪', ldx: 16, ldy: 4, lanchor: 'start' }
@@ -8412,12 +8412,12 @@ body[data-view="map"] .brand small::after{content:""}
           paths: [
             // 金星 -> 凤溪河 -> 九江北 -> 双流机场T2 -> 龙港 -> 怡心湖 -> 红莲 -> 天府商务区 -> 天府站 -> 共轨 E18(全程等距偏移 8px)经福田、T3/T4、T1/T2 至天府机场北
             // 支一：金星 -> 天府站 -> 站后（东南）分叉 -> 向东至合江
-            [[145, 350], [145, 432], [248, 535], [248, 583], [380, 715], [405, 715], [445, 755], [445, 924], [505, 984], [703, 984], [785, 1066], [797, 1078], [852, 1078]],
+            [[83, 330], [83, 390], [228, 535], [228, 563], [380, 715], [405, 715], [445, 755], [445, 924], [505, 984], [703, 984], [785, 1066], [797, 1078], [852, 1078]],
             // 支二：天府站 -> 共轨 E18 经福田、T3/T4、T1/T2 至天府机场北
             [[785, 1066], [830, 1111], [1133, 1111], [1169, 1075], [1169, 885]]
           ],
           endBadges: [
-            { x: 145, y: 328, tx: 145, ty: 350, label: '金星', ldx: -16, ldy: 4, lanchor: 'end' },
+            { x: 83, y: 308, tx: 83, ty: 330, label: '金星', ldx: -16, ldy: 4, lanchor: 'end' },
             { x: 874, y: 1078, tx: 852, ty: 1078, label: '合江', ldx: 15, ldy: 4, lanchor: 'start' }
           ]
         },
