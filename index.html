@@ -7942,12 +7942,12 @@ body[data-view="map"] .brand small::after{content:""}
         // 跨线、共轨与国铁支线分岔关键节点（大节点采用微圆角方形块，常规接轨点采用圆角胶囊）
         { id: 'fengtai',     name: '凤台三路', sub: 'E18·S11 跨线',           kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 660,  y: 130, dx: -16, dy: -2,  anchor: 'end',    lines: ['E18', 'S11'], note: 'E18 五期北延与 S11 德阳线跨线直通接轨站，实现天府机场—火车南站—火车北站—德阳北站贯通运行' },
         { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 604, y: -70, dx: -11, dy: 4, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
-        { id: 'qingbaijiang', name: '青白江', kind: 'intermediate', minViewWidth: 740, x: 856, y: 0, dx: 0, dy: -11, anchor: 'middle', lines: ['CQ'], sub: '青白江东站', note: '成青金线中间站（青白江东站），位于成都站与金堂之间，部分列车在本站终到。' },
-        { id: 'jiajiang', name: '夹江', kind: 'intermediate', x: 223, y: 935, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江前往峨眉。' },
+        { id: 'qingbaijiang', name: '青白江', kind: 'intermediate', minViewWidth: 740, x: 910, y: 0, dx: 0, dy: -11, anchor: 'middle', lines: ['CQ'], sub: '青白江东站', note: '成青金线中间站（青白江东站），位于成都站与金堂之间，部分列车在本站终到。' },
+        { id: 'jiajiang', name: '夹江', kind: 'intermediate', x: 159, y: 999, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江前往峨眉。' },
         { id: 'anjing',      name: '安靖',     sub: 'CO/CG 正线',            kind: 'junction', juncPill: { w: 12, h: 22, orient: 'v' }, x: 455,  y: 137, dx: 10,  dy: -22, anchor: 'start',  lines: ['CO', 'CG'], note: 'CO 与 CG 从成都站出站后与 CQ 并行北上，再一起西折至安靖。CQ 不经本站。成都西往犀浦可走西侧联络线绕过本站。' },
-        { id: 'pixianxi',    name: '郫县西',   sub: 'CG彭州支线分岔',         kind: 'branch',   x: 226,  y: 113, dx: 12,  dy: -8,  anchor: 'start',    lines: ['CG'], note: 'CG 成灌线主线与彭州支线接轨分岔站：北上分支经新民场、三道堰至彭州，西北正线继续前往聚源、都江堰及青城山' },
-        { id: 'juyuan',      name: '聚源',     sub: 'CG离堆支线分岔',         kind: 'branch',   x: 173,  y: 60,  dx: 11,  dy: -6,  anchor: 'start',  lines: ['CG'], note: 'CG 成灌线主线与离堆公园支线接轨分岔站：主线向西经都江堰至青城山，离堆支线向西北分出，终到离堆公园' },
-        { id: 'chongzhou',   name: '崇州',     sub: 'CY崇州支线分岔',         kind: 'branch',   x: 174,  y: 566, dx: -4,  dy: -11, anchor: 'end',    lines: ['CY'], note: 'CY 成雅线主线与崇州支线接轨分岔站：向西北引出崇州支线经道明至元通（配崇州动车所），主线继续向西南经大邑、邛崃、蒲江至雅安' },
+        { id: 'pixianxi',    name: '郫县西',   sub: 'CG彭州支线分岔',         kind: 'branch',   x: 196,  y: 83, dx: 12,  dy: -8,  anchor: 'start',    lines: ['CG'], note: 'CG 成灌线主线与彭州支线接轨分岔站：北上分支经新民场、三道堰至彭州，西北正线继续前往聚源、都江堰及青城山' },
+        { id: 'juyuan',      name: '聚源',     sub: 'CG离堆支线分岔',         kind: 'branch',   x: 132,  y: 19,  dx: 11,  dy: -6,  anchor: 'start',  lines: ['CG'], note: 'CG 成灌线主线与离堆公园支线接轨分岔站：主线向西经都江堰至青城山，离堆支线向西北分出，终到离堆公园' },
+        { id: 'chongzhou',   name: '崇州',     sub: 'CY崇州支线分岔',         kind: 'branch',   x: 174,  y: 566, dx: 9,  dy: 17, anchor: 'start',    lines: ['CY'], note: 'CY 成雅线主线与崇州支线接轨分岔站：向西北引出崇州支线经道明至元通（配崇州动车所），主线继续向西南经大邑、邛崃、蒲江至雅安' },
         { id: 'shuangliu_c', name: '双流南',   sub: 'CK必停·西站三角线直连', kind: 'intermediate', x: 383,  y: 775, dx: -11, dy: -5, anchor: 'end',    lines: ['CK'], note: 'CK 成昆线全系普通车必停双流南（终到峨眉）；成都西经西南平滑三角联络线直切 CK 抵本站、不经成都南' },
         { id: 'tianfu1st',   name: '天府一街', sub: 'M16/M23共轨起点',       kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 595,  y: 715, dx: -16, dy: -2,  anchor: 'end',    lines: ['M16', 'M23'], note: 'M16 益州线与 M23 红星线自本站以南共轨直通至红莲' },
         { id: 'honglian',    name: '红莲',     rail: 'S5 直通',              hubId: 'honglian', kind: 'hub', hubMarks: { metro: { x: 0, y: 0, w: 26, h: 16 } }, x: 595,  y: 984, dx: -18, dy: 15,  anchor: 'end',    lines: ['M16', 'M23', 'S5', 'E19'], note: 'S5 眉山线于本站向北跨线直通 M16 与 M23，并可换乘 E19（无法与 E18 跨线直通）' },
@@ -8041,7 +8041,7 @@ body[data-view="map"] .brand small::after{content:""}
 
         // 城西 / 西南外围换乘站
         { id: 'fengxihe',     name: '凤溪河',         kind: 'transfer', x: 103, y: 410, dx: 9, dy: -8, anchor: 'start',    lines: ['M4', 'E19'] },
-        { id: 'jiujiangbei',  name: '九江北',         kind: 'transfer', x: 228, y: 535, dx: -12, dy: 1,   anchor: 'end',    lines: ['E17', 'E19'] },
+        { id: 'jiujiangbei',  name: '九江北',         kind: 'transfer', x: 228, y: 535, dx: -12, dy: -3,   anchor: 'end',    lines: ['E17', 'E19'] },
         { id: 'jitouqiao',    name: '机投桥',         kind: 'transfer', x: 314,   y: 490,   dx: -10, dy: -6,  anchor: 'end',    lines: ['M9', 'E17'] },
         { id: 'peifeng',      name: '培风',           kind: 'transfer', x: 314,   y: 460,   dx: -10, dy: -6,  anchor: 'end',    lines: ['M9', 'E13'] },
         { id: 'wuqingnan',    name: '武青南路',       kind: 'transfer', x: 341,   y: 547,   dx: -11, dy: 4,   anchor: 'end',    lines: ['M3', 'M9'] },
@@ -8097,15 +8097,15 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'tianbaodadao', name: '天保大道',   kind: 'intermediate', sharedPair: 'h', x: 595, y: 925, dx: -11, dy: 4, anchor: 'end', lines: ['M16', 'M23'], sub: 'M16 / M23 共轨段 · 天府新区', note: '天府新区益州大道南段重要中间站，位于站华路与红莲之间，M16 与 M23 共轨停靠并向南衔接 S5 眉山线。' },
 
         // 国铁市域 C 线及市域快线 E / S 线区县级车站（20 个非换乘中间站 + 2 个换乘站）
-        { id: 'dujiangyan',    name: '都江堰',   kind: 'intermediate', x: 128,  y: 60,   dx: -5,  dy: -11, anchor: 'middle', lines: ['CG'], sub: 'CG 成灌线 · 都江堰市', note: '成灌线都江堰市核心车站，位于聚源与青城山之间，普快车均停靠。' },
+        { id: 'dujiangyan',    name: '都江堰',   kind: 'intermediate', x: 88,  y: 19,   dx: -5,  dy: -11, anchor: 'middle', lines: ['CG'], sub: 'CG 成灌线 · 都江堰市', note: '成灌线都江堰市核心车站，位于聚源与青城山之间，普快车均停靠。' },
         { id: 'wenjiang',      name: '温江',     kind: 'intermediate', x: 258,  y: 566,  dx: 0,   dy: -10,  anchor: 'middle', lines: ['CY'], sub: 'CY 成雅线 · 温江区', note: '成雅线温江区车站，位于成都西与崇州之间，部分快车停靠。' },
-        { id: 'dayi',          name: '大邑',     kind: 'intermediate', x: 142,  y: 598,  dx: 11,  dy: 6,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 大邑县', note: '成雅线大邑县核心车站，位于崇州与邛崃之间，部分快车停靠。' },
-        { id: 'qionglai',      name: '邛崃',     kind: 'intermediate', x: 110,  y: 630,  dx: 11,  dy: 6,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 邛崃市', note: '成雅线邛崃市核心枢纽站，普快车均停靠并开行邛崃区间车。' },
-        { id: 'pujiang',       name: '蒲江',     kind: 'intermediate', x: 84,   y: 682,  dx: 11,  dy: 5,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 蒲江县', note: '成雅线蒲江县核心车站，普快车均停靠。' },
-        { id: 'mingshan',      name: '名山',     kind: 'intermediate', x: 84,   y: 732,  dx: 11,  dy: 5,   anchor: 'start',  lines: ['CY'], sub: 'CY 成雅线 · 雅安名山区', note: '成雅线雅安市名山区车站，位于蒲江与雅安之间，部分快车停靠。' },
-        { id: 'xinjin_ck',     name: '新津',     kind: 'intermediate', x: 343,  y: 815,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 新津区', note: '成昆线市域段新津区车站，位于双流南与彭山之间。' },
-        { id: 'pengshan',      name: '彭山',     kind: 'intermediate', x: 303,  y: 855,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山彭山区', note: '成昆线市域段眉山市彭山区车站，位于新津与眉山之间。' },
-        { id: 'meishan_ck',    name: '眉山',     kind: 'intermediate', x: 263,  y: 895,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山市', note: '成昆线市域段眉山市核心车站，部分市域普通车在此终到或继续南下夹江、峨眉。' },
+        { id: 'dayi',          name: '大邑',     kind: 'intermediate', x: 137,  y: 603,  dx: -11,  dy: -3,   anchor: 'end',  lines: ['CY'], sub: 'CY 成雅线 · 大邑县', note: '成雅线大邑县核心车站，位于崇州与邛崃之间，部分快车停靠。' },
+        { id: 'qionglai',      name: '邛崃',     kind: 'intermediate', x: 100,  y: 640,  dx: -11, dy: -4, anchor: 'end',  lines: ['CY'], sub: 'CY 成雅线 · 邛崃市', note: '成雅线邛崃市核心枢纽站，普快车均停靠并开行邛崃区间车。' },
+        { id: 'pujiang',       name: '蒲江',     kind: 'intermediate', x: 64,   y: 740,  dx: -11, dy: 4, anchor: 'end',  lines: ['CY'], sub: 'CY 成雅线 · 蒲江县', note: '成雅线蒲江县核心车站，普快车均停靠。' },
+        { id: 'mingshan',      name: '名山',     kind: 'intermediate', x: 64,   y: 840,  dx: -11, dy: 4, anchor: 'end',  lines: ['CY'], sub: 'CY 成雅线 · 雅安名山区', note: '成雅线雅安市名山区车站，位于蒲江与雅安之间，部分快车停靠。' },
+        { id: 'xinjin_ck',     name: '新津',     kind: 'intermediate', x: 327,  y: 831,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 新津区', note: '成昆线市域段新津区车站，位于双流南与彭山之间。' },
+        { id: 'pengshan',      name: '彭山',     kind: 'intermediate', x: 271,  y: 887,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山彭山区', note: '成昆线市域段眉山市彭山区车站，位于新津与眉山之间。' },
+        { id: 'meishan_ck',    name: '眉山',     kind: 'intermediate', x: 215,  y: 943,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山市', note: '成昆线市域段眉山市核心车站，部分市域普通车在此终到或继续南下夹江、峨眉。' },
         { id: 'banzhuyuan',    name: '斑竹园',   kind: 'intermediate', x: 656,  y: 56,   dx: -10, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 新都区', note: 'S11 德阳线新都区核心车站，位于凤台三路与濛阳之间。' },
         { id: 'mengyang',      name: '濛阳',     kind: 'intermediate', x: 640,  y: -34,  dx: 11,  dy: -4,  anchor: 'start',  lines: ['S11'], sub: 'S11 德阳线 · 彭州濛阳', note: 'S11 德阳线彭州市濛阳片区车站，衔接彭州东部与广汉三星堆。' },
         { id: 'deyangnan',     name: '德阳南',   kind: 'intermediate', x: 584,  y: -132, dx: -11, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 德阳旌阳区', note: 'S11 德阳线进入德阳主城区南门户核心车站，位于广汉三星堆与德阳北站之间。' },
@@ -8154,26 +8154,26 @@ body[data-view="map"] .brand small::after{content:""}
           // 在安靖以西接回犀浦方向原线位，保留成都西至犀浦联络线。
           // 出安靖后先与 CO 贴合并行，再离开环线经 CO 三角线（smoothCurves ①）引至犀浦。
           // 走廊四示意图（views/corridors.js 的 c4）按同样的拓扑手绘，改动时两处一起核对。
-          northPath: 'M 660 236 H 596 A 32 32 0 0 1 564 204 V 161 A 28 28 0 0 0 536 133 H 423.69 Q 413.69 133 405.69 141 L 362.69 184 Q 354.69 192 343 192 H 316 Q 305 192 297 184 L 278 165 L 173 60 H 96',
+          northPath: 'M 660 236 H 596 A 32 32 0 0 1 564 204 V 161 A 28 28 0 0 0 536 133 H 423.69 Q 413.69 133 405.69 141 L 362.69 184 Q 354.69 192 343 192 H 316 Q 305 192 297 184 L 278 165 L 132 19 H 44',
           paths: [
-            // 彭州支线：自郫县西(226,113)向北拉升后折东北45°至彭州
-            [[226, 113], [226, 10], [281, -45]],
+            // 彭州支线：自郫县西(196,83)向北拉升后折东北45°至彭州
+            [[196, 83], [196, -60], [256, -120]],
             // 离堆公园支线：聚源以西主线直行至青城山，离堆支线向西北分出
-            [[173, 60], [113, 0]]
+            [[132, 19], [62, -51]]
           ],
           endBadges: [
-            { x: 74,  y: 60,  tx: 96,  ty: 60,  label: '青城山', ldx: 0, ldy: 25, lanchor: 'middle' },
-            { x: 298, y: -62, tx: 281, ty: -45, label: '彭州（彭州支线）', ldx: 18,  ldy: 4,  lanchor: 'start' },
-            { x: 96,  y: -17, tx: 113, ty: 0,   label: '离堆公园（离堆支线）', ldx: 18, ldy: 4, lanchor: 'start' }
+            { x: 22,  y: 19,  tx: 44,  ty: 19,  label: '青城山', ldx: 0, ldy: 25, lanchor: 'middle' },
+            { x: 273, y: -137, tx: 256, ty: -120, label: '彭州', ldx: 18,  ldy: 4,  lanchor: 'start' },
+            { x: 45,  y: -68, tx: 62, ty: -51,   label: '离堆公园', ldx: 18, ldy: 4, lanchor: 'start' }
           ]
         },
         {
           code: 'CY', isRail: true, width: 4.8,
           paths: [
             // 主线：自雅安北上经名山、蒲江再折东北45°经邛崃、大邑至崇州(174,566)，经温江水平东行至(286,566)后折东北45°正对 CO 斜段
-            [[320, 532], [286, 566], [174, 566], [84, 656], [84, 782]],
+            [[320, 532], [286, 566], [174, 566], [64, 676], [64, 900]],
             // 崇州支线：自崇州(174,566)向西再折西北45°至元通
-            [[174, 566], [116, 566], [90, 540]]
+            [[174, 566], [110, 566], [60, 516]]
           ],
           smoothCurves: [
             // ② CY-CO 紧凑平滑双向三角道岔：北弧垂直切入 CO(332,484) 往成都西站；南弧 45° 切入 CO(372,532) 往红牌楼(太平园)/成都南站
@@ -8181,24 +8181,24 @@ body[data-view="map"] .brand small::after{content:""}
             'M 320 532 Q 346 506 372 532'
           ],
           endBadges: [
-            { x: 84, y: 804, tx: 84, ty: 782, label: '雅安', ldx: 17,  ldy: 4,   lanchor: 'start' },
-            { x: 73, y: 523, tx: 90, ty: 540, label: '元通',   ldx: -20, ldy: -18, lanchor: 'start' }
+            { x: 64, y: 922, tx: 64, ty: 900, label: '雅安', ldx: 17,  ldy: 4,   lanchor: 'start' },
+            { x: 43, y: 499, tx: 60, ty: 516, label: '元通',   ldx: 18, ldy: 0, lanchor: 'start' }
           ]
         },
         {
           code: 'CK', isRail: true, width: 4.8,
           paths: [
             // 自成都南站国铁下区 (660,635) 先水平平行向西 137px，越过中心密集区后于 (523,635) 再向西南 45° 直奔双流南 (383,775) -> 新津 -> 彭山 -> 眉山 -> 夹江 -> 峨眉！
-            [[660, 635], [523, 635], [383, 775], [183, 975]]
+            [[660, 635], [523, 635], [383, 775], [103, 1055]]
           ],
-          endBadges: [{ x: 166, y: 992, tx: 183, ty: 975, label: '峨眉', ldx: -18, ldy: 4, lanchor: 'end' }]
+          endBadges: [{ x: 86, y: 1072, tx: 103, ty: 1055, label: '峨眉', ldx: -18, ldy: 4, lanchor: 'end' }]
         },
         {
           code: 'CQ', isRail: true, width: 4.8,
           // CQ 自成都站西端北折后在 y=0 水平东行，与 S11 正交后经青白江往金堂。
-          northPath: 'M 660 228 H 596 A 24 24 0 0 1 572 204 V 30 A 30 30 0 0 1 602 0 H 932',
+          northPath: 'M 660 228 H 596 A 24 24 0 0 1 572 204 V 30 A 30 30 0 0 1 602 0 H 1060',
           paths: [],
-          endBadges: [{ x: 956, y: 0, tx: 932, ty: 0, label: '金堂', ldx: 18, ldy: 4, lanchor: 'start' }]
+          endBadges: [{ x: 1084, y: 0, tx: 1060, ty: 0, label: '金堂', ldx: 18, ldy: 4, lanchor: 'start' }]
         },
 
         // [M 市区普线 · 14条]
