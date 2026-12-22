@@ -6318,7 +6318,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         var l = LINE_MAP[code];
         if (!l) return '';
         var isSquare = l.badgeType === 'square';
-        var fs = code.length >= 3 ? '8.4' : '9.4';
+        var fs = code.length >= 3 ? '7.3' : '9.2';
         var body = '';
         if (isSquare) {
           body = (
@@ -6358,7 +6358,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           var l = LINE_MAP[code];
           if (!l) return '';
           var cx = startX + idx * step;
-          var fs = code.length >= 3 ? '6.1' : '6.8';
+          var fs = code.length >= 3 ? '5.1' : '6.6';
           var shape = '';
           if (l.badgeType === 'square') {
             shape = (
@@ -8023,10 +8023,10 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         { id: 'beizhanxi2',   name: '北站西二路', kind: 'transfer', x: 530, y: 260, dx: -8,  dy: -10, anchor: 'end',  lines: ['M5', 'M7'] },
         { id: 'simaqiao',     name: '驷马桥',     kind: 'transfer', x: 715, y: 260, dx: 11,  dy: -10,  anchor: 'start',  lines: ['M3', 'M7', 'E10'] },
         { id: 'fuqing',       name: '府青路',     kind: 'transfer', x: 800, y: 260, dx: -7,  dy: -11, anchor: 'end',    lines: ['M7', 'M23'] },
-        { id: 'erxianqiao',   name: '二仙桥',     kind: 'transfer', x: 873, y: 260, dx: 9,   dy: -11, anchor: 'start',  lines: ['M7', 'E17'] },
+        { id: 'erxianqiao',   name: '二仙桥',     kind: 'transfer', x: 873, y: 260, dx: -4,   dy: -9, anchor: 'end',  lines: ['M7', 'E17'] },
         { id: 'cdut',         name: '理工大学',   kind: 'transfer', x: 910, y: 300, dx: -10, dy: -6,  anchor: 'end',  lines: ['M7', 'M8'] },
-        { id: 'shuangdian',   name: '双店路',     kind: 'transfer', x: 910, y: 335, dx: 11,  dy: -5,  anchor: 'start',  lines: ['M7', 'M12'] },
-        { id: 'huaishudian',  name: '槐树店',     kind: 'transfer', x: 910, y: 360, dx: 11,  dy: 13,  anchor: 'start',  lines: ['M4', 'M7'] },
+        { id: 'shuangdian',   name: '双店路',     kind: 'transfer', x: 910, y: 335, dx: 5,  dy: 15,  anchor: 'start',  lines: ['M7', 'M12'] },
+        { id: 'huaishudian',  name: '槐树店',     kind: 'transfer', x: 910, y: 360, dx: 5,  dy: 15,  anchor: 'start',  lines: ['M4', 'M7'] },
         { id: 'sicnu',        name: '四川师大',   kind: 'transfer', x: 913.5, y: 548.5, dx: 12,  dy: -8,  anchor: 'start',  lines: ['M7', 'E13', 'M20'] },
         { id: 'liulichang',   name: '琉璃场',     kind: 'transfer', x: 810, y: 600, dx: 10,  dy: 13,  anchor: 'start',  lines: ['M6', 'M7'] },
         { id: 'sanwayao',     name: '三瓦窑',     kind: 'transfer', x: 764, y: 600, dx: 10,  dy: -9,  anchor: 'start',  lines: ['M7', 'M23'] },
@@ -8126,8 +8126,8 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         { id: 'xzxy',         name: '成都行政学院', kind: 'intermediate', x: 1154, y: 600, dx: -4, dy: 18, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿西部门户重要车站，位于洪河与龙泉驿火车站之间。' },
         { id: 'longquanyi_rs', name: '龙泉驿火车站', kind: 'transfer', x: 1218, y: 600, dx: 0, dy: -46, anchor: 'middle', lines: ['M2'], rail: '国铁·成都龙泉驿站', railMark: { x: 0, y: -21 }, outTransfer: 'M2（龙泉驿火车站）↔ M30（龙泉驿火车站南）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiTo: 'longquanyi_rs_south', osiDy: -58, note: 'M2 龙泉驿火车站与紧邻南侧的 M30 龙泉驿火车站南站实行地面出闸换乘（30 分钟内连续计费），并可出站换乘国铁·成都龙泉驿站' },
         { id: 'longquanyi_rs_south', name: '龙泉驿火车站南', kind: 'transfer', x: 1218, y: 624, dx: -14, dy: 20, anchor: 'end', lines: ['M30'], sub: 'M30 东端终点 · 出站换乘 M2 / 国铁', outTransfer: 'M30（龙泉驿火车站南）↔ M2（龙泉驿火车站）出站换乘（30 分钟内连续计费），并出站换乘国铁·成都龙泉驿站', osiHideLabel: true, note: 'M30 金融城线东端终点站，可地面出闸换乘紧邻北侧的 M2 龙泉驿火车站（30 分钟内连续计费）及国铁·成都龙泉驿站' },
-        { id: 'damianpu',     name: '大面铺',     kind: 'intermediate', x: 1242, y: 600, dx: 0, dy: -11, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿大面片区核心车站，位于龙泉驿火车站与连山坡之间。' },
-        { id: 'lianshanpo',   name: '连山坡',     kind: 'intermediate', x: 1265, y: 600, dx: 0, dy: 26, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿东安湖及连山坡片区车站，位于大面铺与龙平路之间。' },
+        { id: 'damianpu',     name: '大面铺',     kind: 'intermediate', x: 1252, y: 600, dx: 0, dy: -11, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿大面片区核心车站，位于龙泉驿火车站与连山坡之间。' },
+        { id: 'lianshanpo',   name: '连山坡',     kind: 'intermediate', x: 1282, y: 600, dx: 0, dy: 18, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿东安湖及连山坡片区车站，位于大面铺与龙平路之间。' },
         { id: 'longpinglu',   name: '龙平路',     kind: 'intermediate', x: 1336, y: 600, dx: 0, dy: -11, anchor: 'middle', lines: ['M2'], sub: 'M2 犀浦龙泉线', note: '龙泉驿主城核心商圈车站，位于连山坡与龙泉驿终点之间。' },
         { id: 'sanshengxiang', name: '三圣乡',    kind: 'transfer', x: 982.5, y: 617.5, dx: 9,   dy: 22,  anchor: 'start',  lines: ['M9', 'E13'], note: 'M9 东段终点，与 E13 换乘' },
         { id: 'quanzishu',    name: '棬子树',     kind: 'transfer', x: 892, y: 652, dx: -10, dy: 14,  anchor: 'end',    lines: ['M20', 'M30'], note: 'M20 锦江线与 M30 金融城线换乘站' },
@@ -8205,7 +8205,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             // ③ CK-CO 西南平滑三角道岔（位于 M5 左侧纯空白区，清晰无遮挡，自 CO (472,626) 平滑弯切入 CK (480,678) 往双流南，不经成都南！）
             'M 472 626 Q 500 626 500 648 Q 500 658 480 678'
           ],
-          endBadges: [{ x: 950, y: 292, label: '成都枢纽环线', ldx: 18, ldy: 4, lanchor: 'start' }]
+          endBadges: [{ x: 950, y: 309, label: '成都枢纽环线', ldx: 18, ldy: 4, lanchor: 'start' }]
         },
         {
           code: 'CG', isRail: true, width: 4.8,
@@ -8285,7 +8285,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             [[656, 896], [696, 896], [696, 932]]
           ],
           endBadges: [
-            { x: 630, y: 176 },
+            { x: 615, y: 175 },
             { x: 656, y: 1151, tx: 656, ty: 1129, label: '科学城', ldx: 17, ldy: 4, lanchor: 'start' },
             { x: 720, y: 932, tx: 696, ty: 932, label: '五根松', ldx: 16, ldy: 4, lanchor: 'start' }
           ]
@@ -8925,7 +8925,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       function renderSvgLineBadgeInner(line) {
         var isSquare = line.badgeType === 'square';
         var code = line.code;
-        var fs = code.length >= 3 ? '8.4' : '9.4';
+        var fs = code.length >= 3 ? '7.3' : '9.2';
         if (isSquare) {
           return (
             '<g class="netmap-badge-shape">' +
@@ -9875,6 +9875,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             if(g.classList.contains('is-dimmed')){if(t)t.style.visibility='hidden';continue}
             let r=n?(n.kind==='hub'?11:5):11;
             boxes.push([a.e-r,a.f-r,a.e+r,a.f+r,g]);
+            if(n?.railMark)boxes.push([a.e+n.railMark.x-8,a.f+n.railMark.y-8,a.e+n.railMark.x+8,a.f+n.railMark.y+8,g]);
             if(!t)continue;
             const priority=selected?100:!n?4:n.kind==='hub'?20:n.kind==='junction'?10:n.kind==='intermediate'?5:codes(n).length>=3?8:n.name==='天府广场'||n.name==='春熙路'?9:2;
             labels.push({g,t,a,priority,n});
@@ -9888,6 +9889,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             if(!hide)boxes.push([x,y,x+w,y+h,g]);
           }
           const taken=boxes.map(b=>b.slice(0,4));
+          for(const n of MAP_NODES)if(n.hubMarks)for(const m of Object.values(n.hubMarks))taken.push([n.x+m.x-m.w/2-1,n.y+m.y-m.h/2-1,n.x+m.x+m.w/2+1,n.y+m.y+m.h/2+1]);
           if(scale>=.88&&!netmapSvg.classList.contains('simpleMap'))for(const t of all('.netmap-annotations text,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-osi',root)){
             const g=t.closest('.netmap-node');if(g&&g.style.display==='none')continue;
             const b=t.getBBox(),a=g?g.transform.baseVal.getItem(0).matrix:{e:0,f:0};
