@@ -8220,7 +8220,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             [[132, 19], [62, -51]]
           ],
           endBadges: [
-            { x: 22,  y: 19,  tx: 44,  ty: 19,  label: '青城山', ldx: 0, ldy: 25, lanchor: 'middle' },
+            { x: 22,  y: 19,  tx: 44,  ty: 19,  label: '青城山', ldx: 0, ldy: 32, lanchor: 'middle' },
             { x: 273, y: -137, tx: 256, ty: -120, label: '彭州', ldx: 18,  ldy: 4,  lanchor: 'start' },
             { x: 45,  y: -68, tx: 62, ty: -51,   label: '离堆公园', ldx: 18, ldy: 4, lanchor: 'start' }
           ]
@@ -9844,6 +9844,65 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           t.style.visibility=spot?'visible':'hidden';
         }
       }
+      // 全图比例下站名相对变大，按重要程度依次挑位置：先避开圆点、标志和已放好的站名，再尽量少压线
+      const LABELS='.netmap-label,.netmap-label-hub,.netmap-end-name';
+      let labelsMoved=false;
+      function restoreLabels(){
+        if(!labelsMoved)return;
+        labelsMoved=false;
+        for(const t of all('[data-home]',netmapSvg)){
+          const [x,y,a]=t.dataset.home.split('|');
+          t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',a);
+        }
+      }
+      function trackShare(x,y,w,h){
+        let on=0,sum=0;
+        for(let i=Math.floor(x/3);i<=Math.floor((x+w)/3);i++)for(let j=Math.floor(y/3);j<=Math.floor((y+h)/3);j++){sum++;if(trackCells.has(i*1e4+j))on++}
+        return on/sum;
+      }
+      function nodeExtent(n){
+        const marks=n?.hubMarks?Object.values(n.hubMarks):n?.kind==='junction'?[{x:0,y:0,w:14,h:14}]:n?[{x:0,y:0,w:n.kind==='hub'?21:9,h:n.kind==='hub'?21:9}]:[{x:0,y:0,w:23,h:23}];
+        if(n?.sharedPair)marks.push(n.sharedPair==='h'?{x:0,y:0,w:19,h:9}:{x:0,y:0,w:9,h:19});
+        if(n?.railMark)marks.push({x:n.railMark.x,y:n.railMark.y,w:15,h:15});
+        return [Math.min(...marks.map(m=>m.x-m.w/2)),Math.min(...marks.map(m=>m.y-m.h/2)),Math.max(...marks.map(m=>m.x+m.w/2)),Math.max(...marks.map(m=>m.y+m.h/2))];
+      }
+      function arrangeLabels(labels,scale){
+        labelsMoved=true;
+        const boxes=[];
+        for(const {g,a,n} of labels.nodes){const e=nodeExtent(n);boxes.push([a.e+e[0],a.f+e[1],a.e+e[2],a.f+e[3],g])}
+        for(const n of MAP_NODES)if(n.kind==='terminal')boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
+        const nodes=boxes.slice(),near=4.5,placed=new Set();
+        for(const {g,t,a,priority,n} of labels){
+          t.dataset.home??=[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('text-anchor')].join('|');
+          const [hx,hy,ha]=t.dataset.home.split('|');
+          t.setAttribute('x',hx);t.setAttribute('y',hy);t.setAttribute('text-anchor',ha);
+          const b=t.getBBox(),w=b.width,cut=b.height*.13,h=b.height-cut*2,base=hy-b.y-cut,e=nodeExtent(n),gap=1.2/scale;
+          // 先试原位和几个单位的微调，都不行才换到站点的另一侧
+          const spots=[[0,0],[0,-3],[0,3],[3,0],[-3,0],[0,-5],[0,5]].map(([u,v])=>[b.x+u,b.y+cut+v]),nudges=spots.length;
+          for(const k of priority>=20?[1,3,6]:[1,2.5]){
+            const q=gap*k,L=e[0]-q-w,R=e[2]+q,U=e[1]-q-h,D=e[3]+q;
+            spots.push([R,-h/2],[L,-h/2],[-w/2,U],[-w/2,D],[R-2,U+2],[L+2,U+2],[R-2,D-2],[L+2,D-2]);
+            if(n?.hubMarks)spots.push([R,e[1]],[L,e[1]],[R,e[3]-h],[L,e[3]-h]);
+          }
+          let best=null;
+          spots.forEach(([dx,dy],i)=>{
+            const x=a.e+dx,y=a.f+dy;
+            let hits=0;
+            for(const [l,u,r,d,p,text] of boxes){const m=p===g&&!i&&n?-.8:.6,mx=text?1.8:m;if(x<r+mx&&y<d+m&&x+w>l-mx&&y+h>u-m)hits++}
+            // 挪动后的站名不能靠近别的站，免得认错
+            if(i>=nudges&&!hits&&priority<20)for(const [l,u,r,d,p] of nodes)if(p!==g&&x<r+near&&y<d+near&&x+w>l-near&&y+h>u-near)hits+=.5;
+            const share=trackShare(x,y,w,h);
+            if(i>=nudges&&priority<20&&share>.16)hits+=.5;
+            const cost=hits*10+share*3+(i>=nudges?.45+i*.012:i*.03);
+            if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y};
+          });
+          const hide=priority<20&&(best.hits||placed.has(t.textContent)||(n?.compact)||(scale<.42&&priority<8&&!netmapState.focusedLine));
+          t.style.visibility=hide?'hidden':'visible';
+          if(best.i){t.setAttribute('text-anchor','start');t.setAttribute('x',best.dx.toFixed(2));t.setAttribute('y',(best.dy+base).toFixed(2))}
+          if(!hide){placed.add(t.textContent);boxes.push([best.x,best.y,best.x+w,best.y+h,g,true])}
+        }
+        return boxes;
+      }
       let settleId=0;
       function refreshLabels(){
         if(refreshId)return;
@@ -9856,7 +9915,8 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           netmapSvg.classList.toggle('smallMap',scale<.46);
           netmapSvg.classList.toggle('simpleMap',scale<.88 || !!focus || netmapState.layer!=='ALL');
           const root=el('netmapStage');if(!root)return;
-          let boxes=[],labels=[];
+          let boxes=[],labels=[];labels.nodes=[];
+          if(scale>=.88)restoreLabels();
           // 放大后标签按屏幕像素保持大小，腾出的空间留给小站站名
           const font=Math.max(5,Math.min(focus?40:scale>.4?21:25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
           netmapSvg.style.setProperty('--label',font+'px');
@@ -9870,9 +9930,10 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             if(g.style.display==='none')continue;
             const n=MAP_NODE_MAP[g.dataset.nodeId];
             const a=g.transform.baseVal.getItem(0).matrix;
-            const t=g.querySelector('.netmap-label,.netmap-label-hub,.netmap-end-name');
+            const t=g.querySelector(LABELS);
             const selected=n&&netmapState.selectedNodeId===n.id;
             if(g.classList.contains('is-dimmed')){if(t)t.style.visibility='hidden';continue}
+            labels.nodes.push({g,a,n});
             let r=n?(n.kind==='hub'?11:5):11;
             boxes.push([a.e-r,a.f-r,a.e+r,a.f+r,g]);
             if(n?.railMark)boxes.push([a.e+n.railMark.x-8,a.f+n.railMark.y-8,a.e+n.railMark.x+8,a.f+n.railMark.y+8,g]);
@@ -9897,7 +9958,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           }
           // 连续缩放时小站名先随图缩放，停下后再重新排位
           clearTimeout(settleId);
-          settleId=setTimeout(()=>placeMinorLabels(scale,small,dot,focus,taken),90);
+          settleId=setTimeout(()=>placeMinorLabels(scale,small,dot,focus,scale<.88?arrangeLabels(labels,scale).map(b=>b.slice(0,4)):taken),90);
         });
       }
       function initAtlas(){
