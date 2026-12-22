@@ -3440,7 +3440,7 @@
     .netmap-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 1440 / 1420;
+      aspect-ratio: 1440 / 1528;
       max-height: 860px;
       min-height: 480px;
       background-color: var(--map-bg);
@@ -4236,7 +4236,7 @@ body.wide #wide:after{content:"退出"}
 body.poster-mode .container{padding:20px}
 body.poster-mode .mast{position:static;margin-bottom:16px}
 body.poster-mode #netmapSection{height:auto;display:block}
-body.poster-mode #canvasBox{aspect-ratio:1440/1420}
+body.poster-mode #canvasBox{aspect-ratio:1440/1528}
 body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){display:none}
 @media(max-width:1050px){
  .mast{padding:0 16px}.utilities span,.mapActions span,.mapfoot small{display:none}
@@ -4271,7 +4271,7 @@ body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){
  body.wide #wide:after{font-size:11px}
 }
 @media(max-width:390px){#netmapLayerBtns button{padding-inline:4px}.mapbar{padding-inline:5px}.mapfoot>div{gap:9px}#nav button{font-size:12px}.mast{padding:0 11px}.mapActions button{padding:0 3px}}
-@media print{.mast{position:static}.container{padding:0}#indexPane,#nav,.utilities,.zoomDock,.mapbar{display:none}#netmapSection{height:auto;display:block}#canvasBox{aspect-ratio:1440/1420}body{overflow:visible!important}}
+@media print{.mast{position:static}.container{padding:0}#indexPane,#nav,.utilities,.zoomDock,.mapbar{display:none}#netmapSection{height:auto;display:block}#canvasBox{aspect-ratio:1440/1528}body{overflow:visible!important}}
 .corridor-head{flex-wrap:wrap;gap:6px}
 .corridor-tag{white-space:normal}
 .corridor-diagram-box{overflow-x:auto;scrollbar-width:thin}
@@ -4753,7 +4753,7 @@ body[data-view="map"] .brand small::after{content:""}
  </div></div>
  <div id="canvasBox">
  <div class="netmap-viewport" id="netmapViewport">
- <svg class="netmap-svg" id="netmapSvg" viewBox="0 -220 1440 1420" role="group" aria-label="成都都市圈换乘示意图"></svg>
+ <svg class="netmap-svg" id="netmapSvg" viewBox="0 -322 1440 1528" role="group" aria-label="成都都市圈换乘示意图"></svg>
  </div>
  <div id="netmapActivePill" class="netmap-active-pill"><span id="netmapActiveBadge"></span><button id="netmapOpenLightboxBtn"><span id="netmapActiveName"></span> ›</button><button id="netmapClearFocusBtn" aria-label="取消选中">×</button></div>
  <div id="pin"></div>
@@ -7941,7 +7941,7 @@ body[data-view="map"] .brand small::after{content:""}
 
         // 跨线、共轨与国铁支线分岔关键节点（大节点采用微圆角方形块，常规接轨点采用圆角胶囊）
         { id: 'fengtai',     name: '凤台三路', sub: 'E18·S11 跨线',           kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 660,  y: 130, dx: -16, dy: -2,  anchor: 'end',    lines: ['E18', 'S11'], note: 'E18 五期北延与 S11 德阳线跨线直通接轨站，实现天府机场—火车南站—火车北站—德阳北站贯通运行' },
-        { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 604, y: -70, dx: -11, dy: 4, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
+        { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 606, y: -110, dx: -11, dy: 4, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
         { id: 'qingbaijiang', name: '青白江', kind: 'intermediate', minViewWidth: 740, x: 910, y: 0, dx: 0, dy: -11, anchor: 'middle', lines: ['CQ'], sub: '青白江东站', note: '成青金线中间站（青白江东站），位于成都站与金堂之间，部分列车在本站终到。' },
         { id: 'jiajiang', name: '夹江', kind: 'intermediate', x: 159, y: 999, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江前往峨眉。' },
         { id: 'anjing',      name: '安靖',     sub: 'CO/CG 正线',            kind: 'junction', juncPill: { w: 12, h: 22, orient: 'v' }, x: 455,  y: 137, dx: 10,  dy: -22, anchor: 'start',  lines: ['CO', 'CG'], note: 'CO 与 CG 从成都站出站后与 CQ 并行北上，再一起西折至安靖。CQ 不经本站。成都西往犀浦可走西侧联络线绕过本站。' },
@@ -8106,9 +8106,9 @@ body[data-view="map"] .brand small::after{content:""}
         { id: 'xinjin_ck',     name: '新津',     kind: 'intermediate', x: 327,  y: 831,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 新津区', note: '成昆线市域段新津区车站，位于双流南与彭山之间。' },
         { id: 'pengshan',      name: '彭山',     kind: 'intermediate', x: 271,  y: 887,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山彭山区', note: '成昆线市域段眉山市彭山区车站，位于新津与眉山之间。' },
         { id: 'meishan_ck',    name: '眉山',     kind: 'intermediate', x: 215,  y: 943,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山市', note: '成昆线市域段眉山市核心车站，部分市域普通车在此终到或继续南下夹江、峨眉。' },
-        { id: 'banzhuyuan',    name: '斑竹园',   kind: 'intermediate', x: 656,  y: 56,   dx: -10, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 新都区', note: 'S11 德阳线新都区核心车站，位于凤台三路与濛阳之间。' },
-        { id: 'mengyang',      name: '濛阳',     kind: 'intermediate', x: 640,  y: -34,  dx: 11,  dy: -4,  anchor: 'start',  lines: ['S11'], sub: 'S11 德阳线 · 彭州濛阳', note: 'S11 德阳线彭州市濛阳片区车站，衔接彭州东部与广汉三星堆。' },
-        { id: 'deyangnan',     name: '德阳南',   kind: 'intermediate', x: 584,  y: -132, dx: -11, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 德阳旌阳区', note: 'S11 德阳线进入德阳主城区南门户核心车站，位于广汉三星堆与德阳北站之间。' },
+        { id: 'banzhuyuan',    name: '斑竹园',   kind: 'intermediate', x: 656,  y: 14,   dx: -10, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 新都区', note: 'S11 德阳线新都区核心车站，位于凤台三路与濛阳之间。' },
+        { id: 'mengyang',      name: '濛阳',     kind: 'intermediate', x: 646,  y: -70,  dx: 11,  dy: -4,  anchor: 'start',  lines: ['S11'], sub: 'S11 德阳线 · 彭州濛阳', note: 'S11 德阳线彭州市濛阳片区车站，衔接彭州东部与广汉三星堆。' },
+        { id: 'deyangnan',     name: '德阳南',   kind: 'intermediate', x: 546,  y: -176, dx: -11, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 德阳旌阳区', note: 'S11 德阳线进入德阳主城区南门户核心车站，位于广汉三星堆与德阳北站之间。' },
         { id: 'qinhuangsi',    name: '秦皇寺',   kind: 'transfer',     x: 595,  y: 1069,  dx: 10,  dy: 15,  anchor: 'start',  lines: ['M6', 'S5'], note: 'M6 望丛天府线与 S5 眉山线在天府新区秦皇寺片区的换乘站' },
         { id: 'shigao',        name: '天府视高', kind: 'intermediate', x: 546,  y: 1138, dx: 11,  dy: 9,   anchor: 'start',  lines: ['S5'], sub: 'S5 眉山线 · 仁寿视高', note: 'S5 眉山线眉山天府新区（仁寿视高）综合交通枢纽站。' },
         { id: 'heilongtan',    name: '黑龙滩',   kind: 'intermediate', x: 476,  y: 1164, dx: 0,   dy: 18,  anchor: 'middle', lines: ['S5'], sub: 'S5 眉山线 · 仁寿黑龙滩', note: 'S5 眉山线仁寿黑龙滩片区重要车站，位于天府视高与眉山北之间。' },
@@ -8267,7 +8267,7 @@ body[data-view="map"] .brand small::after{content:""}
             [[530, -60], [530, 1069], [475, 1124]]
           ],
           endBadges: [
-            { x: 530, y: -82, tx: 530, ty: -60, label: '华桂路', ldx: 0, ldy: -16, lanchor: 'middle' },
+            { x: 530, y: -82, tx: 530, ty: -60, label: '华桂路', ldx: -16, ldy: 4, lanchor: 'end' },
             { x: 460, y: 1139, tx: 475, ty: 1124, label: '天府国际生物城(南延)', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
@@ -8427,10 +8427,10 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'S11', width: 4.6,
           paths: [
             // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线北上，与 CQ 正交后折向西北经广汉三星堆并长距离正北直抵德阳北站
-            [[656, 195], [656, -18], [584, -90], [584, -176]]
+            [[656, 195], [656, -60], [546, -170], [546, -280]]
           ],
           endBadges: [
-            { x: 584, y: -198, tx: 584, ty: -176, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
+            { x: 546, y: -302, tx: 546, ty: -280, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -8717,7 +8717,7 @@ body[data-view="map"] .brand small::after{content:""}
         selectedNodeId: null,
         zoom: 1,
         panX: 0,
-        panY: -4,
+        panY: 0,
         dragging: false,
         dragStartX: 0,
         dragStartY: 0,
@@ -8753,7 +8753,7 @@ body[data-view="map"] .brand small::after{content:""}
       function applyNetmapTransform() {
         var stage = document.getElementById('netmapStage');
         if (!stage) return;
-        var cx = 720, cy = 490;
+        var cx = 720, cy = 442;
         var z = netmapState.zoom;
         var tx = cx + netmapState.panX - cx * z;
         var ty = cy + netmapState.panY - cy * z;
@@ -9165,7 +9165,7 @@ body[data-view="map"] .brand small::after{content:""}
             var btn = e.target.closest('button[data-map-layer]');
             if (!btn) return;
             netmapState.layer = btn.getAttribute('data-map-layer');
-          netmapState.focusedLine=null;netmapState.selectedNodeId=null;find.value='';backToList();frameMap(720,494,1);
+          netmapState.focusedLine=null;netmapState.selectedNodeId=null;find.value='';backToList();frameMap(720,442,1);
             netmapLayerBtns.querySelectorAll('button').forEach(function (b) {
               b.classList.toggle('active', b === btn);
             });
@@ -9194,7 +9194,7 @@ body[data-view="map"] .brand small::after{content:""}
         function measure(){
           const [a,b]=[...points.values()];
           const r=netmapViewport.getBoundingClientRect();
-          const u=Math.max(1440/r.width,1420/r.height);
+          const u=Math.max(1440/r.width,1528/r.height);
           return {x:((b?(a.x+b.x)/2:a.x)-r.left-r.width/2)*u,y:((b?(a.y+b.y)/2:a.y)-r.top-r.height/2)*u,d:b?Math.hypot(a.x-b.x,a.y-b.y):0};
         }
         function begin(){ start=Object.assign(measure(),{z:netmapState.zoom,px:netmapState.panX,py:netmapState.panY}); }
@@ -9207,7 +9207,7 @@ body[data-view="map"] .brand small::after{content:""}
         }
         netmapZoomIn.onclick=()=>changeZoom(netmapState.zoom*1.28);
         netmapZoomOut.onclick=()=>changeZoom(netmapState.zoom/1.28);
-        netmapZoomReset.onclick=()=>frameMap(720,494,1);
+        netmapZoomReset.onclick=()=>frameMap(720,442,1);
         netmapViewport.addEventListener('pointerdown',e=>{
           if(e.button!==0)return;
           points.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -9235,7 +9235,7 @@ body[data-view="map"] .brand small::after{content:""}
         netmapViewport.addEventListener('wheel',e=>{
           if(document.body.classList.contains('poster-mode'))return;
           e.preventDefault();
-          const r=netmapViewport.getBoundingClientRect(),u=Math.max(1440/r.width,1420/r.height);
+          const r=netmapViewport.getBoundingClientRect(),u=Math.max(1440/r.width,1528/r.height);
           changeZoom(netmapState.zoom*Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0018),(e.clientX-r.left-r.width/2)*u,(e.clientY-r.top-r.height/2)*u);
         },{passive:false});
         netmapSvg.addEventListener('click', function (e) {
@@ -9568,7 +9568,7 @@ body[data-view="map"] .brand small::after{content:""}
         tab=t;find.value='';all('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));renderList();
       }
       function frameMap(x,y,z){
-        Object.assign(netmapState,{zoom:z,panX:(720-x)*z,panY:(490-y)*z});
+        Object.assign(netmapState,{zoom:z,panX:(720-x)*z,panY:(442-y)*z});
         applyNetmapTransform();
       }
       function allLayers(){
@@ -9585,7 +9585,7 @@ body[data-view="map"] .brand small::after{content:""}
       }
       function resetAll(){
         netmapState.focusedLine=null;netmapState.selectedNodeId=null;
-        allLayers();find.value='';backToList();frameMap(720,494,1);updateNetmapFocusUi();
+        allLayers();find.value='';backToList();frameMap(720,442,1);updateNetmapFocusUi();
         if(page==='map')setHash('page=map');
       }
       function lineRow(l){
@@ -9639,7 +9639,7 @@ body[data-view="map"] .brand small::after{content:""}
         const l=LINE_MAP[c],order=(LINE_STATIONS[c]||[]).join(' ').split(' '),rank=n=>{const i=order.indexOf(n.name);return i<0?999:i};
         const ns=MAP_NODES.filter(n=>codes(n).includes(c)).sort((a,b)=>rank(a)-rank(b));
         const bbox=netmapSvg.querySelector('.netmap-route[data-map-line="'+c+'"]').getBBox();
-        const v=netmapViewport.getBoundingClientRect(),unit=Math.max(1440/v.width,1420/v.height);
+        const v=netmapViewport.getBoundingClientRect(),unit=Math.max(1440/v.width,1528/v.height);
         const z=Math.min(3.5,(v.width-64)*unit/(bbox.width+140),(v.height-120)*unit/(bbox.height+100));
         frameMap(bbox.x+bbox.width/2,bbox.y+bbox.height/2,Math.max(.8,z));
         el('indexTabs').hidden=true;
@@ -9652,7 +9652,7 @@ body[data-view="map"] .brand small::after{content:""}
         go('map');allLayers();netmapState.focusedLine=null;netmapState.selectedNodeId=n.id;
         expand(false);find.blur();updateNetmapFocusUi();
         const rect=netmapViewport.getBoundingClientRect();
-        const unit=Math.max(1440/rect.width,1420/rect.height);
+        const unit=Math.max(1440/rect.width,1528/rect.height);
         const maxZoom=n.minViewWidth ? rect.width*unit/n.minViewWidth : 5;
         frameMap(n.x,n.y,n.kind==='minor'?unit*2:Math.min(5,maxZoom,Math.max(1.85,unit*1.65)));
         pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-reset aria-label="取消定位">×</button>';
@@ -9674,7 +9674,7 @@ body[data-view="map"] .brand small::after{content:""}
       // 小站站名：先找不压线、不碰其他站名的一侧；放大到足够近时才允许压在线路上
       function placeMinorLabels(scale,size,dot,focus,boxes){
         const list=all('#netmapNodesLayer .is-minor').filter(g=>g.style.display!=='none').map(g=>({g,n:MAP_NODE_MAP[g.dataset.nodeId],t:g.lastElementChild}));
-        const show=scale>=.95||(focus&&scale>=.5);
+        const show=scale>=.88||(focus&&scale>=.5);
         list.sort((a,b)=>(b.n.id===netmapState.selectedNodeId)-(a.n.id===netmapState.selectedNodeId));
         for(const n of MAP_NODES)if(n.kind==='terminal')boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
         for(const {n} of list)boxes.push([n.x-dot,n.y-dot,n.x+dot,n.y+dot,n]);
@@ -9707,14 +9707,14 @@ body[data-view="map"] .brand small::after{content:""}
           refreshId=0;
           if(!netmapSvg.clientWidth)return;
           const z=lastZoom=netmapState.zoom;
-          const scale=z*Math.min(netmapSvg.clientWidth/1440,netmapSvg.clientHeight/1420);
+          const scale=z*Math.min(netmapSvg.clientWidth/1440,netmapSvg.clientHeight/1528);
           const focus=netmapState.focusedLine;
-          netmapSvg.classList.toggle('smallMap',scale<.5);
-          netmapSvg.classList.toggle('simpleMap',scale<.95 || !!focus || netmapState.layer!=='ALL');
+          netmapSvg.classList.toggle('smallMap',scale<.46);
+          netmapSvg.classList.toggle('simpleMap',scale<.88 || !!focus || netmapState.layer!=='ALL');
           const root=el('netmapStage');if(!root)return;
           let boxes=[],labels=[];
           // 放大后标签按屏幕像素保持大小，腾出的空间留给小站站名
-          const font=Math.max(5,Math.min(25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
+          const font=Math.max(5,Math.min(scale>.4?21:25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
           netmapSvg.style.setProperty('--label',font+'px');
           netmapSvg.style.setProperty('--hubsize',Math.max(6,Math.min(34,Math.max(12.6,Math.min(12*scale,17))/scale))+'px');
           const small=(scale<1?10.5:11.5)/scale,dot=Math.min(2.5,Math.max(1.6,4.2/scale));
@@ -9739,12 +9739,12 @@ body[data-view="map"] .brand small::after{content:""}
           for(const {g,t,a,priority,n} of labels){
             const b=t.getBBox(),x=b.x+a.e,y=b.y+a.f,w=b.width,h=b.height;
             const hit=boxes.some(([l,u,r,d,p])=>g!==p && x<r+2&&y<d+1&&x+w>l-2&&y+h>u-1);
-            const hide=priority<20&& (hit || (n?.compact&&scale<.95) || (scale<.42&&priority<8&&!focus));
+            const hide=priority<20&& (hit || (n?.compact&&scale<.88) || (scale<.42&&priority<8&&!focus));
             t.style.visibility=hide?'hidden':'visible';
             if(!hide)boxes.push([x,y,x+w,y+h,g]);
           }
           const taken=boxes.map(b=>b.slice(0,4));
-          if(scale>=.95&&!netmapSvg.classList.contains('simpleMap'))for(const t of all('.netmap-annotations text,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-osi',root)){
+          if(scale>=.88&&!netmapSvg.classList.contains('simpleMap'))for(const t of all('.netmap-annotations text,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-osi',root)){
             const g=t.closest('.netmap-node');if(g&&g.style.display==='none')continue;
             const b=t.getBBox(),a=g?g.transform.baseVal.getItem(0).matrix:{e:0,f:0};
             if(b.width)taken.push([b.x+a.e,b.y+a.f,b.x+a.e+b.width,b.y+a.f+b.height]);
