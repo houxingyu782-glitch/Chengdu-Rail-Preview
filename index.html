@@ -6460,19 +6460,20 @@ body[data-view="map"] .brand small::after{content:""}
                 '<text x="38" y="27.5" class="cd-seg-north-lbl">北段 · 成德南北干线跨线（S11 · E18 ｜ M1平行）</text>' +
                 '<rect class="cd-zone-pill-south" x="478" y="14" width="292" height="20" rx="10" fill="rgba(0,98,113,0.10)"/>' +
                 '<text x="490" y="27.5" class="cd-seg-south-lbl">南段 · 双港衔接与天府机场多线共轨（E18 · E19 · S3）</text>' +
+                // 南北线横置：左北右南，图上方为东、下方为西。M1 在 E18 西侧（下方），E19 自西侧穿过 M1 接入天府站，五根松支线向东（上方）穿过 E18
                 // S11（德阳北站 -> 广汉三星堆 -> 凤台三路与 E18 跨线 -> 平行短支线南下终到韦家碾换乘 M1 / M27）
                 '<g class="cd-line-hit" data-open-line="S11">' +
                   '<path d="M 32 148 L 150 148 Q 160 148 166 153 Q 172 158 182 158 L 206 158" stroke="#1D428A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
                 '</g>' +
                 // M1 平行普线虚线（韦家碾 -> 平行 E18 经火车北站、火车南站、西博城 -> 平滑折向科学城/五根松）
                 '<g class="cd-line-hit" data-open-line="M1">' +
-                  '<path d="M 206 158 L 520 158 Q 550 158 560 190 Q 570 220 598 220 L 664 220" stroke="#10069F" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.86"/>' +
-                  '<path d="M 482 158 Q 498 158 500 172 L 500 184" stroke="#10069F" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.86"/>' +
+                  '<path d="M 206 158 L 532 158 Q 554 158 558 182 L 562 212 Q 566 236 590 236 L 650 236" stroke="#10069F" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.86"/>' +
+                  '<path d="M 482 158 L 482 96 Q 482 88 490 88 L 504 88" stroke="#10069F" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.86"/>' +
                 '</g>' +
-                // E19（南段双流机场T2 -> 平滑汇入天府站上轨 y=140 -> 经福田 -> 转正北垂直轴 x=888 经 T3/T4 -> T1/T2 终到天府机场北）
+                // E19（南段双流机场T2 自西侧（下方）-> 穿过 M1 -> 天府站前穿过 E18 进入上轨 y=140 -> 经福田 -> 转正北垂直轴 x=888 经 T3/T4 -> T1/T2 终到天府机场北）
                 '<g class="cd-line-hit" data-open-line="E19">' +
                   '<path d="M 652 140 Q 666 140 670 122 Q 674 96 692 96 L 700 96" stroke="#89ABE3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-                  '<path d="M 508 76 L 570 76 Q 598 76 610 108 Q 622 140 648 140 L 868 140 Q 888 140 888 120 L 888 48" stroke="#89ABE3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                  '<path d="M 512 200 L 588 200 Q 606 200 613 178 L 619 160 Q 626 140 646 140 L 868 140 Q 888 140 888 120 L 888 48" stroke="#89ABE3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
                 '</g>' +
                 // E18（无缝贯通北段与南段：凤台三路 -> 火车北站 -> 火车南站 -> 西博城 -> 天府站 -> 福田 -> 垂直机场轴 x=896 -> 出天府机场北先向正北延伸至 y=34 再折向正东去简阳南站）
                 '<g class="cd-line-hit" data-open-line="E18">' +
@@ -6486,8 +6487,8 @@ body[data-view="map"] .brand small::after{content:""}
                 // VI 统一线路徽标
                 renderMiniBadgeSvg('S11', 74, 182) +
                 renderMiniBadgeSvg('E18', 351, 126) +
-                renderMiniBadgeSvg('M1', 548, 240) +
-                renderMiniBadgeSvg('E19', 554, 76) +
+                renderMiniBadgeSvg('M1', 612, 236) +
+                renderMiniBadgeSvg('E19', 537, 200) +
                 renderMiniBadgeSvg('S3', 944, 224) +
                 // 清晰注释
                 '<text class="cd-station-sub" x="351" y="214" text-anchor="middle" style="font-size:8.3px;">M1 普线平行通道</text>' +
@@ -6507,15 +6508,15 @@ body[data-view="map"] .brand small::after{content:""}
                 renderMiniNode(406, 153, 'hubV', '火车南站', '', 'bottom') +
                 renderMiniTransferBadges(406, 195, ['M7', 'CO', 'CK'], 'center') +
                 // 南段节点与可换乘微图标
-                renderMiniNode(508, 76, 'node', '双流机场T2', '', 'top', { airport: true }) +
-                renderMiniTransferBadges(517, 45, ['E10', 'M30'], 'center') +
+                renderMiniNode(512, 200, 'node', '双流机场T2', '', 'bottom', { airport: true }) +
+                renderMiniTransferBadges(521, 237, ['E10', 'M30'], 'center') +
                 renderMiniNode(522, 153, 'junctionV', '西博城', '', 'top') +
                 renderMiniTransferBadges(522, 117, ['M6'], 'center') +
                 renderMiniNode(482, 158, 'station', '广福', '', 'bottom', { dy: 21, line: 'M1' }) +
-                renderMiniNode(664, 220, 'node', '科学城', '', 'right') +
-                renderMiniNode(500, 188, 'node', '五根松', '', 'right') +
+                renderMiniNode(650, 236, 'node', '科学城', '', 'right') +
+                renderMiniNode(508, 88, 'node', '五根松', '', 'right') +
                 renderMiniNode(700, 96, 'node', '合江', 'E19支一终点', 'top') +
-                renderMiniNode(640, 144, 'junctionV', '天府站', 'E19分岔 · 合江 / 机场', 'bottom') +
+                renderMiniNode(640, 144, 'junctionV', '天府站', 'E19分岔 · 合江 / 机场', 'right', { dx: 11, dy: 30 }) +
                 renderMiniNode(738, 148, 'futianPill', '福田', 'E18/E19停·S3平行接轨', 'top') +
                 renderMiniNode(896, 108, 'airportJuncPill', '天府机场T3/T4', '四线共经 · 全部列车停靠', 'right', { airport: true }) +
                 renderMiniNode(896, 78, 'airportPill', '天府机场T1/T2', '1/2站台共轨', 'right', { airport: true }) +
