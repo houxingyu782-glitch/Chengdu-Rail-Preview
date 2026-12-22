@@ -783,7 +783,7 @@
       color: #ffffff;
     }
 
-    /* ==================== 7. 模块三：28条线路总览区（卡片网格 + 规范总表） ==================== */
+    /* ==================== 7. 模块三：30条线路总览区（卡片网格 + 规范总表） ==================== */
     .section-group {
       margin-bottom: 26px;
     }
@@ -4718,7 +4718,7 @@ body[data-view="map"] .brand small::after{content:""}
 <dialog id="notes">
  <form method="dialog"><button aria-label="关闭">×</button></form>
  <small>DESIGN NOTES　/　02</small><h2>方案说明</h2>
- <p>本图基于原稿的 28 条线路，展示成都都市圈的轨道交通构想。图中仅标部分换乘站、接轨点、分岔点与终点，站距和方位经过简化。</p>
+ <p>本图基于原稿的 28 条线路，并加入 M20、M22，共 30 条，展示成都都市圈的轨道交通构想。图中仅标部分换乘站、接轨点、分岔点与终点，站距和方位经过简化。</p>
  <h3>怎样读这张图</h3><p>圆环表示市区普线 M、市域快线 E 和市域铁路 S，方块表示国铁市域 C。点击线路查看相关站点，点击车站查看换乘信息。地图支持拖动、双指缩放和滚轮缩放。</p>
  <h3>线路状态与设想</h3><p>运营、在建及批复状态沿用原稿，未核验最新进度。延伸段、跨线方式、站台分配、编号和发车时刻均作为设计方案展示。实际出行请以运营方公告为准。</p>
  <h3>机场段的处理</h3><p>原稿发车屏有往返班次，本版据此将 E19 机场支线设为与 E18 双向共轨。E19 列车保留本线编号，不跨线直通 E18 或 S3。</p>
@@ -4729,7 +4729,7 @@ body[data-view="map"] .brand small::after{content:""}
  <div class="findbar"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="find" type="search" autocomplete="off" placeholder="查找线路、车站或编号" aria-label="查找线路、车站或编号"><kbd>/</kbd></label>
  <button id="drawer" aria-expanded="false">索引</button></div>
  <div id="indexBody">
- <div id="indexTabs"><button data-tab="line" class="on">线路 <b>28</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button></div>
+ <div id="indexTabs"><button data-tab="line" class="on">线路 <b id="lcount">30</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button></div>
  <div id="items" aria-label="线网索引"></div>
  <div class="indexFoot"><span>概念方案</span> 线路与班次仅供设计参考</div>
  </div>
@@ -4857,7 +4857,7 @@ body[data-view="map"] .brand small::after{content:""}
       </div>
     </section>
 
-    <!-- ==================== 模块三：28 条线路总览区 ==================== -->
+    <!-- ==================== 模块三：30 条线路总览区 ==================== -->
     <main id="linesContainer" data-page="directory"></main>
 
     <!-- ==================== 模块五：枢纽模拟发车屏（严格置底） ==================== -->
@@ -5085,7 +5085,7 @@ body[data-view="map"] .brand small::after{content:""}
         }
       };
 
-      // ==================== 2. 28 条线路完整标准数据（严格遵循标准色卡与运营红线） ====================
+      // ==================== 2. 30 条线路完整标准数据（严格遵循标准色卡与运营红线） ====================
       var LINES = [
         // [M 市区普线 · 14条]
         {
@@ -5164,7 +5164,7 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'M9', name: '外环线', en: 'Line M9 · Outer Loop Line', tier: 'M', badgeType: 'ring',
           status: '运营中', hex: '#FFB81C', colorName: '琥珀黄',
           phase5Extension: true, phase5Note: '9 号线二期向北/东分段延伸',
-          route: '金融城东—黄田坝（9 号线二期北/东延伸）',
+          route: '三圣乡—金融城东—黄田坝（含 9 号线二期北/东延伸）',
           tiers: ['普通车'],
           desc: '全自动运行外围环城骨干线，串联金融城、孵化园、武侯与成都西站（国铁成都西站），9 号线二期进一步成环补网。',
           relatedThrough: []
@@ -5275,7 +5275,7 @@ body[data-view="map"] .brand small::after{content:""}
           status: '运营中', hex: '#89ABE3', colorName: '雾霾蓝',
           phase5Extension: false, phase5Note: '',
           route: '金星—天府站—合江（支一）/ 金星—天府站—天府机场北（支二，与 E18 双向共轨）',
-          tiers: ['普通车', '快车', '直达'],
+          tiers: ['普通车', '快车'],
           desc: '双机场空港快线，串联温江、双流国际机场、天府站与天府国际机场；机场支线在天府站至天府机场北区间双向共用 E18 轨道，列车全程保留 E19 编号，不与 E18 或 S3 跨线直通。',
           relatedThrough: ['E18']
         },
@@ -5542,7 +5542,7 @@ body[data-view="map"] .brand small::after{content:""}
           platformDirs: {
             '地铁 1站台': 'M4 东行 · 西河方向',
             '地铁 2站台': 'M4 西行 · 万盛方向',
-            '地铁 3站台': 'M9 南行 · 金融城东方向',
+            '地铁 3站台': 'M9 南行 · 金融城东 / 三圣乡方向',
             '地铁 4站台': 'M9 北行 · 黄田坝方向',
             '国铁 1站台': 'CO 内环（北上）· 直切 CG 往犀浦 / 都江堰 / 离堆公园 / 青城山（不经安靖），及经安靖往成都站方向（CQ 自西向东接入成都站，经安靖不能直入 CQ）',
             '国铁 2站台': 'CO 外环（南下）· 直切 CK 往双流南 / 眉山 / 夹江 / 峨眉（不经成都南），及经成都南 / 成都东 / 成都站往金堂（CQ）方向',
@@ -5560,7 +5560,7 @@ body[data-view="map"] .brand small::after{content:""}
             ],
             guide: '地铁与国铁同称「成都西站」：经站前换乘大厅进入国铁综合候车厅，可换乘往雅安、攀西、西北及西南方向国铁长途列车；与市域 CO / CY 站台分区检票。'
           },
-          notice: '成都西站北上经联络线直切 CG 往犀浦 / 青城山（不经安靖，在本站统一显示主线 CO），往成都站 / 青白江方向经停安靖；南下跨入 CK 成昆方向直抵双流南、不经过成都南站；国铁 3站台 CY 成雅线仅开行普通车与快车，无直达车。'
+          notice: '成都西站北上经联络线直切 CG 往犀浦 / 青城山（不经安靖，在本站统一显示主线 CO），往成都站方向经停安靖，往青白江东 / 金堂（CQ）方向经成都南、成都东、成都站；南下跨入 CK 成昆方向直抵双流南、不经过成都南站；国铁 3站台 CY 成雅线仅开行普通车与快车，无直达车。'
         },
         {
           hubId: 'xipu',
@@ -5578,7 +5578,7 @@ body[data-view="map"] .brand small::after{content:""}
           platformDirs: {
             '2F 同台 1站台': 'CG 成灌线出城 · 都江堰 / 青城山 / 离堆公园 / 彭州（对侧即 M2 终到下客同台换乘）',
             '2F 同台 2站台': 'M2 犀浦龙泉线始发进城 · 龙泉驿方向（与 3站台 CG 进城零距离同台换乘）',
-            '2F 同台 3站台': 'CG 成灌线进城跨线 · 经安靖往成都站 / 青白江，或直连成都西（不经安靖）往雅安 / 眉山（对侧即 M2 进城）',
+            '2F 同台 3站台': 'CG 成灌线进城跨线 · 经安靖往成都站，或直连成都西（不经安靖）往雅安 / 眉山 / 金堂（对侧即 M2 进城）',
             '地下 4站台': 'M6 望丛天府线北行 · 望丛祠方向',
             '地下 5站台': 'M6 望丛天府线南行 · 兰家沟方向'
           },
@@ -5647,6 +5647,7 @@ body[data-view="map"] .brand small::after{content:""}
       ];
 
       // 全网 7 大枢纽模拟发车屏 班次数据（全物理经过线路 × 全方向，严守 Switch-on-Entry 与运营红线）
+      // 同一站台的排班使用相同的 headwaySec，且彼此至少错开 120 秒，避免循环一段时间后撞点
       var PIDS_TRAINS = [
         // ==================== 火车北站 (north) ====================
         // 地铁/市域快线：M1(双向), M7(内外环), E18(双向)
@@ -5655,23 +5656,23 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'north', zone: 'metro', platform: '地铁 2站台', line: 'M1',  through: null,                 activeIdx: 0, tier: '普通车', dest: '韦家碾',               stops: '沿途各站停靠',                                                         countdownSec: 88,  headwaySec: 240 },
         { hubId: 'north', zone: 'metro', platform: '地铁 3站台', line: 'M7',  through: null,                 activeIdx: 0, tier: '普通车', dest: '内环（成都东客站方向）', stops: '沿途各站停靠 · 经 成都东客站 · 火车南站',                                                         countdownSec: 155, headwaySec: 300 },
         { hubId: 'north', zone: 'metro', platform: '地铁 4站台', line: 'M7',  through: null,                 activeIdx: 0, tier: '普通车', dest: '外环（一品天下方向）',   stops: '沿途各站停靠 · 经 火车南站 · 成都东客站',                                                         countdownSec: 65,  headwaySec: 300 },
-        { hubId: 'north', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18', 'S3'], activeIdx: 1, tier: '快车',   dest: '资阳北站',             stops: '骡马市 · 火车南站 · 世纪城 · 兴隆 · 三岔 · 福田 · 资阳临空 · 资阳北站', countdownSec: 95,  headwaySec: 900 },
-        { hubId: 'north', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18'],       activeIdx: 1, tier: '快车',   dest: '天府机场北',           stops: '骡马市 · 火车南站 · 世纪城 · 西博城 · 三岔 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北',     countdownSec: 520, headwaySec: 960 },
-        { hubId: 'north', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['E18', 'S11'],       activeIdx: 0, tier: '快车',   dest: '德阳北站',             stops: '双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',                             countdownSec: 210, headwaySec: 960 },
-        { hubId: 'north', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18', 'S11'], activeIdx: 1, tier: '快车',   dest: '德阳北站',             stops: '双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',                             countdownSec: 390, headwaySec: 1080 },
+        { hubId: 'north', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18', 'S3'], activeIdx: 1, tier: '快车',   dest: '资阳北站',             stops: '骡马市 · 火车南站 · 世纪城 · 兴隆 · 三岔 · 福田 · 资阳临空 · 资阳北站', countdownSec: 95,  headwaySec: 1200 },
+        { hubId: 'north', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18'],       activeIdx: 1, tier: '快车',   dest: '天府机场北',           stops: '骡马市 · 火车南站 · 世纪城 · 西博城 · 兴隆 · 三岔 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北',     countdownSec: 520, headwaySec: 1200 },
+        { hubId: 'north', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['E18', 'S11'],       activeIdx: 0, tier: '快车',   dest: '德阳北站',             stops: '双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',                             countdownSec: 210, headwaySec: 1200 },
+        { hubId: 'north', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18', 'S11'], activeIdx: 1, tier: '快车',   dest: '德阳北站',             stops: '双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',                             countdownSec: 390, headwaySec: 1200 },
         // 国铁市域：CO(跨线均为快车，本线环城为各站停普通车), CQ(取消快车仅普通车), CG(取消直达保留快车与普通车)
         { hubId: 'north', zone: 'rail',  platform: '国铁 11站台', line: 'CO', through: ['CO', 'CY'],       activeIdx: 0, tier: '快车',   dest: '雅安',             stops: '安靖 · 成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 名山 · 雅安', countdownSec: 50,  headwaySec: 1200 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 11站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）',   stops: '各站停靠（安靖 · 成都西 · 成都南 · 成都东）',             countdownSec: 485, headwaySec: 900 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 11站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）',   stops: '各站停靠（安靖 · 成都西 · 成都南 · 成都东）',             countdownSec: 485, headwaySec: 1200 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: ['CQ', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',             stops: '成都东 · 成都南 · 双流南 · 新津 · 彭山 · 眉山',           countdownSec: 140, headwaySec: 1200 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',             stops: '成都东 · 成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉', countdownSec: 470, headwaySec: 1500 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）',   stops: '各站停靠（成都东 · 成都南 · 成都西 · 安靖）',             countdownSec: 560, headwaySec: 900 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CK', 'CO', 'CQ'], activeIdx: 2, tier: '普通车', dest: '金堂',            stops: '青白江东 · 金堂',                             countdownSec: 165, headwaySec: 1080 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CO', 'CQ'],       activeIdx: 1, tier: '普通车', dest: '青白江',           stops: '青白江东',                                       countdownSec: 510, headwaySec: 1200 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',             stops: '成都东 · 成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉', countdownSec: 470, headwaySec: 1200 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 12站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）',   stops: '各站停靠（成都东 · 成都南 · 成都西 · 安靖）',             countdownSec: 620, headwaySec: 1200 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CK', 'CO', 'CQ'], activeIdx: 2, tier: '普通车', dest: '金堂',            stops: '青白江东 · 金堂',                             countdownSec: 165, headwaySec: 1200 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: ['CO', 'CQ'],       activeIdx: 1, tier: '普通车', dest: '青白江东',         stops: '青白江东',                                       countdownSec: 510, headwaySec: 1200 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 13站台', line: 'CQ', through: null,               activeIdx: 0, tier: '普通车', dest: '金堂',             stops: '沿途各站停靠',                                           countdownSec: 825, headwaySec: 1200 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CO', 'CG'],       activeIdx: 1, tier: '快车',   dest: '青城山',           stops: '安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',                 countdownSec: 195, headwaySec: 1200 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CO', 'CG'],       activeIdx: 1, tier: '快车',   dest: '青城山',           stops: '安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',                 countdownSec: 195, headwaySec: 1500 },
         { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CK', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '青城山',           stops: '安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',                 countdownSec: 380, headwaySec: 1500 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CO', 'CG'],       activeIdx: 1, tier: '普通车', dest: '离堆公园',         stops: '沿途各站停靠 · 经 安靖 · 犀浦',                                           countdownSec: 545, headwaySec: 1080 },
-        { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: null,               activeIdx: 0, tier: '快车',   dest: '青城山',           stops: '犀浦 · 都江堰 · 青城山',                                 countdownSec: 790, headwaySec: 1500 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: ['CO', 'CG'],       activeIdx: 1, tier: '普通车', dest: '离堆公园',         stops: '沿途各站停靠 · 经 安靖 · 犀浦',                                           countdownSec: 545, headwaySec: 1500 },
+        { hubId: 'north', zone: 'rail',  platform: '国铁 14站台', line: 'CG', through: null,               activeIdx: 0, tier: '快车',   dest: '青城山',           stops: '安靖 · 犀浦 · 都江堰 · 青城山',                          countdownSec: 790, headwaySec: 1500 },
 
         // ==================== 成都东客站 (east) ====================
         // 地铁：M2(双向), M7(内外环), M20(双向·南行跨线直通 M22)
@@ -5683,16 +5684,16 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'east', zone: 'metro', platform: '地铁 5站台', line: 'M20', through: null,           activeIdx: 0, tier: '普通车', dest: '应龙',   stops: '沿途各站停靠 · 经 四川师大 · 棬子树 · 林家坝', countdownSec: 255, headwaySec: 360 },
         { hubId: 'east', zone: 'metro', platform: '地铁 6站台', line: 'M20', through: null,           activeIdx: 0, tier: '普通车', dest: '胜天路', stops: '沿途各站停靠', countdownSec: 110, headwaySec: 300 },
         // 国铁市域：仅物理经过 CO（跨线车在 CO 环线段统一按快车运行，CO 本线环城为各站停普通车）
-        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CQ', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山',                 countdownSec: 18,  headwaySec: 1080 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CK'],       activeIdx: 0, tier: '快车',   dest: '峨眉',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',   countdownSec: 175, headwaySec: 1500 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CQ', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山',                 countdownSec: 18,  headwaySec: 1200 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CK'],       activeIdx: 0, tier: '快车',   dest: '峨眉',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',   countdownSec: 175, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '成都南 · 双流南 · 新津 · 彭山 · 眉山',                 countdownSec: 345, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: ['CO', 'CY'],       activeIdx: 0, tier: '快车',   dest: '雅安',                 stops: '成都南 · 成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',   countdownSec: 520, headwaySec: 1200 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（成都南 · 成都西 · 安靖 · 成都站）',           countdownSec: 735, headwaySec: 900 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CO', 'CQ'],       activeIdx: 0, tier: '快车',   dest: '金堂',                stops: '成都站 · 青白江东 · 金堂',                   countdownSec: 50,  headwaySec: 1080 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 21站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（成都南 · 成都西 · 安靖 · 成都站）',           countdownSec: 735, headwaySec: 1200 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CO', 'CQ'],       activeIdx: 0, tier: '快车',   dest: '金堂',                stops: '成都站 · 青白江东 · 金堂',                   countdownSec: 50,  headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CK', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',                 stops: '成都站 · 青白江东 · 金堂',                   countdownSec: 215, headwaySec: 1200 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '青白江',               stops: '成都站 · 青白江东',                           countdownSec: 380, headwaySec: 1200 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '青白江东',             stops: '成都站 · 青白江东',                           countdownSec: 380, headwaySec: 1200 },
         { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '青城山',               stops: '成都站 · 安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山',       countdownSec: 560, headwaySec: 1200 },
-        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都站 · 安靖 · 成都西 · 成都南）',           countdownSec: 790, headwaySec: 900 },
+        { hubId: 'east', zone: 'rail',  platform: '国铁 22站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都站 · 安靖 · 成都西 · 成都南）',           countdownSec: 790, headwaySec: 1200 },
 
         // ==================== 火车南站 (south) ====================
         // 地铁/市域快线：M1(双向), M7(内外环), E18(南行+双机场跨线+北行)
@@ -5701,60 +5702,60 @@ body[data-view="map"] .brand small::after{content:""}
         { hubId: 'south', zone: 'metro', platform: '地铁 2站台', line: 'M1',  through: null,                 activeIdx: 0, tier: '普通车', dest: '五根松',               stops: '沿途各站停靠',                                                             countdownSec: 255, headwaySec: 360 },
         { hubId: 'south', zone: 'metro', platform: '地铁 3站台', line: 'M7',  through: null,                 activeIdx: 0, tier: '普通车', dest: '内环（太平园方向）',     stops: '沿途各站停靠 · 经 火车北站 · 成都东客站',                                                             countdownSec: 88,  headwaySec: 300 },
         { hubId: 'south', zone: 'metro', platform: '地铁 4站台', line: 'M7',  through: null,                 activeIdx: 0, tier: '普通车', dest: '外环（成都东客站方向）', stops: '沿途各站停靠 · 经 成都东客站 · 火车北站',                                                             countdownSec: 145, headwaySec: 300 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: null,                 activeIdx: 0, tier: '直达',   dest: '天府机场1号2号航站楼', stops: '直达（中途仅停 天府机场3号4号航站楼）',                                                   countdownSec: 38,  headwaySec: 900 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18', 'S3'], activeIdx: 1, tier: '快车',   dest: '资阳北站',             stops: '世纪城 · 海昌路 · 西博城 · 兴隆 · 三岔 · 福田 · 资阳临空 · 资阳北站',       countdownSec: 155, headwaySec: 960 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18'],       activeIdx: 1, tier: '快车',   dest: '简阳南站',             stops: '世纪城 · 西博城 · 兴隆 · 三岔 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北 · 简阳南站', countdownSec: 295, headwaySec: 1080 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['E18', 'S3'],        activeIdx: 0, tier: '快车',   dest: '资阳北站',             stops: '孵化园 · 世纪城 · 兴隆 · 三岔 · 福田 · 资阳北站',                           countdownSec: 515, headwaySec: 960 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: null,                 activeIdx: 0, tier: '普通车', dest: '天府机场北',           stops: '沿途各站停靠 · 经 天府站 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼',                                                             countdownSec: 720, headwaySec: 900 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['E18', 'S11'],       activeIdx: 0, tier: '快车',   dest: '德阳北站',             stops: '骡马市 · 火车北站 · 双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',             countdownSec: 165, headwaySec: 1020 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18'],        activeIdx: 1, tier: '快车',   dest: '凤台三路',             stops: '骡马市 · 火车北站 · 凤台三路',                                             countdownSec: 390, headwaySec: 960 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18', 'S11'], activeIdx: 1, tier: '快车',   dest: '德阳北站',             stops: '骡马市 · 火车北站 · 双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',             countdownSec: 630, headwaySec: 1080 },
-        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: null,                 activeIdx: 0, tier: '普通车', dest: '火车北站',             stops: '沿途各站停靠',                                                             countdownSec: 840, headwaySec: 900 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: null,                 activeIdx: 0, tier: '直达',   dest: '天府机场1号2号航站楼', stops: '直达（中途仅停 天府机场3号4号航站楼）',                                                   countdownSec: 38,  headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18', 'S3'], activeIdx: 1, tier: '快车',   dest: '资阳北站',             stops: '世纪城 · 海昌路 · 西博城 · 兴隆 · 三岔 · 福田 · 资阳临空 · 资阳北站',       countdownSec: 188, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['S11', 'E18'],       activeIdx: 1, tier: '快车',   dest: '简阳南站',             stops: '世纪城 · 西博城 · 兴隆 · 三岔 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北 · 简阳南站', countdownSec: 338, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: ['E18', 'S3'],        activeIdx: 0, tier: '快车',   dest: '资阳北站',             stops: '孵化园 · 世纪城 · 兴隆 · 三岔 · 福田 · 资阳临空 · 资阳北站',                           countdownSec: 515, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 5站台', line: 'E18', through: null,                 activeIdx: 0, tier: '普通车', dest: '天府机场北',           stops: '沿途各站停靠 · 经 天府站 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼',                                                             countdownSec: 720, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['E18', 'S11'],       activeIdx: 0, tier: '快车',   dest: '德阳北站',             stops: '骡马市 · 火车北站 · 双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',             countdownSec: 165, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18'],        activeIdx: 1, tier: '快车',   dest: '凤台三路',             stops: '骡马市 · 火车北站 · 凤台三路',                                             countdownSec: 390, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: ['S3', 'E18', 'S11'], activeIdx: 1, tier: '快车',   dest: '德阳北站',             stops: '骡马市 · 火车北站 · 双水碾 · 凤台三路 · 广汉三星堆 · 德阳北站',             countdownSec: 630, headwaySec: 1200 },
+        { hubId: 'south', zone: 'metro', platform: '地铁 6站台', line: 'E18', through: null,                 activeIdx: 0, tier: '普通车', dest: '火车北站',             stops: '沿途各站停靠',                                                             countdownSec: 840, headwaySec: 1200 },
         // 国铁市域：CK(南下出城，仅开行普通车且均停双流南；成都西往成昆不经成都南), CO(内环西行+外环东行)
         { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CO', 'CK'],       activeIdx: 1, tier: '普通车', dest: '峨眉',           stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',         countdownSec: 46,  headwaySec: 1200 },
-        { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CG', 'CO', 'CK'], activeIdx: 2, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 175, headwaySec: 1080 },
-        { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CQ', 'CO', 'CK'], activeIdx: 2, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 300, headwaySec: 1080 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CG', 'CO', 'CK'], activeIdx: 2, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 175, headwaySec: 1200 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: ['CQ', 'CO', 'CK'], activeIdx: 2, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 300, headwaySec: 1200 },
         { hubId: 'south', zone: 'rail',  platform: '国铁 3站台', line: 'CK', through: null,               activeIdx: 0, tier: '普通车', dest: '眉山',           stops: '双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 880, headwaySec: 1200 },
         { hubId: 'south', zone: 'rail',  platform: '国铁 5站台', line: 'CO', through: ['CK', 'CO', 'CG'], activeIdx: 1, tier: '快车',   dest: '青城山',         stops: '成都东 · 成都站 · 安靖 · 犀浦 · 郫县西 · 都江堰 · 青城山', countdownSec: 165, headwaySec: 1200 },
         { hubId: 'south', zone: 'rail',  platform: '国铁 4站台', line: 'CO', through: ['CK', 'CO', 'CY'], activeIdx: 1, tier: '快车',   dest: '雅安',           stops: '成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',         countdownSec: 410, headwaySec: 1200 },
-        { hubId: 'south', zone: 'rail',  platform: '国铁 4站台', line: 'CO', through: ['CO', 'CY'],       activeIdx: 0, tier: '快车',   dest: '邛崃',           stops: '成都西 · 温江 · 崇州 · 大邑 · 邛崃',               countdownSec: 695, headwaySec: 1080 },
-        { hubId: 'south', zone: 'rail',  platform: '国铁 4站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（成都西 · 安靖 · 成都站 · 成都东）',       countdownSec: 910, headwaySec: 900 },
-        { hubId: 'south', zone: 'rail',  platform: '国铁 5站台', line: 'CO', through: ['CK', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',           stops: '成都东 · 成都站 · 青白江东 · 金堂',               countdownSec: 230, headwaySec: 1200 },
-        { hubId: 'south', zone: 'rail',  platform: '国铁 5站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都东 · 成都站 · 安靖 · 成都西）',       countdownSec: 640, headwaySec: 900 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 4站台', line: 'CO', through: ['CO', 'CY'],       activeIdx: 0, tier: '快车',   dest: '邛崃',           stops: '成都西 · 温江 · 崇州 · 大邑 · 邛崃',               countdownSec: 695, headwaySec: 1200 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 4站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（成都西 · 安靖 · 成都站 · 成都东）',       countdownSec: 910, headwaySec: 1200 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 5站台', line: 'CO', through: ['CK', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',           stops: '成都东 · 成都站 · 青白江东 · 金堂',               countdownSec: 315, headwaySec: 1200 },
+        { hubId: 'south', zone: 'rail',  platform: '国铁 5站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都东 · 成都站 · 安靖 · 成都西）',       countdownSec: 640, headwaySec: 1200 },
 
         // ==================== 成都西站 (west) ====================
         // 地铁：M4(双向), M9(双向)
         { hubId: 'west', zone: 'metro', platform: '地铁 1站台', line: 'M4', through: null, activeIdx: 0, tier: '普通车', dest: '西河',     stops: '沿途各站停靠', countdownSec: 18,  headwaySec: 240 },
         { hubId: 'west', zone: 'metro', platform: '地铁 2站台', line: 'M4', through: null, activeIdx: 0, tier: '普通车', dest: '万盛',     stops: '沿途各站停靠', countdownSec: 148, headwaySec: 240 },
-        { hubId: 'west', zone: 'metro', platform: '地铁 3站台', line: 'M9', through: null, activeIdx: 0, tier: '普通车', dest: '金融城东', stops: '沿途各站停靠', countdownSec: 52,  headwaySec: 360 },
+        { hubId: 'west', zone: 'metro', platform: '地铁 3站台', line: 'M9', through: null, activeIdx: 0, tier: '普通车', dest: '三圣乡', stops: '沿途各站停靠', countdownSec: 52,  headwaySec: 360 },
         { hubId: 'west', zone: 'metro', platform: '地铁 4站台', line: 'M9', through: null, activeIdx: 0, tier: '普通车', dest: '黄田坝',   stops: '沿途各站停靠', countdownSec: 265, headwaySec: 360 },
         // 国铁市域（西站北上直切 CG 不经安靖，南下直切 CK 不经成都南）：物理经过 CO(1站台北上+2站台南下) 与 CY(3站台西行，严格无直达)
-        { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CY', 'CO', 'CG'], activeIdx: 1, tier: '快车',   dest: '青城山',               stops: '犀浦 · 郫县西 · 都江堰 · 青城山',               countdownSec: 45,  headwaySec: 1080 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CY', 'CO', 'CG'], activeIdx: 1, tier: '快车',   dest: '青城山',               stops: '犀浦 · 郫县西 · 都江堰 · 青城山',               countdownSec: 45,  headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '离堆公园',             stops: '犀浦 · 郫县西 · 离堆公园',                       countdownSec: 215, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CY', 'CO', 'CQ'], activeIdx: 1, tier: '快车',   dest: '金堂',                stops: '成都南 · 成都东 · 成都站 · 青白江东 · 金堂',   countdownSec: 385, headwaySec: 1200 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '青城山',               stops: '犀浦 · 都江堰 · 青城山',                         countdownSec: 560, headwaySec: 1500 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（安靖 · 成都站 · 成都东 · 成都南）',   countdownSec: 740, headwaySec: 900 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: ['CO', 'CG'],       activeIdx: 0, tier: '快车',   dest: '青城山',               stops: '犀浦 · 都江堰 · 青城山',                         countdownSec: 560, headwaySec: 1200 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 1站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（内环）', stops: '各站停靠（安靖 · 成都站 · 成都东 · 成都南）',   countdownSec: 740, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CY', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '眉山',                 stops: '双流南 · 新津 · 彭山 · 眉山',                   countdownSec: 235, headwaySec: 1200 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',                 stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',     countdownSec: 410, headwaySec: 1500 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都南 · 成都东 · 成都站 · 安靖）',   countdownSec: 545, headwaySec: 900 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: ['CG', 'CO', 'CK'], activeIdx: 1, tier: '快车',   dest: '峨眉',                 stops: '双流南 · 新津 · 彭山 · 眉山 · 夹江 · 峨眉',     countdownSec: 535, headwaySec: 1200 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 2站台', line: 'CO', through: null,               activeIdx: 0, tier: '普通车', dest: '成都枢纽环线（外环）', stops: '各站停靠（成都南 · 成都东 · 成都站 · 安靖）',   countdownSec: 685, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CG', 'CO', 'CY'], activeIdx: 2, tier: '快车',   dest: '雅安',                 stops: '崇州 · 邛崃 · 蒲江 · 名山 · 雅安',             countdownSec: 18,  headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CQ', 'CO', 'CY'], activeIdx: 2, tier: '普通车', dest: '元通（崇州支线）',     stops: '温江 · 崇州 · 道明 · 元通',                     countdownSec: 260, headwaySec: 1200 },
-        { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CK', 'CO', 'CY'], activeIdx: 2, tier: '快车',   dest: '邛崃',                 stops: '温江 · 崇州 · 大邑 · 邛崃',                     countdownSec: 470, headwaySec: 1080 },
+        { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CK', 'CO', 'CY'], activeIdx: 2, tier: '快车',   dest: '邛崃',                 stops: '温江 · 崇州 · 大邑 · 邛崃',                     countdownSec: 470, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: ['CO', 'CY'],       activeIdx: 1, tier: '快车',   dest: '雅安',                 stops: '崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',             countdownSec: 680, headwaySec: 1200 },
         { hubId: 'west', zone: 'rail',  platform: '国铁 3站台', line: 'CY', through: null,               activeIdx: 0, tier: '普通车', dest: '邛崃',                 stops: '沿途各站停靠',                                 countdownSec: 890, headwaySec: 1200 },
 
         // ==================== 犀浦站 (xipu) ====================
         // 高架 2F 同台换乘区：M2(2站台始发进城) + CG(1站台出城 / 3站台进城跨线) 同屏显示
-        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: null,               activeIdx: 0, tier: '快车',   dest: '青城山',           stops: '都江堰 · 青城山',                                           countdownSec: 44,  headwaySec: 1080 },
-        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: ['CY', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '青城山',           stops: '郫县西 · 都江堰 · 青城山',                                   countdownSec: 250, headwaySec: 1080 },
+        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: null,               activeIdx: 0, tier: '快车',   dest: '青城山',           stops: '都江堰 · 青城山',                                           countdownSec: 44,  headwaySec: 1200 },
+        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: ['CY', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '青城山',           stops: '郫县西 · 都江堰 · 青城山',                                   countdownSec: 250, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: ['CQ', 'CO', 'CG'], activeIdx: 2, tier: '普通车', dest: '离堆公园',         stops: '沿途各站停靠',                                               countdownSec: 470, headwaySec: 1200 },
-        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: ['CK', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '彭州',             stops: '郫县西 · 彭州',                                             countdownSec: 800, headwaySec: 1080 },
+        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 1站台', line: 'CG', through: ['CK', 'CO', 'CG'], activeIdx: 2, tier: '快车',   dest: '彭州',             stops: '郫县西 · 彭州',                                             countdownSec: 800, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'metro', interchange: true, platform: '2F 同台 2站台', line: 'M2', through: null,               activeIdx: 0, tier: '普通车', dest: '龙泉驿',           stops: '沿途各站停靠 · 经 成都东客站 · 龙泉驿火车站（换乘国铁成都龙泉驿）',                                               countdownSec: 34,  headwaySec: 240 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CY'], activeIdx: 0, tier: '快车',   dest: '雅安',             stops: '成都西 · 崇州 · 大邑 · 邛崃 · 蒲江 · 雅安',                 countdownSec: 145, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CQ'], activeIdx: 0, tier: '快车',   dest: '金堂',            stops: '成都西 · 成都南 · 成都东 · 成都站 · 青白江东 · 金堂',                 countdownSec: 360, headwaySec: 1200 },
         { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CY'], activeIdx: 0, tier: '普通车', dest: '邛崃',             stops: '沿途各站停靠 · 经 成都西',                                               countdownSec: 580, headwaySec: 1200 },
-        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CK'], activeIdx: 0, tier: '普通车', dest: '眉山',             stops: '成都西 · 双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 690, headwaySec: 1200 },
-        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: null,               activeIdx: 0, tier: '普通车', dest: '成都站（地铁火车北站）', stops: '沿途各站停靠',                                           countdownSec: 865, headwaySec: 1080 },
+        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: ['CG', 'CO', 'CK'], activeIdx: 0, tier: '普通车', dest: '眉山',             stops: '成都西 · 双流南 · 新津 · 彭山 · 眉山',                       countdownSec: 730, headwaySec: 1200 },
+        { hubId: 'xipu', zone: 'rail',  interchange: true, platform: '2F 同台 3站台', line: 'CG', through: null,               activeIdx: 0, tier: '普通车', dest: '成都站（地铁火车北站）', stops: '沿途各站停靠',                                           countdownSec: 880, headwaySec: 1200 },
         // 地下层地铁站台区：M6(双向)
         { hubId: 'xipu', zone: 'metro', platform: '地下 4站台', line: 'M6', through: null, activeIdx: 0, tier: '普通车', dest: '望丛祠', stops: '沿途各站停靠', countdownSec: 98,  headwaySec: 300 },
         { hubId: 'xipu', zone: 'metro', platform: '地下 5站台', line: 'M6', through: null, activeIdx: 0, tier: '普通车', dest: '兰家沟', stops: '沿途各站停靠', countdownSec: 190, headwaySec: 300 },
@@ -5762,43 +5763,43 @@ body[data-view="map"] .brand small::after{content:""}
         // ==================== 天府机场1号2号航站楼 (airport) ====================
         // 仅 GTC 轨道交通站场：1/2 站台 E19 与 S3 均通过共轨接入 E18（sharedTrack:'E18'）至天府机场北；3/4 站台 S13 独立岛式
         // 空港 1站台：E18 · E19 · S3 共轨南行（经天府机场3号4号航站楼：E18/E19 经福田，S3 经福田三角线不经福田直抵资阳北站）
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E18', through: null,           activeIdx: 0, tier: '直达',   dest: '火车南站',       stops: '直达（中途仅停 天府机场3号4号航站楼）',                                                           countdownSec: 18,  headwaySec: 900 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '双流机场2航站楼', stops: '天府机场3号4号航站楼 · 福田 · 三岔 · 天府站 · 红莲（通过） · 双流机场2航站楼',                                                   countdownSec: 145, headwaySec: 1080 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '资阳北站',       stops: '天府机场3号4号航站楼 · 资阳临空 · 资阳北站（经福田三角线，不经福田）',             countdownSec: 255, headwaySec: 900 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E18', through: ['E18', 'S11'], activeIdx: 0, tier: '快车',   dest: '德阳北站',       stops: '天府机场3号4号航站楼 · 福田 · 三岔 · 兴隆 · 火车南站 · 火车北站 · 凤台三路 · 德阳北站', countdownSec: 385, headwaySec: 1080 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '金星',           stops: '天府机场3号4号航站楼 · 福田 · 三岔 · 天府站 · 红莲（通过） · 双流机场2航站楼 · 九江北 · 金星',     countdownSec: 520, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '资阳北站',       stops: '天府机场3号4号航站楼 · 资阳临空等沿途各站（经福田三角线，不经福田）',             countdownSec: 610, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '金星',           stops: '沿途各站停靠 · 经 天府机场3号4号航站楼 · 天府站 · 红莲 · 双流机场2航站楼',                                                   countdownSec: 690, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E18', through: null,           activeIdx: 0, tier: '普通车', dest: '火车南站',       stops: '沿途各站停靠 · 经 天府机场3号4号航站楼 · 天府站',                                                   countdownSec: 810, headwaySec: 900 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E18', through: null,           activeIdx: 0, tier: '直达',   dest: '火车南站',       stops: '直达（中途仅停 天府机场3号4号航站楼）',                                                           countdownSec: 18,  headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '双流机场2航站楼', stops: '天府机场3号4号航站楼 · 福田 · 三岔 · 天府站 · 红莲（通过） · 双流机场2航站楼',                                                   countdownSec: 168, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '资阳北站',       stops: '天府机场3号4号航站楼 · 资阳临空 · 资阳北站（经福田三角线，不经福田）',             countdownSec: 318, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E18', through: ['E18', 'S11'], activeIdx: 0, tier: '快车',   dest: '德阳北站',       stops: '天府机场3号4号航站楼 · 三岔 · 兴隆 · 世纪城 · 火车南站 · 骡马市 · 火车北站 · 凤台三路 · 广汉三星堆 · 德阳北站', countdownSec: 468, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '金星',           stops: '天府机场3号4号航站楼 · 福田 · 三岔 · 天府站 · 红莲（通过） · 双流机场2航站楼 · 九江北 · 金星',     countdownSec: 618, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '资阳北站',       stops: '天府机场3号4号航站楼 · 资阳临空等沿途各站（经福田三角线，不经福田）',             countdownSec: 768, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '金星',           stops: '沿途各站停靠 · 经 天府机场3号4号航站楼 · 天府站 · 红莲 · 双流机场2航站楼',                                                   countdownSec: 918, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 1站台', line: 'E18', through: null,           activeIdx: 0, tier: '普通车', dest: '火车南站',       stops: '沿途各站停靠 · 经 天府机场3号4号航站楼 · 天府站',                                                   countdownSec: 1068, headwaySec: 1200 },
         // 空港 2站台：E18 · E19 · S3 共轨东行（E19 / S3 共轨 E18 仅到天府机场北；E18 往天府机场北 / 五期东延简阳南站）
-        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 52,  headwaySec: 900 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 235, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 410, headwaySec: 1080 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E18', through: ['S11', 'E18'], activeIdx: 1, tier: '快车',   dest: '简阳南站',       stops: '天府机场北 · 简阳南站',                                         countdownSec: 590, headwaySec: 1080 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 680, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E18', through: null,           activeIdx: 0, tier: '普通车', dest: '简阳南站',       stops: '天府机场北 · 简阳南站',                                         countdownSec: 760, headwaySec: 1080 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 52,  headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 235, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E19', through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '快车',   dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 410, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E18', through: ['S11', 'E18'], activeIdx: 1, tier: '快车',   dest: '简阳南站',       stops: '天府机场北 · 简阳南站',                                         countdownSec: 590, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'S3',  through: null,           activeIdx: 0, sharedTrack: 'E18', tier: '普通车', dest: '天府机场北',     stops: '天府机场北',                                                     countdownSec: 740, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 2站台', line: 'E18', through: null,           activeIdx: 0, tier: '普通车', dest: '简阳南站',       stops: '天府机场北 · 简阳南站',                                         countdownSec: 890, headwaySec: 1200 },
         // 空港 3站台：S13 北上进城（经天府机场北 / 简州新城 / 龙安 跨入 E13 往瓦窑滩）
-        { hubId: 'airport', zone: 'metro', platform: '空港 3站台', line: 'S13', through: ['S13', 'E13'],       activeIdx: 0, tier: '快车',   dest: '瓦窑滩',                 stops: '天府机场北 · 简州新城 · 龙安 · 三圣花乡 · 四川师大 · 华西坝 · 瓦窑滩', countdownSec: 130, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 3站台', line: 'S13', through: ['S13', 'E13'],       activeIdx: 0, tier: '普通车', dest: '瓦窑滩',                 stops: '沿途各站停靠',                                                         countdownSec: 430, headwaySec: 1080 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 3站台', line: 'S13', through: null,                 activeIdx: 0, tier: '普通车', dest: '龙安',                   stops: '沿途各站停靠',                                                         countdownSec: 740, headwaySec: 900 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 3站台', line: 'S13', through: ['S13', 'E13'],       activeIdx: 0, tier: '快车',   dest: '瓦窑滩',                 stops: '天府机场北 · 简州新城 · 龙安 · 三圣乡 · 四川师大 · 华西坝 · 瓦窑滩', countdownSec: 130, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 3站台', line: 'S13', through: ['S13', 'E13'],       activeIdx: 0, tier: '普通车', dest: '瓦窑滩',                 stops: '沿途各站停靠',                                                         countdownSec: 430, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 3站台', line: 'S13', through: null,                 activeIdx: 0, tier: '普通车', dest: '龙安',                   stops: '沿途各站停靠',                                                         countdownSec: 740, headwaySec: 1200 },
         // 空港 4站台：S13 南下航站楼（往天府机场3号4号航站楼）
-        { hubId: 'airport', zone: 'metro', platform: '空港 4站台', line: 'S13', through: ['E13', 'S13'],       activeIdx: 1, tier: '快车',   dest: '天府机场3号4号航站楼',   stops: '天府机场3号4号航站楼',                                                 countdownSec: 195, headwaySec: 960 },
-        { hubId: 'airport', zone: 'metro', platform: '空港 4站台', line: 'S13', through: null,                 activeIdx: 0, tier: '普通车', dest: '天府机场3号4号航站楼',   stops: '天府机场3号4号航站楼',                                                 countdownSec: 550, headwaySec: 900 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 4站台', line: 'S13', through: ['E13', 'S13'],       activeIdx: 1, tier: '快车',   dest: '天府机场3号4号航站楼',   stops: '天府机场3号4号航站楼',                                                 countdownSec: 195, headwaySec: 1200 },
+        { hubId: 'airport', zone: 'metro', platform: '空港 4站台', line: 'S13', through: null,                 activeIdx: 0, tier: '普通车', dest: '天府机场3号4号航站楼',   stops: '天府机场3号4号航站楼',                                                 countdownSec: 550, headwaySec: 1200 },
         // ==================== 红莲 (honglian) ====================
         // 1站台：M16 / M23 共轨北行（含 S5 直通进城）
         { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M16', through: ['S5', 'M16'],  activeIdx: 1, tier: '普通车', dest: '华西坝',       stops: '天府一街 · 沿途各站停靠',                                   countdownSec: 40,  headwaySec: 480 },
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M23', through: ['S5', 'M23'],  activeIdx: 1, tier: '普通车', dest: '新都',         stops: '天府一街 · 春熙路 · 沿途各站停靠',                           countdownSec: 190, headwaySec: 480 },
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M16', through: null,           activeIdx: 0, tier: '普通车', dest: '华西坝',       stops: '沿途各站停靠',                                               countdownSec: 300, headwaySec: 480 },
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M23', through: null,           activeIdx: 0, tier: '普通车', dest: '新都',         stops: '沿途各站停靠',                                               countdownSec: 420, headwaySec: 480 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M23', through: ['S5', 'M23'],  activeIdx: 1, tier: '普通车', dest: '新都',         stops: '天府一街 · 春熙路 · 沿途各站停靠',                           countdownSec: 160, headwaySec: 480 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M16', through: null,           activeIdx: 0, tier: '普通车', dest: '华西坝',       stops: '沿途各站停靠',                                               countdownSec: 280, headwaySec: 480 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 1站台', line: 'M23', through: null,           activeIdx: 0, tier: '普通车', dest: '新都',         stops: '沿途各站停靠',                                               countdownSec: 400, headwaySec: 480 },
         // 2站台：S5 南行（含 M16 / M23 直通出城）
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: ['M23', 'S5'],  activeIdx: 1, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 95,  headwaySec: 600 },
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: ['M16', 'S5'],  activeIdx: 1, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 330, headwaySec: 600 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: ['M23', 'S5'],  activeIdx: 1, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 95,  headwaySec: 900 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: ['M16', 'S5'],  activeIdx: 1, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 330, headwaySec: 900 },
         { hubId: 'honglian', zone: 'metro', platform: '地铁 2站台', line: 'S5',  through: null,           activeIdx: 0, tier: '普通车', dest: '眉山东站',     stops: '沿途各站停靠',                                               countdownSec: 520, headwaySec: 900 },
         // 3站台：E19 东行（快车通过本站，仅普通车停靠）
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '天府机场北',   stops: '天府商务区 · 天府站 · 三岔 · 福田 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北', countdownSec: 70,  headwaySec: 600 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '天府机场北',   stops: '天府商务区 · 天府站 · 三岔 · 福田 · 天府机场3号4号航站楼 · 天府机场1号2号航站楼 · 天府机场北', countdownSec: 70,  headwaySec: 900 },
         { hubId: 'honglian', zone: 'metro', platform: '地铁 3站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '合江',         stops: '天府商务区 · 天府站 · 合江',                                 countdownSec: 360, headwaySec: 900 },
         // 4站台：E19 西行
-        { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '金星',         stops: '怡心湖 · 龙港 · 双流机场2航站楼 · 九江北 · 凤溪河 · 金星',   countdownSec: 150, headwaySec: 600 },
+        { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '金星',         stops: '怡心湖 · 龙港 · 双流机场2航站楼 · 九江北 · 凤溪河 · 金星',   countdownSec: 150, headwaySec: 900 },
         { hubId: 'honglian', zone: 'metro', platform: '地铁 4站台', line: 'E19', through: null,           activeIdx: 0, tier: '普通车', dest: '双流机场2航站楼', stops: '怡心湖 · 龙港 · 双流机场2航站楼',                           countdownSec: 480, headwaySec: 900 },
       ];
 
@@ -5843,7 +5844,7 @@ body[data-view="map"] .brand small::after{content:""}
       }
 
       var savedHubId = readStorage(STORAGE_KEYS.hub);
-      var initialHubId = (savedHubId && HUB_MAP[savedHubId]) ? savedHubId : 'west';
+      var initialHubId = HUBS.some(function (h) { return h.hubId === savedHubId; }) ? savedHubId : 'west';
 
       var state = {
         tier: 'ALL',
@@ -6110,7 +6111,7 @@ body[data-view="map"] .brand small::after{content:""}
         );
       }
 
-      // ==================== 9. 渲染 28 条线路总览区 ====================
+      // ==================== 9. 渲染 30 条线路总览区 ====================
       function getFilteredLines() {
         var q = state.query.trim().toLowerCase();
         return LINES.filter(function (l) {
@@ -6158,7 +6159,7 @@ body[data-view="map"] .brand small::after{content:""}
               descHtml += '<div style="margin-top:4px; color:var(--phase5-text); font-weight:700; font-size:11.5px;">五期延伸：' + escapeHtml(l.phase5Note) + '</div>';
             }
             return (
-              '<tr data-open-line="' + escapeHtml(l.code) + '">' +
+              '<tr data-open-line="' + escapeHtml(l.code) + '" tabindex="0">' +
                 '<td>' + renderBadge(l, 'sm') + '</td>' +
                 '<td><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><strong>' + escapeHtml(formatLineFullName(l)) + '</strong>' + extPill + '</div></td>' +
                 '<td>' + renderStatusTag(l.status) + '</td>' +
@@ -6973,28 +6974,15 @@ body[data-view="map"] .brand small::after{content:""}
 
         return names.map(function (platName) {
           var list = map[platName].slice();
-          list.sort(function (a, b) { return a.remSec - b.remSec; });
-
-          // 若该站台仅配置 1 条循环排班，自动推演下一周期班次，确保同站台清晰显示「第 1 班」「第 2 班」
-          if (list.length === 1 && list[0].headwaySec > 0) {
-            var base = list[0];
-            var nextRem = base.remSec + base.headwaySec;
-            list.push({
-              platform: base.platform,
-              line: base.line,
-              tier: base.tier,
-              dest: base.dest,
-              stops: base.stops,
-              viaAirport: base.viaAirport,
-              isThrough: base.isThrough,
-              through: base.through,
-              activeIdx: base.activeIdx,
-              sharedTrack: base.sharedTrack,
-              headwaySec: base.headwaySec,
-              remSec: nextRem,
-              depTimeStr: formatHM(nowMs + nextRem * 1000)
+          // 每条排班都会循环发车：先展开后续周期再按时间取前几班，避免漏掉间隔较短的列车。
+          // 仅一条排班时补出下一周期，确保同站台清晰显示「下一班」「第 2 班」。
+          var shown = Math.max(2, list.length);
+          list = list.flatMap(function (d) {
+            return Array.from({ length: shown }, function (_, i) {
+              var rem = d.remSec + i * d.headwaySec;
+              return Object.assign({}, d, { remSec: rem, depTimeStr: formatHM(nowMs + rem * 1000) });
             });
-          }
+          }).sort(function (a, b) { return a.remSec - b.remSec; }).slice(0, shown);
 
           return {
             platform: platName,
@@ -7201,7 +7189,7 @@ body[data-view="map"] .brand small::after{content:""}
       }
 
       function renderPidsBoard(forceDomUpdate) {
-        var nowMs = state.pidsBaseMs + Math.floor(state.pidsElapsedSec * 1000);
+        var nowMs = state.pidsBaseMs + Math.round(state.pidsElapsedSec * 1000);
         var clockText = formatHMS(nowMs);
         if (pidsClockDisplay.textContent !== clockText) {
           pidsClockDisplay.textContent = clockText;
@@ -7262,14 +7250,41 @@ body[data-view="map"] .brand small::after{content:""}
       }
 
       // 动态电子时钟与倒计时步进（仅在内容变化时刷新表格 DOM，避免无意义 DOM 重建）
+      // 按真实经过的时间推进：计时器在卡顿或后台标签页中会变慢，不能按触发次数累加
+      var pidsLastTick = Date.now();
       setInterval(function () {
+        var tick = Date.now(), dt = Math.max(0, tick - pidsLastTick) / 1000;
+        pidsLastTick = tick;
         if (!state.pidsPaused) {
-          state.pidsElapsedSec += 0.25 * state.pidsSpeed;
+          state.pidsElapsedSec += dt * state.pidsSpeed;
           if((page==='pids'||document.body.classList.contains('poster-mode'))&&!document.hidden)renderPidsBoard(false);
         }
       }, 250);
 
       // ==================== 12. 全局模拟站台灯箱弹窗 ====================
+      // 弹窗打开时焦点移入弹窗，关闭后回到打开它的元素；两个弹窗互相跳转时保留最初的来源
+      var modalOpener = null;
+      function focusModal(closeBtn) {
+        if (!modalOpener) modalOpener = document.activeElement;
+        closeBtn.focus({ preventScroll: true });
+      }
+      function restoreModalFocus() {
+        var opener = modalOpener;
+        modalOpener = null;
+        if (opener && opener !== document.body && opener.isConnected) opener.focus({ preventScroll: true });
+      }
+      function trapModalFocus(e) {
+        var modal = document.querySelector('.modal-backdrop.open');
+        if (!modal) return;
+        var items = all('button:not([disabled]), a[href], input, select', modal).filter(function (x) { return x.getClientRects().length; });
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (!modal.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
+
       function openLineModal(code) {
         var line = LINE_MAP[code];
         if (!line) return;
@@ -7346,11 +7361,13 @@ body[data-view="map"] .brand small::after{content:""}
         }
 
         lineModal.classList.add('open');
+        focusModal(closeModalBtn);
       }
 
       function closeLineModal() {
         lineModal.classList.remove('open');
         state.activeLine = null;
+        restoreModalFocus();
       }
 
       // ==================== 13.2 全站节点站详情字典与弹窗控制器 ====================
@@ -7582,10 +7599,12 @@ body[data-view="map"] .brand small::after{content:""}
         if (doneBtn) doneBtn.addEventListener('click', closeStationModal);
 
         stationModal.classList.add('open');
+        focusModal(closeStationModalBtn);
       }
 
       function closeStationModal() {
         if (stationModal) stationModal.classList.remove('open');
+        restoreModalFocus();
       }
 
       // ==================== 13. 事件绑定 ====================
@@ -7621,7 +7640,7 @@ body[data-view="map"] .brand small::after{content:""}
         renderLines();
       });
 
-      resetFilterBtn.addEventListener('click', function () {
+      function resetFilters() {
         state.tier = 'ALL';
         state.status = 'ALL';
         state.query = '';
@@ -7631,6 +7650,10 @@ body[data-view="map"] .brand small::after{content:""}
           b.classList.toggle('active', b.getAttribute('data-tier') === 'ALL');
         });
         renderLines();
+      }
+
+      resetFilterBtn.addEventListener('click', function () {
+        resetFilters();
         showToast('已重置全部筛选条件');
       });
 
@@ -7802,7 +7825,7 @@ body[data-view="map"] .brand small::after{content:""}
             locate(MAP_NODES.find(node => node.id === val));
           } else if (key === 'focus') {
             selectLine(val.toUpperCase());
-          } else if (key === 'hub' && HUB_MAP[val]) {
+          } else if (key === 'hub' && HUBS.some(h => h.hubId === val)) {
             switchActiveHub(val, 'ALL');
             go('pids');
           } else if (key === 'line') {
@@ -7810,7 +7833,7 @@ body[data-view="map"] .brand small::after{content:""}
             if (LINE_MAP[upper]) {
               openLineModal(upper);
             }
-          } else if (key === 'page' && document.querySelector('#nav [data-go="' + val + '"]')) {
+          } else if (key === 'page' && all('#nav [data-go]').some(b => b.dataset.go === val)) {
             go(val);
           } else if (key === 'corridor') {
             openCorridor(parseInt(val, 10) - 1);
@@ -7848,6 +7871,7 @@ body[data-view="map"] .brand small::after{content:""}
       }
 
       document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') trapModalFocus(e);
         if (e.key === 'Escape') {
           var hadModal = lineModal.classList.contains('open') || (stationModal && stationModal.classList.contains('open'));
           if(el('notes').open)return;
@@ -8089,7 +8113,7 @@ body[data-view="map"] .brand small::after{content:""}
       var MAP_NODE_MAP = {};
       MAP_NODES.forEach(function (n) { MAP_NODE_MAP[n.id] = n; });
 
-      // 28 条线路的严格八角形无重叠几何路径（CO 西南45°斜切对称八角环 + CY 南移避开 E13 + CK 平行西出显露三角线 + S3 福田平行接入）
+      // 30 条线路的严格八角形无重叠几何路径（CO 西南45°斜切对称八角环 + CY 南移避开 E13 + CK 平行西出显露三角线 + S3 福田平行接入）
       var MAP_ROUTES = [
         // [C 国铁市域 · 5条]
         {
@@ -9026,22 +9050,23 @@ body[data-view="map"] .brand small::after{content:""}
         },
         {
           code: 'CY', tiers: ['普通车', '快车'],
-          note: '温江、大邑、名山：部分快车停靠；崇州支线仅开行普通车。',
+          note: '温江、大邑、名山：部分快车停靠；崇州支线仅开行普通车；往成都南方向的跨线车在 CO 环线段按快车运行，通过红牌楼。',
           groups: [
             { title: '', stations: [
               ['成都西', 1, 'oo', 'west'], ['温江', 4, 'op', 'wenjiang'], ['崇州', 8, 'oo', 'chongzhou'], ['大邑', 11, 'op', 'dayi'],
               ['邛崃', 14, 'oo', 'qionglai'], ['蒲江', 17, 'oo', 'pujiang'], ['名山', 20, 'op', 'mingshan'], ['雅安', 23, 'oo']
             ] },
-            { title: '崇州支线（崇州分岔）', stations: [['道明', 32, 'o-'], ['元通', 34, 'o-']] }
+            { title: '崇州支线（崇州分岔）', stations: [['道明', 32, 'o-'], ['元通', 34, 'o-']] },
+            { title: 'CO 跨线段（成都南方向）', stations: [['红牌楼', 41, '||', 'hongpailou_rail']] }
           ]
         },
         {
           code: 'CK', tiers: ['普通车'],
-          note: '仅开行普通车，全部列车停靠双流南。',
+          note: '仅开行普通车，全部列车停靠双流南；成都西方向的跨线车在 CO 环线段按快车运行，通过红牌楼。',
           groups: [{ title: '', stations: [
             ['成都南', 1, 'o', 'south'], ['双流南', 4, 'o', 'shuangliu_c'], ['新津', 7, 'o', 'xinjin_ck'], ['彭山', 10, 'o', 'pengshan'],
             ['眉山', 13, 'o', 'meishan_ck'], ['夹江', 17, 'o', 'jiajiang'], ['峨眉', 20, 'o']
-          ] }]
+          ] }, { title: 'CO 跨线段（成都西方向）', stations: [['红牌楼', 31, '|', 'hongpailou_rail']] }]
         },
         {
           code: 'CQ', tiers: ['普通车'],
@@ -9081,14 +9106,15 @@ body[data-view="map"] .brand small::after{content:""}
           code: 'S11', tiers: ['普通车', '快车'],
           note: '快车均为经凤台三路跨线直通 E18 的列车，不经由韦家碾。',
           groups: [{ title: '', stations: [
-            ['韦家碾', 1, 'o-', 'weijianian'], ['凤台三路', 3, 'oo', 'fengtai'], ['广汉三星堆', 10, 'oo', 'sanxingdui'], ['德阳北站', 16, 'oo']
+            ['韦家碾', 1, 'o-', 'weijianian'], ['凤台三路', 3, 'oo', 'fengtai'], ['斑竹园', 5, 'o|', 'banzhuyuan'],
+            ['濛阳', 8, 'o|', 'mengyang'], ['广汉三星堆', 10, 'oo', 'sanxingdui'], ['德阳南', 14, 'o|', 'deyangnan'], ['德阳北站', 16, 'oo']
           ] }]
         },
         {
           code: 'S3', tiers: ['普通车', '快车'],
           note: '福田：仅主城方向跨线 E18 的快车停靠；机场方向经福田三角线共轨，不经福田。',
           groups: [
-            { title: '', stations: [['福田', 1, 'op'], ['资阳临空', 6, 'oo', 'ziyanglinkong'], ['资阳北站', 10, 'oo']] },
+            { title: '', stations: [['福田', 1, 'op'], ['资阳临空', 6, 'oo', 'ziyanglinkong'], ['苌弘广场', 8, 'o|', 'changhong'], ['资阳北站', 10, 'oo']] },
             { title: '机场共轨段（经福田三角线）', stations: [
               ['天府机场3号4号航站楼', 21, 'oo'], ['天府机场1号2号航站楼', 23, 'oo', 'airport'], ['天府机场北', 25, 'oo']
             ] }
@@ -9248,7 +9274,7 @@ body[data-view="map"] .brand small::after{content:""}
       const codes=n=>[...new Set(n.lines.concat(n.extraLines||[]))];
       const hasStops=c=>STATION_NUMBERING.some(l=>l.code===c);
       const corridorNames=['南北干线与天府机场','城东空港','成眉直通','国铁环射'];
-      const compactRoutes=['韦家碾 — 科学城 / 五根松','犀浦 — 龙泉驿','成都医学院 — 双流西站','万盛 — 西河','华桂路 — 回龙','望丛祠 — 兰家沟','崔家店 · 内环 / 外环','桂龙路 — 龙港','金融城东 — 黄田坝','普安 — 舜和家园','华西坝 — 红莲','应龙 — 胜天路','临江村 — 应龙','新都 — 红莲','石佛 — 蜀鑫路','双流机场 T2 东 — 龙泉驿火车站南','太平园 / 骡马市 — 新平','瓦窑滩 — 龙安','九江北 — 高洪','火车南站 — 天府机场北','金星 — 合江 / 天府机场北','资阳北站 — 福田 / 天府机场北','红莲 — 眉山东站','韦家碾 / 凤台三路 — 德阳北站','龙安 — 天府机场','成都站 · 东站 · 南站 · 西站','成都站 — 青城山等','成都西 — 雅安等','成都南 — 峨眉','成都站 — 金堂'];
+      const compactRoutes=['韦家碾 — 科学城 / 五根松','犀浦 — 龙泉驿','成都医学院 — 双流西站','万盛 — 西河','华桂路 — 回龙','望丛祠 — 兰家沟','崔家店 · 内环 / 外环','桂龙路 — 龙港','三圣乡 — 黄田坝','普安 — 舜和家园','华西坝 — 红莲','应龙 — 胜天路','临江村 — 应龙','新都 — 红莲','石佛 — 蜀鑫路','双流机场 T2 东 — 龙泉驿火车站南','太平园 / 骡马市 — 新平','瓦窑滩 — 龙安','九江北 — 高洪','火车南站 — 天府机场北','金星 — 合江 / 天府机场北','资阳北站 — 福田 / 天府机场北','红莲 — 眉山东站','韦家碾 / 凤台三路 — 德阳北站','龙安 — 天府机场','成都站 · 东站 · 南站 · 西站','成都站 — 青城山等','成都西 — 雅安等','成都南 — 峨眉','成都站 — 金堂'];
       const compact=l=>compactRoutes[LINES.indexOf(l)] || l.route;
       const clean=s=>String(s||'').toLowerCase().replace(/[\s·/\-—]/g,'');
       const nodeTerms=n=>clean([n.name,n.rail,n.sub,n.id,n.hubId&&HUB_MAP[n.hubId]?.en,n.isAirport?'机场':'',({north:'成都北站 成都站',west:'成都西站',south:'成都南站',east:'成都东站',airport:'天府机场T1 天府机场T2',airport_t34:'天府机场T3 天府机场T4',shuangliu_t2:'双流机场T2'})[n.id],...getStationNumbersFor(n).map(x=>formatStationNumber(x.code,x.num))].join(' '));
@@ -9307,7 +9333,13 @@ body[data-view="map"] .brand small::after{content:""}
         applyNetmapTransform();
       }
       function allLayers(){
-        netmapState.layer='ALL';all('[data-map-layer]').forEach(b=>b.classList.toggle('active',b.dataset.mapLayer==='ALL'));
+        netmapState.layer='ALL';all('[data-map-layer]').forEach(b=>b.classList.toggle('active',b.dataset.mapLayer==='ALL'));updateCounts();
+      }
+      // 索引标签上的数量跟随当前图层
+      function updateCounts(){
+        const shown=c=>isRouteVisibleInLayer(c,netmapState.layer);
+        el('lcount').textContent=LINES.filter(l=>shown(l.code)).length;
+        el('ncount').textContent=MAP_NODES.filter(n=>codes(n).some(shown)).length;
       }
       function backToList(){
         pin.innerHTML='';el('indexTabs').hidden=false;renderList();expand(false);
@@ -9325,7 +9357,7 @@ body[data-view="map"] .brand small::after{content:""}
       }
       function group(title,count,rows){return '<div class="rowHead">'+title+'<span>'+count+'</span></div>'+rows}
       function renderList(){
-        el('indexTabs').hidden=false;
+        el('indexTabs').hidden=false;updateCounts();
         const q=clean(find.value);
         let html='';
         if(q){
@@ -9426,11 +9458,11 @@ body[data-view="map"] .brand small::after{content:""}
         });
       }
       function initAtlas(){
-        go('map');el('ncount').textContent=MAP_NODES.length;
+        go('map');
         el('corridorNav').innerHTML=corridorNames.map((c,i)=>'<button data-corr="'+i+'">0'+(i+1)+'　'+c+'</button>').join('');
         setTab('line');
         el('about').onclick=()=>el('notes').showModal();
-        togglePosterBtn.addEventListener('click',()=>{el('notes').close();resetAll();setTab('line');resetFilterBtn.click();refreshLabels()});
+        togglePosterBtn.addEventListener('click',()=>{el('notes').close();resetAll();setTab('line');resetFilters();refreshLabels()});
         el('overview').onclick=resetAll;
         el('city').onclick=()=>{resetAll();frameMap(675,541,2.20)};
         if(innerWidth<600 && innerHeight>600) frameMap(675,541,2.20);
