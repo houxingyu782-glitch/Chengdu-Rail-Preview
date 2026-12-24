@@ -5452,7 +5452,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           phase5Extension: false, phase5Note: '',
           route: '韦家碾 / 凤台三路—德阳北站（跨线直通 E18）',
           tiers: ['普通车', '快车'],
-          desc: '成德同城化市域铁路，经韦家碾/凤台三路与 E18 五期北延实现跨线直通，并可贯通至 S3 资阳线。',
+          desc: '成德同城化市域铁路，经韦家碾/凤台三路与 E18 五期北延实现跨线直通，并可贯通至 S3 资阳线；在杜家碾换乘 M5。',
           relatedThrough: ['E18', 'S3']
         },
         {
@@ -7665,7 +7665,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         }
         var meta = getStationKindMeta(st);
         // extraLines：拓扑图上未绘出但在同站衔接的国铁线路（如太平园站衔接国铁·红牌楼站 CO / CY / CK）
-        var lineCodes = stationLines(st);
+        var lineCodes = codes(st);
         var lineObjs = lineCodes.map(function (c) { return LINE_MAP[c]; }).filter(Boolean);
         var primaryHex = lineObjs[0] ? lineObjs[0].hex : meta.color;
         var stripeBg = lineObjs.length >= 2
@@ -8096,7 +8096,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
 
         // 跨线、共轨与国铁支线分岔关键节点（大节点采用微圆角方形块，常规接轨点采用圆角胶囊）
         { id: 'fengtai',     name: '凤台三路', sub: 'E18·S11 跨线',           kind: 'junction', juncPill: { w: 22, h: 12, orient: 'h' }, x: 660,  y: 130, dx: -16, dy: -2,  anchor: 'end',    lines: ['E18', 'S11'], note: 'E18 五期北延与 S11 德阳线跨线直通接轨站，实现天府机场—火车南站—火车北站—德阳北站贯通运行' },
-        { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 606, y: -110, dx: -11, dy: 4, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
+        { id: 'sanxingdui',  name: '广汉三星堆', kind: 'intermediate', x: 435.7, y: -106.3, dx: -8, dy: 13, anchor: 'end', lines: ['S11'], sub: 'S11 德阳线', note: 'S11 德阳线广汉片区核心车站，自凤台三路向西北经本站直抵德阳北站。' },
         { id: 'qingbaijiang', name: '青白江东', kind: 'intermediate', minViewWidth: 740, x: 910, y: 0, dx: 0, dy: -11, anchor: 'middle', lines: ['CQ'], sub: 'CQ 成青金线', note: '成青金线中间站，位于成都站与金堂之间，部分列车在本站终到。' },
         { id: 'jiajiang', name: '夹江', kind: 'intermediate', x: 159, y: 999, dx: -11, dy: -5, anchor: 'end', lines: ['CK'], sub: '成昆线市域段', note: '位于眉山与峨眉之间，成昆线南下列车经夹江前往峨眉。' },
         { id: 'anjing',      name: '安靖',     sub: 'CO/CG 正线',            kind: 'junction', juncPill: { w: 12, h: 22, orient: 'v' }, x: 455,  y: 137, dx: 10,  dy: -22, anchor: 'start',  lines: ['CO', 'CG'], note: 'CO 与 CG 从成都站出站后与 CQ 并行北上，再一起西折至安靖。CQ 不经本站。成都西往犀浦可走西侧联络线绕过本站。' },
@@ -8179,6 +8179,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         // 城北 / 西北外围换乘站
         { id: 'weijianian',   name: '韦家碾',     kind: 'transfer', x: 656, y: 195, dx: 12,  dy: -7,  anchor: 'start',  lines: ['M1', 'M27', 'S11'], note: 'M1 天府南北线北端起点，可换乘 M27 及 S11 德阳线北上德阳方向' },
         { id: 'shuangshuinian', name: '双水碾',   kind: 'transfer', x: 636, y: 195, dx: -10, dy: 14,  anchor: 'end',    lines: ['E18', 'M27'] },
+        { id: 'dujianian',    name: '杜家碾',     kind: 'transfer', x: 530, y: -12, dx: 10,  dy: -1,  anchor: 'start',  lines: ['M5', 'S11'], note: 'M5 大丰剑南线与 S11 德阳线换乘站。' },
         { id: 'dongzikou',    name: '洞子口',     kind: 'transfer', x: 530, y: 195, dx: -11, dy: -8,  anchor: 'end',    lines: ['M5', 'M27'] },
         { id: 'jinfu',        name: '金府',       kind: 'transfer', x: 444, y: 224, dx: -8,  dy: -10, anchor: 'end',    lines: ['M6', 'M27'] },
         { id: 'yingbin',      name: '迎宾大道',   kind: 'transfer', x: 366, y: 265, dx: 3,   dy: -9,  anchor: 'start',  lines: ['M2', 'M12'] },
@@ -8261,9 +8262,9 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         { id: 'xinjin_ck',     name: '新津',     kind: 'intermediate', x: 327,  y: 831,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 新津区', note: '成昆线市域段新津区车站，位于双流南与彭山之间。' },
         { id: 'pengshan',      name: '彭山',     kind: 'intermediate', x: 271,  y: 887,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山彭山区', note: '成昆线市域段眉山市彭山区车站，位于新津与眉山之间。' },
         { id: 'meishan_ck',    name: '眉山',     kind: 'intermediate', x: 215,  y: 943,  dx: -11, dy: -5,  anchor: 'end',    lines: ['CK'], sub: 'CK 成昆线 · 眉山市', note: '成昆线市域段眉山市核心车站，部分市域普通车在此终到或继续南下夹江、峨眉。' },
-        { id: 'banzhuyuan',    name: '斑竹园',   kind: 'intermediate', x: 656,  y: 14,   dx: -10, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 新都区', note: 'S11 德阳线新都区核心车站，位于凤台三路与濛阳之间。' },
-        { id: 'mengyang',      name: '濛阳',     kind: 'intermediate', x: 646,  y: -70,  dx: 11,  dy: -4,  anchor: 'start',  lines: ['S11'], sub: 'S11 德阳线 · 彭州濛阳', note: 'S11 德阳线彭州市濛阳片区车站，衔接彭州东部与广汉三星堆。' },
-        { id: 'deyangnan',     name: '德阳南',   kind: 'intermediate', x: 546,  y: -176, dx: -11, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 德阳旌阳区', note: 'S11 德阳线进入德阳主城区南门户核心车站，位于广汉三星堆与德阳北站之间。' },
+        { id: 'banzhuyuan',    name: '斑竹园',   kind: 'intermediate', x: 492.3, y: -49.7, dx: -8, dy: 13,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 新都区', note: 'S11 德阳线新都区核心车站，位于凤台三路与濛阳之间。' },
+        { id: 'mengyang',      name: '濛阳',     kind: 'intermediate', x: 454.5, y: -87.5, dx: 8,  dy: -5,  anchor: 'start',  lines: ['S11'], sub: 'S11 德阳线 · 彭州濛阳', note: 'S11 德阳线彭州市濛阳片区车站，衔接彭州东部与广汉三星堆。' },
+        { id: 'deyangnan',     name: '德阳南',   kind: 'intermediate', x: 404,  y: -173.2, dx: -11, dy: 4,   anchor: 'end',    lines: ['S11'], sub: 'S11 德阳线 · 德阳旌阳区', note: 'S11 德阳线进入德阳主城区南门户核心车站，位于广汉三星堆与德阳北站之间。' },
         { id: 'qinhuangsi',    name: '秦皇寺',   kind: 'transfer',     x: 595,  y: 1069,  dx: 10,  dy: 15,  anchor: 'start',  lines: ['M6', 'S5'], note: 'M6 望丛天府线与 S5 眉山线在天府新区秦皇寺片区的换乘站' },
         { id: 'shigao',        name: '天府视高', kind: 'intermediate', x: 546,  y: 1138, dx: 11,  dy: 9,   anchor: 'start',  lines: ['S5'], sub: 'S5 眉山线 · 仁寿视高', note: 'S5 眉山线眉山天府新区（仁寿视高）综合交通枢纽站。' },
         { id: 'heilongtan',    name: '黑龙滩',   kind: 'intermediate', x: 476,  y: 1164, dx: 0,   dy: 18,  anchor: 'middle', lines: ['S5'], sub: 'S5 眉山线 · 仁寿黑龙滩', note: 'S5 眉山线仁寿黑龙滩片区重要车站，位于天府视高与眉山北之间。' },
@@ -8350,8 +8351,8 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         },
         {
           code: 'CQ', isRail: true, width: 4.8,
-          // CQ 自成都站西端北折后在 y=0 水平东行，与 S11 正交后经青白江东往金堂。
-          northPath: 'M 660 228 H 596 A 24 24 0 0 1 572 204 V 30 A 30 30 0 0 1 602 0 H 1060',
+          // CQ 自成都站西端北折，在 (586,44) 以 45° 斜段与 S11 垂直相交，再沿 y=0 东行经青白江东往金堂。
+          northPath: 'M 660 228 H 596 A 24 24 0 0 1 572 204 V 70 Q 572 58 580.5 49.5 L 621.5 8.5 Q 630 0 642 0 H 1060',
           paths: [],
           endBadges: [{ x: 1084, y: 0, tx: 1060, ty: 0, label: '金堂', ldx: 18, ldy: 4, lanchor: 'start' }]
         },
@@ -8419,10 +8420,10 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         {
           code: 'M5', width: 4.2,
           paths: [
-            [[530, -60], [530, 1069], [475, 1124]]
+            [[530, -152], [530, 1069], [475, 1124]]
           ],
           endBadges: [
-            { x: 530, y: -82, tx: 530, ty: -60, label: '华桂路', ldx: -16, ldy: 4, lanchor: 'end' },
+            { x: 530, y: -174, tx: 530, ty: -152, label: '华桂路', ldx: -16, ldy: 4, lanchor: 'end' },
             { x: 460, y: 1139, tx: 475, ty: 1124, label: '天府国际生物城(南延)', ldx: -16, ldy: 4, lanchor: 'end' }
           ]
         },
@@ -8581,11 +8582,12 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         {
           code: 'S11', width: 4.6,
           paths: [
-            // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线北上，与 CQ 正交后折向西北经广汉三星堆并长距离正北直抵德阳北站
-            [[656, 195], [656, -60], [546, -170], [546, -280]]
+            // x=656 与 E18(x=664) 保持 8px 平行间距，自韦家碾经凤台三路跨线北上，随即 45° 折向西北，先后与 CQ 垂直相交、
+            // 与 M5 在杜家碾 (530,-12) 相交换乘，过广汉三星堆后正北直抵德阳北站
+            [[656, 195], [656, 114], [404, -138], [404, -280]]
           ],
           endBadges: [
-            { x: 546, y: -302, tx: 546, ty: -280, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
+            { x: 404, y: -302, tx: 404, ty: -280, label: '德阳北站', ldx: 17, ldy: 4, lanchor: 'start' }
           ]
         },
         {
@@ -8866,22 +8868,6 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           if (wait.length) throw new Error(code + ' 末站没有锚点 ' + wait[wait.length - 1]);
         });
       });
-
-      // 换乘站在图上相距较远、只能分两处示意时互相登记，详情、停站表和站点列表会列出对方线路
-      [['M5-杜家碾', 'S11-杜家碾']].forEach(function (pair) {
-        pair.forEach(function (id, i) {
-          var other = MAP_NODE_MAP[pair[1 - i]];
-          Object.assign(MAP_NODE_MAP[id], {
-            kind: 'transfer', twin: other.id, dx: -9, dy: 1, anchor: 'end', sub: '换乘 ' + other.lines.join(' / '),
-            note: 'M5 大丰剑南线与 S11 德阳线在本站换乘。两线在图上相距较远，分两处标出，实际为同一座车站。'
-          });
-        });
-      });
-      // 站点的全部线路：含图上未画出的衔接线路和分处示意的换乘线路
-      function stationLines(n) {
-        var twin = n.twin ? MAP_NODE_MAP[n.twin].lines : [];
-        return n.lines.concat(n.extraLines || [], twin).filter(function (c, i, a) { return a.indexOf(c) === i; });
-      }
       var netmapState = {
         layer: 'ALL',
         focusedLine: null,
@@ -9252,8 +9238,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             labelHtml = planeHtml + '<text class="netmap-label' + (n.isAirport ? ' netmap-label-airport' : '') + '" x="' + (n.isAirport ? (n.anchor === 'end' ? n.dx - 21 : n.dx + 21) : n.dx) + '" y="' + n.dy + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.name) + '</text>';
           } else {
             marker = '<circle class="netmap-node-dot" cx="0" cy="0" r="4.6"/>';
-            labelHtml = '<text class="netmap-label" x="' + n.dx + '" y="' + n.dy + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.name) + '</text>' +
-              (n.twin ? '<text class="netmap-label-junc-sub" x="' + n.dx + '" y="' + (n.dy + 11) + '" text-anchor="' + n.anchor + '">换乘 ' + escapeHtml(MAP_NODE_MAP[n.twin].lines.join(' / ')) + '</text>' : '');
+            labelHtml = '<text class="netmap-label" x="' + n.dx + '" y="' + n.dy + '" text-anchor="' + n.anchor + '">' + escapeHtml(n.name) + '</text>';
           }
 
           if (n.outTransfer) {
@@ -9633,12 +9618,6 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             });
           });
         });
-        MAP_NODES.filter(function (n) { return n.twin; }).forEach(function (n) {
-          var mine = map['#' + n.id];
-          map['#' + n.twin].forEach(function (x) {
-            if (!mine.some(function (y) { return y.code === x.code; })) mine.push(x);
-          });
-        });
         return map;
       }
 
@@ -9748,7 +9727,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       const el=id=>document.getElementById(id), all=(s,r=document)=>[...r.querySelectorAll(s)];
       let page='map',tab='line',lastZoom=0,refreshId=0;
       const find=el('find'),items=el('items'),drawer=el('drawer'),pin=el('pin');
-      const codes=n=>[...new Set(n.lines.concat(n.extraLines||[]))];
+      const codes=n=>[...new Set((n.lines||[]).concat(n.extraLines||[]))];
       const hasStops=c=>STATION_NUMBERING.some(l=>l.code===c);
       const corridorNames=['南北干线与天府机场','城东空港','成眉直通','国铁环射'];
       const compactRoutes={M1:'韦家碾 — 科学城 / 五根松',M2:'犀浦 — 龙泉驿',M3:'成都医学院 — 双流西站',M4:'万盛 — 西河',M5:'华桂路 — 回龙',M6:'望丛祠 — 兰家沟',M7:'崔家店 · 内环 / 外环',M8:'桂龙路 — 龙港',M9:'三圣乡 — 黄田坝',M12:'普安 — 舜和家园',M16:'华西坝 — 红莲',M20:'应龙 — 胜天路',M22:'临江村 — 应龙',M23:'新都 — 红莲',M27:'石佛 — 蜀鑫路',M30:'双流机场 T2 东 — 龙泉驿火车站南',E10:'太平园 / 骡马市 — 新平',E13:'瓦窑滩 — 龙安',E17:'九江北 — 高洪',E18:'火车南站 — 天府机场北',E19:'金星 — 合江 / 天府机场北',S3:'资阳北站 — 福田 / 天府机场北',S5:'红莲 — 眉山东站',S11:'韦家碾 / 凤台三路 — 德阳北站',S13:'龙安 — 天府机场',CO:'成都站 · 东站 · 南站 · 西站',CG:'成都站 — 青城山等',CY:'成都西 — 雅安等',CK:'成都南 — 峨眉',CQ:'成都站 — 金堂'};
@@ -9835,7 +9814,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         return '<button class="railRow" data-select="'+l.code+'">'+renderBadge(l,'sm')+'<span>'+escapeHtml(formatLineFullName(l))+'<small>'+compact(l)+'</small></span>'+svgArrow+'</button>';
       }
       function nodeRow(n){
-        return '<button class="railRow stationRow" data-locate="'+n.id+'"><span>'+n.name+'<small>'+stationLines(n).map(c=>'<b style="--clr:'+LINE_MAP[c].hex+'">'+c+'</b>').join('')+'</small></span>'+svgArrow+'</button>';
+        return '<button class="railRow stationRow" data-locate="'+n.id+'"><span>'+n.name+'<small>'+codes(n).map(c=>'<b style="--clr:'+LINE_MAP[c].hex+'">'+c+'</b>').join('')+'</small></span>'+svgArrow+'</button>';
       }
       const lineRank=(l,q)=>clean(l.code)===q||l.code.slice(1)===q?2:clean(l.code+l.name).includes(q)?1:0;
       function group(title,count,rows){return '<div class="rowHead">'+title+'<span>'+count+'</span></div>'+rows}
@@ -9879,7 +9858,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       // 按站序列出一条线的车站，支线与共轨段另起一段
       function stopRows(l,ns){
         const seen=new Set(),ring=STATION_NUMBERING.find(t=>t.code===l.code)?.ring;
-        const row=(n,i,list)=>'<button class="railRow stationRow stopRow'+(i||ring?'':' is-first')+(i<list.length-1||ring?'':' is-last')+(stationLines(n).length>1?' is-xfer':'')+'" data-line="'+l.code+'" style="--clr-line:'+l.hex+'" data-locate="'+n.id+'"><i></i><span>'+n.name+'</span><small>'+stationLines(n).filter(c=>c!==l.code).map(c=>'<b style="--clr:'+LINE_MAP[c].hex+'">'+c+'</b>').join('')+'</small></button>';
+        const row=(n,i,list)=>'<button class="railRow stationRow stopRow'+(i||ring?'':' is-first')+(i<list.length-1||ring?'':' is-last')+(codes(n).length>1?' is-xfer':'')+'" data-line="'+l.code+'" style="--clr-line:'+l.hex+'" data-locate="'+n.id+'"><i></i><span>'+n.name+'</span><small>'+codes(n).filter(c=>c!==l.code).map(c=>'<b style="--clr:'+LINE_MAP[c].hex+'">'+c+'</b>').join('')+'</small></button>';
         const parts=LINE_STATIONS[l.code].map((text,i)=>{
           const names=text.split(' '),list=names.map(name=>ns.find(n=>n.name===name)).filter(n=>n&&!seen.has(n.id)&&seen.add(n.id));
           return (i?'<div class="stopHead">'+names[0]+' — '+names[names.length-1]+' 支线</div>':'')+list.map(row).join('');
@@ -10025,7 +10004,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             const cost=hits*10+share*3+(i>=nudges?.45+i*.012:i*.03);
             if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y};
           });
-          const hide=priority<20&&(best.hits||(placed.has(t.textContent)&&!n?.twin)||(n?.compact)||(scale<.42&&priority<8&&!netmapState.focusedLine));
+          const hide=priority<20&&(best.hits||placed.has(t.textContent)||(n?.compact)||(scale<.42&&priority<8&&!netmapState.focusedLine));
           t.style.visibility=hide?'hidden':'visible';
           if(best.i){t.setAttribute('text-anchor','start');t.setAttribute('x',best.dx.toFixed(2));t.setAttribute('y',(best.dy+base).toFixed(2))}
           if(!hide){placed.add(t.textContent);boxes.push([best.x,best.y,best.x+w,best.y+h,g,true])}
