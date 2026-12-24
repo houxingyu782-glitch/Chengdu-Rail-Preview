@@ -4139,13 +4139,16 @@ body.dark-pids .btn.active{color:#0b1424}
 
       .line-card,
       .corridor-card,
-      .pf-block,
+      .pair-card,
+      .pids-hsr-card,
       .numbering-table tr,
       .rail-table tr {
         break-inside: avoid;
       }
 
       .section-header,
+      .pids-zone-header,
+      .pair-head,
       .numbering-head {
         break-after: avoid;
       }
@@ -4187,6 +4190,46 @@ body.dark-pids .btn.active{color:#0b1424}
 
       .numbering-table th {
         position: static;
+      }
+
+      /* 发车屏：同一线路两个方向并排，尽量减少页数 */
+      #pidsSection .pids-screen {
+        zoom: .64;
+        border-width: 0;
+        padding: 0;
+        box-shadow: none !important;
+      }
+
+      .pf-list {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+
+      .dir-detail + .dir-detail {
+        border-top: 0;
+        border-left: 1px solid var(--edge);
+      }
+
+      .pair-list {
+        gap: 10px;
+      }
+
+      .pf-sign {
+        padding: 8px 12px;
+      }
+
+      .pf-block {
+        break-inside: auto;
+      }
+
+      .run-list li {
+        padding-block: 7px;
+        break-inside: avoid;
+      }
+
+      #netmapActivePill button:last-child,
+      .hub-tabs,
+      .corridor-scroll-hint {
+        display: none !important;
       }
     }
   </style>
@@ -9094,10 +9137,11 @@ function paintTheme(dark) {
       }
 
       // ==================== 地图站名排位 ====================
-      // 线路经过的 3 单位网格，供站名避让。聚焦单线时其他线路已变淡，只需避开这一条
+      // 线路经过的 3 单位网格，供站名避让。聚焦单线时其他线路已变淡，只需避开这一条；切换图层时只算显示的线路
       const lineCells={};
       function cellsOf(focus){
-        return lineCells[focus||'ALL']??=(focus?[focus]:Object.keys(ROUTE_TRACKS)).reduce((cells,c)=>{
+        const layer=netmapState.layer;
+        return lineCells[focus||layer]??=(focus?[focus]:Object.keys(ROUTE_TRACKS).filter(c=>isRouteVisibleInLayer(c,layer))).reduce((cells,c)=>{
           for(const t of ROUTE_TRACKS[c])for(let i=1;i<t.length;i++){
             const [x,y]=t[i-1],[u,v]=t[i],k=Math.ceil(Math.hypot(u-x,v-y)/2)||1;
             for(let j=0;j<=k;j++)cells.add(Math.floor((x+(u-x)*j/k)/3)*1e4+Math.floor((y+(v-y)*j/k)/3));
@@ -9110,12 +9154,14 @@ function paintTheme(dark) {
         return false;
       }
       // 小站站名：先找不压线、不碰其他站名的一侧；放大到足够近时才允许压在线路上
+      // 手机上看全图时只标枢纽和三线以上的换乘站；线路较少的图层有空位，照常标注
+      const crowded=(scale,focus)=>scale<.32&&!focus&&(netmapState.layer==='ALL'||netmapState.layer==='MES');
       const showMinorText=(scale,focus)=>scale>=.88||!!focus&&scale>=.5;
       function placeMinorLabels(scale,size,dot,focus,boxes){
         const list=all('#netmapNodesLayer .is-minor').filter(g=>g.style.display!=='none').map(g=>({g,n:MAP_NODE_MAP[g.dataset.nodeId],t:g.lastElementChild}));
         const show=showMinorText(scale,focus),frame=visibleFrame(focus),cells=cellsOf(focus);
         list.sort((a,b)=>(b.n.id===netmapState.selectedNodeId)-(a.n.id===netmapState.selectedNodeId));
-        for(const n of MAP_NODES)if(n.kind==='terminal'&&(!focus||codes(n).includes(focus)))boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
+        for(const n of MAP_NODES)if(n.kind==='terminal'&&inView(n,focus))boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
         for(const {g,n} of list)if(!focus||!g.classList.contains('is-dimmed'))boxes.push([n.x-dot,n.y-dot,n.x+dot,n.y+dot,n]);
         for(const {g,n,t} of list){
           const picked=n.id===netmapState.selectedNodeId;
@@ -9184,7 +9230,7 @@ function paintTheme(dark) {
       }
       // 图上实际画出的圆点半径，见 renderer.js 的车站符号
       const dotRadius=n=>n.outTransfer?(n.lines.length>=3?10.4:8.8):n.kind==='branch'?7.4:n.kind==='intermediate'?4.8:n.lines.length>=3?7.3:5.6;
-      // 全图比例下圆点按较小的尺寸算，站名可以贴近；聚焦单线时（real）按实际尺寸留空
+      // 全图比例下圆点按较小的尺寸算，站名可以贴近；放大后或聚焦单线时（real）按实际尺寸留空
       function nodeExtent(n,real){
         if(real&&n&&!n.hubMarks){
           const p=n.kind==='junction'&&(n.juncPill||{w:22,h:12}),r=dotRadius(n),box=n.kind==='hub'?[-10,-10,10,10]:p?[-p.w/2,-p.h/2,p.w/2,p.h/2]:n.sharedPair?[-8.4,-4.8,8.4,4.8]:[-r,-r,r,r];
@@ -9204,12 +9250,14 @@ function paintTheme(dark) {
         const x=px=>720+((px-viewSize.w/2)/u-panX)/z,y=px=>442+((px-viewSize.h/2)/u-panY)/z;
         return {x0:x(3),y0:y(3),x1:x(viewSize.w-3),y1:y(viewSize.h-3),docks:viewSize.docks.concat(focus&&viewSize.pill?[viewSize.pill]:[]).map(([l,t,r,b])=>[x(l),y(t),x(r),y(b)])};
       }
+      // 车站是否属于正在显示的线路
+      const inView=(n,focus)=>codes(n).some(c=>focus?c===focus:isRouteVisibleInLayer(c,netmapState.layer));
       const outOfFrame=(f,x,y,w,h)=>x<f.x0||y<f.y0||x+w>f.x1||y+h>f.y1||f.docks.some(([l,u,r,d])=>x<r&&y<d&&x+w>l&&y+h>u);
       function arrangeLabels(labels,scale,sizeOf){
         labelsMoved=true;
-        const boxes=[],focus=netmapState.focusedLine,tight=focus?Math.max(.6,.8/scale):.6;
-        for(const {g,a,n} of labels.nodes){const e=nodeExtent(n,focus);boxes.push([a.e+e[0],a.f+e[1],a.e+e[2],a.f+e[3],g]);const m=n?.planeMark;if(m)boxes.push([a.e+m.x-10,a.f+m.y-10,a.e+m.x+10,a.f+m.y+10,g])}
-        for(const n of MAP_NODES)if(n.kind==='terminal'&&(!focus||codes(n).includes(focus)))boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
+        const boxes=[],focus=netmapState.focusedLine,tight=focus?Math.max(.6,.8/scale):.6,real=focus||scale>.55;
+        for(const {g,a,n} of labels.nodes){const e=nodeExtent(n,real);boxes.push([a.e+e[0],a.f+e[1],a.e+e[2],a.f+e[3],g]);const m=n?.planeMark;if(m)boxes.push([a.e+m.x-10,a.f+m.y-10,a.e+m.x+10,a.f+m.y+10,g])}
+        for(const n of MAP_NODES)if(n.kind==='terminal'&&inView(n,focus))boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
         const nodes=boxes.slice(),near=4.5,placed=new Set(),frame=visibleFrame(focus),cells=cellsOf(focus);
         for(const item of labels){
           const {g,t,a,priority,n}=item;
@@ -9218,7 +9266,7 @@ function paintTheme(dark) {
           t.setAttribute('x',hx);t.setAttribute('y',hy);t.setAttribute('text-anchor',ha);
           const b=textBox(t,sizeOf(item));
           if(!b)continue;
-          const w=b.width,trim=b.height*.13,h=b.height-trim*2,base=hy-b.y-trim,e=nodeExtent(n,focus),gap=(focus?2.6:1.2)/scale;
+          const w=b.width,trim=b.height*.13,h=b.height-trim*2,base=hy-b.y-trim,e=nodeExtent(n,real),gap=(focus?2.6:1.2)/scale;
           // 先试原位和几个单位的微调，都不行才换到站点的另一侧
           const spots=[[0,0],[0,-3],[0,3],[3,0],[-3,0],[0,-5],[0,5]].map(([u,v])=>[b.x+u,b.y+trim+v]),nudges=spots.length;
           for(const k of priority>=20?[1,3,6]:[1,2.5]){
@@ -9243,9 +9291,9 @@ function paintTheme(dark) {
             if(i>=nudges&&priority<20&&share>.16)hits+=.5;
             const cut=frame&&outOfFrame(frame,x,y,w,h);
             const cost=hits*10+(cut?(focus?9:6):0)+share*(focus?12:3)+(i>=nudges?.45+i*.012:i*.03);
-            if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y};
+            if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y,cut};
           });
-          const hide=priority<20&&(best.hits||placed.has(t.textContent)||(n?.compact)||(scale<.42&&priority<8&&!focus));
+          const hide=priority<20&&(best.hits||(best.cut&&!focus)||placed.has(t.textContent)||(n?.compact)||(crowded(scale,focus)&&priority<8));
           t.style.visibility=hide?'hidden':'visible';
           if(best.i){t.setAttribute('text-anchor','start');t.setAttribute('x',best.dx.toFixed(2));t.setAttribute('y',(best.dy+base).toFixed(2))}
           if(!hide){placed.add(t.textContent);boxes.push([best.x,best.y,best.x+w,best.y+h,g,true])}
@@ -9282,7 +9330,7 @@ function paintTheme(dark) {
         let boxes=[],labels=[];labels.nodes=[];
         if(scale>=.88&&!focus)restoreLabels();
         // 放大后标签按屏幕像素保持大小，腾出的空间留给小站站名
-        const font=Math.max(5,Math.min(focus?40:scale>.4?21:25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
+        const font=Math.max(5,Math.min(focus?40:scale>.4?21:scale>.32?28:25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
         netmapSvg.style.setProperty('--label',font+'px');
         const hubFont=Math.max(6,Math.min(focus?46:34,Math.max(12.6,Math.min(12*scale,17))/scale));
         netmapSvg.style.setProperty('--hubsize',hubFont+'px');
@@ -9313,7 +9361,7 @@ function paintTheme(dark) {
           if(!b)continue;
           const x=b.x+a.e,y=b.y+a.f,w=b.width,h=b.height;
           const hit=boxes.some(([l,u,r,d,p])=>g!==p && x<r+2&&y<d+1&&x+w>l-2&&y+h>u-1);
-          const hide=priority<20&& (hit || (n?.compact&&scale<.88) || (scale<.42&&priority<8&&!focus));
+          const hide=priority<20&& (hit || (n?.compact&&scale<.88) || (crowded(scale,focus)&&priority<8));
           t.style.visibility=hide?'hidden':'visible';
           if(!hide)boxes.push([x,y,x+w,y+h,g]);
         }
@@ -9625,7 +9673,11 @@ function paintTheme(dark) {
         const rect=netmapViewport.getBoundingClientRect();
         const unit=Math.max(1440/rect.width,1528/rect.height);
         const maxZoom=n.minViewWidth ? rect.width*unit/n.minViewWidth : 5;
-        frameMap(n.x,n.y,n.kind==='minor'?unit*2:Math.min(5,maxZoom,Math.max(1.85,unit*1.65)));
+        const z=n.kind==='minor'?unit*2:Math.min(5,maxZoom,Math.max(1.85,unit*1.65)),s=z/unit;
+        // 站名较长时（如天府机场）把画面往站名一侧挪，让名字完整露出来
+        const size=n.kind==='hub'?Math.max(12.6,Math.min(12*s,17)):Math.max(10.6,Math.min(10.5*s,14)),side=n.anchor==='end'?-1:n.anchor==='start'?1:0;
+        const over=n.kind==='minor'?0:Math.max(0,(Math.abs(n.dx)+(n.isAirport?21:0))*s+n.name.length*size+12-rect.width/2);
+        frameMap(n.x+side*over/s,n.y,z);
         pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-reset aria-label="取消定位">×</button>';
         if(el('indexTabs').hidden)renderList();
       }
