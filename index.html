@@ -9758,7 +9758,7 @@ function paintTheme(dark) {
         const z=n.kind==='minor'?unit*2:Math.min(5,maxZoom,Math.max(1.85,unit*1.65)),s=z/unit;
         // 站名较长时（如天府机场）把画面往站名一侧挪，让名字完整露出来
         const size=n.kind==='hub'?Math.max(12.6,Math.min(12*s,17)):Math.max(10.6,Math.min(10.5*s,14)),side=n.anchor==='end'?-1:n.anchor==='start'?1:0;
-        const over=n.kind==='minor'?0:Math.max(0,(Math.abs(n.dx)+(n.isAirport?21:0))*s+n.name.length*size+12-rect.width/2);
+        const over=n.kind==='minor'?0:Math.max(0,(Math.abs(n.dx||0)+(n.isAirport?21:0))*s+n.name.length*size+12-rect.width/2);
         frameMap(n.x+side*over/s,n.y,z);
         pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-reset aria-label="取消定位">×</button>';
         if(el('indexTabs').hidden)renderList();
