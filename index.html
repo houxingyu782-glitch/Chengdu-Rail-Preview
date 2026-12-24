@@ -9215,6 +9215,8 @@ function paintTheme(dark) {
         for(let i=Math.floor(x/3);i<=Math.floor((x+w)/3);i++)for(let j=Math.floor(y/3);j<=Math.floor((y+h)/3);j++)if(cells.has(i*1e4+j))return true;
         return false;
       }
+      // 同一行的两个站名左右至少隔开几个屏幕像素，免得读成一句
+      const runsOn=(x,y,w,h,[l,u,r,d],pad)=>x<r+pad&&x+w>l-pad&&Math.min(y+h,d)-Math.max(y,u)>Math.min(h,d-u)*.5;
       // 小站站名：先找不压线、不碰其他站名的一侧；放大到足够近时才允许压在线路上
       // 手机上看全图时只标枢纽和三线以上的换乘站；线路较少的图层有空位，照常标注
       const crowded=(scale,focus)=>scale<.32&&!focus&&(netmapState.layer==='ALL'||netmapState.layer==='MES');
@@ -9237,7 +9239,7 @@ function paintTheme(dark) {
             let tries=(Math.abs(n.ty)>.92?side:Math.abs(n.tx)>.92?over:slant.concat(side)).concat(corners);
             // 只用画面内的位置，放不下就先不标
             if(frame&&!picked)tries=tries.filter(([dx,dy])=>!outOfFrame(frame,n.x+dx,n.y+dy,w,h));
-            const clash=([dx,dy])=>b=>{const x=n.x+dx,y=n.y+dy;return b[4]!==n&&x<b[2]+.6&&x+w>b[0]-.6&&y<b[3]+.3&&y+h>b[1]-.3};
+            const clash=([dx,dy])=>b=>{const x=n.x+dx,y=n.y+dy;return b[4]!==n&&(x<b[2]+.6&&x+w>b[0]-.6&&y<b[3]+.3&&y+h>b[1]-.3||(b[5]||b.text)&&runsOn(x,y,w,h,b,3/scale))};
             const free=p=>!boxes.some(clash(p));
             spot=tries.find(p=>free(p)&&!overTrack(cells,n.x+p[0],n.y+p[1],w,h));
             if(!spot&&(focus||scale>=1.4))spot=tries.find(free);
@@ -9257,7 +9259,7 @@ function paintTheme(dark) {
               const [dx,dy,anchor]=spot;
               t.setAttribute('x',(anchor==='start'?dx:anchor==='end'?dx+w:0).toFixed(2));
               t.setAttribute('y',(dy+h*.82).toFixed(2));t.setAttribute('text-anchor',anchor);
-              boxes.push([n.x+dx,n.y+dy,n.x+dx+w,n.y+dy+h]);
+              boxes.push(Object.assign([n.x+dx,n.y+dy,n.x+dx+w,n.y+dy+h],{text:true}));
             }
           }
           t.style.visibility=spot?'visible':'hidden';
@@ -9349,22 +9351,22 @@ function paintTheme(dark) {
             if(n?.hubMarks)spots.push([R,e[1]],[L,e[1]],[R,e[3]-h],[L,e[3]-h]);
           }
           // 只和够得着的框比较
-          const xs=spots.map(s=>s[0]),ys=spots.map(s=>s[1]),reach=near+1;
+          const xs=spots.map(s=>s[0]),ys=spots.map(s=>s[1]),reach=Math.max(near+1,3/scale);
           const x0=a.e+Math.min(...xs)-reach,y0=a.f+Math.min(...ys)-reach,x1=a.e+Math.max(...xs)+w+reach,y1=a.f+Math.max(...ys)+h+reach;
           const within=b=>x0<b[2]&&y0<b[3]&&x1>b[0]&&y1>b[1];
           const close=boxes.filter(within),closeNodes=nodes.filter(within);
           let best=null;
           spots.forEach(([dx,dy],i)=>{
             const x=a.e+dx,y=a.f+dy;
-            let hits=0;
-            for(const [l,u,r,d,p,text] of close){const m=p===g&&!i&&n?-.8:tight,mx=text?1.8:m;if(x<r+mx&&y<d+m&&x+w>l-mx&&y+h>u-m)hits++}
+            let hits=0,joined=0;
+            for(const b of close){const [l,u,r,d,p,text]=b,m=p===g&&!i&&n?-.8:tight,mx=text?1.8:m;if(x<r+mx&&y<d+m&&x+w>l-mx&&y+h>u-m)hits++;else if(text&&runsOn(x,y,w,h,b,3/scale))joined=1}
             // 挪动后的站名不能靠近别的站，免得认错
             if(i>=nudges&&!hits&&priority<20)for(const [l,u,r,d,p] of closeNodes)if(p!==g&&x<r+near&&y<d+near&&x+w>l-near&&y+h>u-near)hits+=.5;
             if(best&&hits*10>=best.cost)return;
             const share=trackShare(cells,x,y,w,h);
             if(i>=nudges&&priority<20&&share>.16)hits+=.5;
             const cut=frame&&outOfFrame(frame,x,y,w,h);
-            const cost=hits*10+(cut?(focus?9:6):0)+share*(focus?12:3)+(i>=nudges?.45+i*.012:i*.03);
+            const cost=hits*10+(cut?(focus?9:6):0)+share*(focus?12:3)+(i>=nudges?.45+i*.012:i*.03)+joined*1.5;
             if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y,cut};
           });
           const hide=priority<20&&(best.hits||(best.cut&&!focus)||placed.has(t.textContent)||(n?.compact)||(crowded(scale,focus)&&priority<8));
@@ -9445,7 +9447,7 @@ function paintTheme(dark) {
           measureTexts(noteItems.map(x=>x.t));
           for(const {t,g,a} of noteItems){
             const b=g?.style.display==='none'?null:textBox(t,note);
-            if(b)taken.push([b.x+a.e,b.y+a.f,b.x+a.e+b.width,b.y+a.f+b.height]);
+            if(b)taken.push(Object.assign([b.x+a.e,b.y+a.f,b.x+a.e+b.width,b.y+a.f+b.height],{text:true}));
           }
         }
         // 连续缩放时小站名先随图缩放，停下后再重新排位
