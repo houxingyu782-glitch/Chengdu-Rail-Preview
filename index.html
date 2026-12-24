@@ -7460,7 +7460,6 @@ function paintTheme(dark) {
         try {
           // 换到新地址前先收起已打开的弹窗
           hideDialogs();
-          if (el('notes').open) el('notes').close();
           if (key === 'map') {
             locate(MAP_NODES.find(node => node.id === val));
           } else if (key === 'focus') {
@@ -8848,6 +8847,8 @@ function paintTheme(dark) {
         // 键盘：方向键平移（按住 Shift 走得更远），+ / − 缩放，0 恢复全图
         netmapViewport.addEventListener('keydown',e=>{
           if(e.ctrlKey||e.metaKey||e.altKey)return;
+          // 刚切到别的页面时焦点可能还在地图上，此时画布尺寸为 0
+          if(!netmapViewport.clientWidth)return;
           const step=(e.shiftKey?240:80)/unitPx(),move={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
           if(move){netmapState.panX+=move[0]*step;netmapState.panY+=move[1]*step;applyNetmapTransform()}
           else if(e.key==='+'||e.key==='=')changeZoom(netmapState.zoom*1.28);
@@ -9485,9 +9486,14 @@ function paintTheme(dark) {
         else{keepView();writeEntry('pushState',{i:entry.i+1,dialog});}
       }
       function hideDialogs(){
-        const open=!!document.querySelector('.modal-backdrop.open');
+        const notes=el('notes'),open=notes.open||!!document.querySelector('.modal-backdrop.open');
         closeLineModal();closeStationModal();
+        if(notes.open)notes.close();
         return open;
+      }
+      function openNotes(){
+        if(el('notes').open)return;
+        el('notes').showModal();enterDialog({notes:true});
       }
       // 用户主动关闭弹窗：同时退掉弹窗占用的那条历史
       function dismissDialog(){
@@ -9514,6 +9520,10 @@ function paintTheme(dark) {
         window.addEventListener('pagehide',()=>{
           try{sessionStorage.setItem(STORAGE_KEYS.view,JSON.stringify(Object.assign({hash:shownHash},currentView())))}catch(e){}
         });
+        // 方案说明是原生弹窗，可由关闭按钮或 Esc 自行关闭，这里补退它占用的历史
+        el('notes').addEventListener('close',()=>{
+          if(entry.dialog?.notes&&!leavingDialog){leavingDialog=true;history.back();}
+        });
         window.addEventListener('popstate',e=>{
           if(!e.state)return; // 手动改地址，由 hashchange 处理
           const same=(location.hash||'#page=map')===(shownHash||'#page=map'),back=(e.state.i||0)<entry.i,closed=hideDialogs()||leavingDialog;
@@ -9531,9 +9541,10 @@ function paintTheme(dark) {
           if(saved?.dialog)reopenDialog(saved.dialog);
         });
       }
-      function reopenDialog({line,station}){
+      function reopenDialog({line,station,notes}){
         hashLock=true;
-        if(line)openLineModal(line);
+        if(notes)openNotes();
+        else if(line)openLineModal(line);
         else{const st=resolveStationByKey(station);if(st)openStationModal(st);}
         hashLock=false;
       }
@@ -9778,7 +9789,7 @@ function paintTheme(dark) {
         go('map');
         el('corridorNav').innerHTML=corridorNames.map((c,i)=>'<button data-corr="'+i+'">0'+(i+1)+'　'+c+'</button>').join('');
         setTab('line');
-        el('about').onclick=()=>el('notes').showModal();
+        el('about').onclick=openNotes;
         togglePosterBtn.addEventListener('click',()=>{el('notes').close();resetAll();setTab('line');resetFilters();refreshLabels()});
         el('overview').onclick=resetAll;
         // 手机上先看中心城区；横屏画面矮，要放得更大才看得清
