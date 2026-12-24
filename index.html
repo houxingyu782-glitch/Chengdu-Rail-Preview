@@ -4278,7 +4278,7 @@ function paintTheme(dark) {
 <h1 class="sr-only">成都都市圈轨道交通交互线网图</h1>
 <section id="netmapSection" data-page="map" aria-label="线网地图">
  <aside id="indexPane">
- <div class="findbar"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="find" type="search" autocomplete="off" placeholder="查找线路、车站或编号" aria-label="查找线路、车站或编号"><kbd>/</kbd></label>
+ <div class="findbar"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="find" type="search" autocomplete="off" placeholder="查找线路、车站、拼音或编号" aria-label="查找线路、车站或编号"><kbd>/</kbd></label>
  <button id="drawer" aria-expanded="false">索引</button></div>
  <div id="indexBody">
  <div id="indexTabs" role="group" aria-label="索引类别"><button data-tab="line" class="on">线路 <b id="lcount">30</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button></div>
@@ -4918,6 +4918,42 @@ function paintTheme(dark) {
       var LINE_MAP = {};
       LINES.forEach(function (l) { LINE_MAP[l.code] = l; });
 
+      // 站名、线路名用字的拼音（按音节分组，多音字取本项目站名里的读法），供索引按拼音或首字母查找。
+      // 新增站名含表中没有的字时，测试会提示补充。
+      const PINYIN={};
+      [
+        'an安 ba八坝巴 bai柏白百 ban半斑板 bao保宝 bei北碑 bi壁 bin宾滨 bing冰 bo博 bu步部 cai彩蔡财 cao草 cha岔茶 chang厂场昌苌 chao朝超 che车 cheng城成 chi池',
+        'chong崇 chuan川 chun春 ci慈祠 cong丛 cu簇 cui崔 cun村 da大达 dao岛道 de德 deng灯蹬 di堤 dian店 diao钓 dong东动洞 du杜渡都 dui堆 e峨 er二儿 fan范',
+        'fang坊房芳 fei非 feng丰凤锋风 fo佛 fu孵府抚甫福 gang杠港 gao高 gen根 geng埂 gong公宫工 gou沟 gu骨 guan冠官灌观馆 guang光广 gui桂 guo国果 hai海 han汉 hang杭航',
+        'hao号 he何合和河 hei黑 hong弘洪红虹鸿 hou侯后 hu湖 hua化华花 huai槐 huan浣环 huang凰皇隍黄 hui会回惠晖汇 huo火 ji机纪记际 jia夹家葭贾 jian剑建煎简 jiang江',
+        'jiao交娇角郊 jie界结街 jin津金锦 jing净菁警靖 jiu九 ju居聚 jue觉 jun军 kan坎 ke客科窠 kong空 kou口 kuai块快 kuan宽 kun昆 lai崃来赖 lan兰蓝览 lang郎 le乐',
+        'li李理璃离立里鲤 lian莲连 liang两梁 liao廖 lin临林 ling灵菱陵 liu刘柳流琉 long隆龙 lou楼 lu芦路陆鹭麓 lun轮 luo骡 ma马麻 mao毛猫贸 mei梅眉 men门 meng檬濛猛 mian面',
+        'miao庙 min民 ming名明 mo磨 mu牧 na纳 nan南 ni倪 nian年碾 ning宁 niu牛纽 nong农 pai牌 pei培 peng彭朋 pi郫 pin品 ping平 po坡 pu普浦蒲铺 qi骑 qian前浅',
+        'qiang强 qiao桥 qin琴秦 qing庆清青 qiong邛 qu区 quan棬泉 ren人仁 rong蓉融 ru儒 sai赛 san三 sen森 sha沙 shan山杉 shang商尚 she设 shen沈神',
+        'sheng升圣生盛省胜 shi世十市师狮石视 shou寿 shu书枢树殊蜀 shuang双 shui水 shun舜顺 si四寺驷 song松 sun笋 ta塔踏 tai台太 tan檀滩潭 tang唐堂塘 ti体 tian天田 tiao跳',
+        'tong同桐潼童筒通 tou投 tuan团 tuo沱 wa瓦 wai外 wan万湾 wang望王 wei威维韦 wen文温 wu五务武物 xi溪熙犀西 xia下 xian仙县线 xiang乡巷香 xiao小校肖 xie谢 xin心新鑫',
+        'xing兴幸星行 xiong熊 xue学 xun熏 ya雅 yan堰眼 yang杨羊阳 yao窑 ye业也 yi一义医忆怡益衣逸遗邑驿 yin殷 ying应营迎 yong永涌 you油 yu宇渝玉育鱼 yuan元园源院 yue悦月',
+        'yun云运 zang藏 zhai窄 zhan旃站 zhang张 zhao昭照爪 zhen镇 zheng政正 zhi植致 zhong中忠钟 zhou周州洲 zhu珠竹 zhuang庄 zhui追 zi子梓紫资 zong总 zui嘴',
+      ].join(' ').split(' ').forEach(group=>{
+        const [,sound,chars]=group.match(/^([a-z]+)(.+)$/);
+        for(const c of chars)PINYIN[c]=sound;
+      });
+      // 站名拆成音节，数字和字母原样保留
+      function toSyllables(text){return [...String(text)].map(c=>PINYIN[c]||(/[0-9a-z]/i.test(c)?c.toLowerCase():'')).filter(Boolean)}
+      // 全拼、首字母或两者混写都可以：tianfu、tfgc、tianfugc；从任一音节开始匹配，返回起始音节，没有则为 -1
+      function pinyinIndex(text,q){
+        const s=toSyllables(text);
+        const eat=(i,rest)=>{
+          if(!rest)return true;
+          if(i>=s.length)return false;
+          for(let k=Math.min(s[i].length,rest.length);k>0;k--){
+            if(!rest.startsWith(s[i].slice(0,k)))continue;
+            if(k===rest.length||k===s[i].length||k===1||(k===2&&/^[zcs]h/.test(s[i])))if(eat(i+1,rest.slice(k)))return true;
+          }
+          return false;
+        };
+        return s.findIndex((_,i)=>eat(i,q));
+      }
       // ==================== 3. 四大跨线与共轨走廊 ====================
       var CORRIDORS = [
         {
@@ -9477,13 +9513,26 @@ function paintTheme(dark) {
       const corridorNames=['南北干线与天府机场','城东空港','成眉直通','国铁环射'];
       const compactRoutes={M1:'韦家碾 — 科学城 / 五根松',M2:'犀浦 — 龙泉驿',M3:'成都医学院 — 双流西站',M4:'万盛 — 西河',M5:'华桂路 — 回龙',M6:'望丛祠 — 兰家沟',M7:'崔家店 · 内环 / 外环',M8:'桂龙路 — 龙港',M9:'三圣乡 — 黄田坝',M12:'普安 — 舜和家园',M16:'华西坝 — 红莲',M20:'应龙 — 胜天路',M22:'临江村 — 应龙',M23:'新都 — 红莲',M27:'石佛 — 蜀鑫路',M30:'双流机场 T2 东 — 龙泉驿火车站南',E10:'太平园 / 骡马市 — 新平',E13:'瓦窑滩 — 龙安',E17:'九江北 — 高洪',E18:'火车南站 — 天府机场北',E19:'金星 — 合江 / 天府机场北',S3:'资阳北站 — 福田 / 天府机场北',S5:'红莲 — 眉山东站',S11:'韦家碾 / 凤台三路 — 德阳北站',S13:'龙安 — 天府机场',CO:'成都站 · 东站 · 南站 · 西站',CG:'成都站 — 青城山等',CY:'成都西 — 雅安等',CK:'成都南 — 峨眉',CQ:'成都站 — 金堂'};
       const compact=l=>compactRoutes[l.code] || l.route;
-      const clean=s=>String(s||'').toLowerCase().replace(/[\s·/\-—]/g,'');
+      const clean=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s·/\-—]/g,'').replace(/^([mesc])0+(?=\d)/,'$1');
       // 线路匹配：「7号线」按编号精确对应 M / E 线，不会带出 M27、E17
       const isLineNumberQuery=q=>/^\d+号线?$/.test(q);
-      const matchesLine=(l,q)=>isLineNumberQuery(q)?/^[ME]$/.test(l.tier)&&l.code.slice(1)===parseInt(q,10)+'':[l.code+'线',l.name,l.alias,l.en,l.route,l.colorName,q.length>3?l.hex:''].some(t=>clean(t).includes(q));
-      const nodeTerms=n=>[n.name+'站',n.rail,n.sub,n.id.length>3&&/^[a-z_0-9]+$/.test(n.id)?n.id:'',n.hubId&&HUB_MAP[n.hubId]?.en,n.isAirport?'机场':'',({north:'成都北站 成都站',west:'成都西站',south:'成都南站',east:'成都东站',airport:'天府机场T1 天府机场T2',airport_t34:'天府机场T3 天府机场T4',shuangliu_t2:'双流机场T2'})[n.id]].map(clean);
-      // 站号须写出线路代号之后的数字才算匹配，只输入代号或数字时以线路为主
-      const matchesNode=(n,q)=>/^[mesc]\d*$/.test(q)?false:/^\d+$/.test(q)?n.name.includes(q):nodeTerms(n).some(t=>t.includes(q))||getStationNumbersFor(n).some(x=>q.length>x.code.length&&clean(formatStationNumber(x.code,x.num)).startsWith(q));
+      const isPinyin=q=>/^[a-z]{2,}$/.test(q);
+      const matchesLine=(l,q)=>isLineNumberQuery(q)?/^[ME]$/.test(l.tier)&&l.code.slice(1)===parseInt(q,10)+'':[l.code+'线',l.name,l.alias,l.en,l.route,l.colorName,q.length>3?l.hex:''].some(t=>clean(t).includes(q))||isPinyin(q)&&pinyinIndex(l.name,q)>=0;
+      const nodeAlias={north:'成都北站 成都站',west:'成都西站',south:'成都南站',east:'成都东站',airport:'天府机场T1 天府机场T2',airport_t34:'天府机场T3 天府机场T4',shuangliu_t2:'双流机场T2'};
+      const nodeTerms=n=>[n.rail,n.id.length>3&&/^[a-z_0-9]+$/.test(n.id)?n.id:'',n.hubId&&HUB_MAP[n.hubId]?.en,n.isAirport?'机场':'',nodeAlias[n.id]].map(clean);
+      // 车站匹配程度，0 为不匹配。站名本身优先，其次拼音、别名，最后是站号（须写出线路代号之后的数字）
+      function nodeRank(n,q){
+        const name=clean(n.name),at=name.indexOf(q);
+        if([name,name+'站'].includes(q)||name===q+'站')return 9;
+        if(at>=0||(name+'站').includes(q))return at?7:8;
+        if(/^\d+$/.test(q))return 0;
+        const py=isPinyin(q)?pinyinIndex(n.name,q):-1;
+        if(!py)return 6;
+        if(isPinyin(q)&&(nodeAlias[n.id]||'').split(' ').some(a=>!pinyinIndex(a,q)))return 5;
+        if(nodeTerms(n).some(t=>t.includes(q)))return 5;
+        if(py>0)return 4;
+        return getStationNumbersFor(n).some(x=>q.length>x.code.length&&clean(formatStationNumber(x.code,x.num)).startsWith(q))?3:0;
+      }
       const svgArrow='<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg>';
       function go(next,h=next==='pids'?'hub='+state.activeHubId:'page='+next){
         setHash(h);
@@ -9559,14 +9608,15 @@ function paintTheme(dark) {
       function nodeRow(n){
         return '<button class="railRow stationRow" data-locate="'+n.id+'"><span>'+n.name+'<small>'+codes(n).map(c=>'<b style="--clr:'+LINE_MAP[c].hex+'">'+c+'</b>').join('')+'</small></span>'+svgArrow+'</button>';
       }
-      const lineRank=(l,q)=>clean(l.code)===q||l.code.slice(1)===q?2:clean(l.code+l.name).includes(q)?1:0;
+      const lineRank=(l,q)=>clean(l.code)===q||l.code.slice(1)===q?3:clean(l.name).startsWith(q)?2:clean(l.code+l.name).includes(q)?1:0;
       function group(title,count,rows){return '<div class="rowHead">'+title+'<span>'+count+'</span></div>'+rows}
       function renderList(){
         el('indexTabs').hidden=false;updateCounts();
         const q=clean(find.value);
         let html='';
+        all('[data-tab]').forEach(x=>setPressed(x,!q&&x.dataset.tab===tab,'on'));
         if(q){
-          const nodes=MAP_NODES.filter(n=>matchesNode(n,q));
+          const ranked=MAP_NODES.map(n=>({n,rank:nodeRank(n,q)})).filter(x=>x.rank).sort((a,b)=>b.rank-a.rank),nodes=ranked.map(x=>x.n);
           const lines=(LINE_MAP[q.toUpperCase()] ? [LINE_MAP[q.toUpperCase()]] : LINES).filter(l=>matchesLine(l,q)).sort((a,b)=>lineRank(b,q)-lineRank(a,q));
           if(LINE_MAP[q.toUpperCase()])nodes.length=0;
           if(nodes.length)html+=group('地图车站',nodes.length,nodes.map(nodeRow).join(''));
@@ -9577,8 +9627,12 @@ function paintTheme(dark) {
               extra.push('<button class="railRow" data-stops="'+l.code+'" data-num="'+e[1]+'">'+renderBadge(LINE_MAP[l.code],'sm')+'<span>'+e[0]+'<small>'+no+' · 查看停站表</small></span>'+svgArrow+'</button>');
           })));
           if(extra.length&&!LINE_MAP[q.toUpperCase()])html+=group('停站表',extra.length,extra.join(''));
-          if(lines.length)html+=group('相关线路',lines.length,lines.map(lineRow).join(''));
-          if(!html)html='<p class="none">未找到匹配项<br>试试「犀浦」「E18」或「CO-01」</p>';
+          // 查的是线路名（如「环线」「成灌」）而没有同名车站时，线路排在前面
+          if(lines.length){
+            const rows=group('相关线路',lines.length,lines.map(lineRow).join(''));
+            html=lineRank(lines[0],q)&&!(ranked[0]?.rank>=8)?rows+html:html+rows;
+          }
+          if(!html)html='<p class="none">未找到匹配项<br>试试「犀浦」「tfgc」「E18」或「M1-07」</p>';
         }else if(tab==='line'){
           for(const tier of ['M','E','S','C']){
             const list=LINES.filter(l=>l.tier===tier&&isRouteVisibleInLayer(l.code,netmapState.layer));
@@ -9587,8 +9641,13 @@ function paintTheme(dark) {
         }else if(tab==='hub'){
           html=HUBS.map(h=>{const n=MAP_NODES.find(n=>n.hubId===h.hubId);return '<div class="hubRow">'+nodeRow(n)+'<button class="blueText" data-jump-hub="'+h.hubId+'" data-jump-line="ALL">发车屏 ↗</button></div>'}).join('');
         }else{
-          const ns=MAP_NODES.filter(n=>codes(n).some(c=>isRouteVisibleInLayer(c,netmapState.layer))).sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'));
-          html=group('图中站点 · 按拼音排列',ns.length,ns.map(nodeRow).join(''));
+          const ns=MAP_NODES.filter(n=>codes(n).some(c=>isRouteVisibleInLayer(c,netmapState.layer))).map(n=>({n,key:toSyllables(n.name).join(' ')})).sort((a,b)=>a.key<b.key?-1:1);
+          // 按拼音首字母分段
+          for(let i=0;i<ns.length;){
+            const letter=ns[i].key[0];let j=i;
+            while(j<ns.length&&ns[j].key[0]===letter)j++;
+            html+=group(letter.toUpperCase(),j-i,ns.slice(i,j).map(x=>nodeRow(x.n)).join(''));i=j;
+          }
         }
         items.innerHTML=html;items.scrollTop=0;
       }
@@ -9696,7 +9755,19 @@ function paintTheme(dark) {
         drawer.onclick=()=>expand(!el('indexPane').classList.contains('expanded'));
         find.onfocus=()=>expand(true);
         find.oninput=()=>{expand(true);renderList()};
-        find.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)items.querySelector('button')?.click()};
+        find.onkeydown=e=>{
+          if(e.isComposing)return;
+          if(e.key==='Enter')items.querySelector('button')?.click();
+          else if(e.key==='ArrowDown'){const first=items.querySelector('button');if(first){e.preventDefault();first.focus()}}
+        };
+        // 列表里用上下键逐条移动，到顶后回到搜索框
+        items.onkeydown=e=>{
+          if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+          const rows=all('button',items),i=rows.indexOf(document.activeElement);
+          if(i<0)return;
+          e.preventDefault();
+          (rows[i+(e.key==='ArrowDown'?1:-1)]||(i?rows[i]:find)).focus();
+        };
         document.addEventListener('keydown',e=>{
           if(e.key==='/' && !e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!document.querySelector('.modal-backdrop.open,dialog[open]')){
             e.preventDefault();go('map');if(document.body.classList.contains('wide'))toggleWide();find.focus();find.select();
