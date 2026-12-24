@@ -5658,6 +5658,7 @@ function paintTheme(dark) {
       }
 
       function fallbackCopy(text, successMsg) {
+        var from = document.activeElement;
         var textarea = document.createElement('textarea');
         textarea.value = text;
         textarea.setAttribute('readonly', '');
@@ -5672,6 +5673,7 @@ function paintTheme(dark) {
           showToast('请手动复制：' + text);
         }
         document.body.removeChild(textarea);
+        if (from) from.focus({ preventScroll: true });
       }
 
       // ==================== 8. 渲染顶部四分区 Pantone 色卡导览条 ====================
@@ -5729,6 +5731,8 @@ function paintTheme(dark) {
             return false;
           }
           if (q) {
+            // 完整代号只对应这一条线，与左侧索引一致
+            if (LINE_MAP[q.toUpperCase()]) return l.code === q.toUpperCase();
             if (isLineNumberQuery(q)) return matchesLine(l, q);
             if (!matchesLine(l, q) && !clean([l.status, l.desc, l.phase5Note, l.phase5Extension ? '含五期延伸' : ''].join('|')).includes(q)) return false;
           }
@@ -9578,9 +9582,9 @@ function paintTheme(dark) {
       // 全图取景的中心。手机竖屏上下有富余，稍微上移，免得右下角的终点被缩放按钮盖住
       function fitY(){
         const u=unitPx();
-        return viewSize.w<600?442+Math.max(0,Math.min(44/u,(viewSize.h/u-1528)/2)):442;
+        return u&&viewSize.w<600?442+Math.max(0,Math.min(44/u,(viewSize.h/u-1528)/2)):442;
       }
-      const fitAll=()=>frameMap(720,fitY(),1);
+      function fitAll(){readViewSize();frameMap(720,fitY(),1)}
       function frameMap(x,y,z){
         Object.assign(netmapState,{zoom:z,panX:(720-x)*z,panY:(442-y)*z});
         applyNetmapTransform();
