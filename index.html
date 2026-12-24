@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>成都都市圈轨道交通 · 交互线网图</title>
   <meta name="description" content="成都都市圈轨道交通概念设计，含线网、直通走廊、停站表与模拟发车屏。">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="成都都市圈轨道交通 · 交互线网图">
+  <meta property="og:description" content="成都都市圈轨道交通概念设计，含线网、直通走廊、停站表与模拟发车屏。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='13' fill='%23164cc1'/%3E%3Cpath d='M12 36V22a12 12 0 0 1 12-12h12M19 36V23a6 6 0 0 1 6-6h11M27 36V24h9' stroke='%23fff' stroke-width='3.6' fill='none'/%3E%3Ccircle cx='35' cy='34' r='4.1' fill='%23ffc958'/%3E%3C/svg%3E">
   <style>
     /* ==================== 1. 设计令牌（现代瑞士导视 · 日间手册 / 夜间 PIDS） ==================== */
@@ -91,6 +95,16 @@
       font-family: inherit;
       font-size: inherit;
       color: inherit;
+    }
+
+    /* 只供读屏软件朗读 */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .mono {
@@ -465,7 +479,7 @@
     }
 
     .pill-direct { background: #dc2626; color: #ffffff; }
-    .pill-fast   { background: #ea580c; color: #ffffff; }
+    .pill-fast   { background: #c2410c; color: #ffffff; }
     .pill-normal { background: #2563eb; color: #ffffff; }
 
     /* 经机场车次：等级标签前加机场标识（白底圆形飞机） */
@@ -497,7 +511,7 @@
 
     .status-op {
       background: rgba(22, 163, 74, 0.11);
-      color: #15803d;
+      color: #166534;
       border-color: rgba(22, 163, 74, 0.28);
     }
     body.dark-pids .status-op {
@@ -1258,7 +1272,7 @@
     }
 
     .nt-stop { color: #2563eb; }
-    .nt-cell.nt-stop.nt-tier-1 { color: #ea580c; }
+    .nt-cell.nt-stop.nt-tier-1 { color: #c2410c; }
     .nt-cell.nt-stop.nt-tier-2 { color: #dc2626; }
     .nt-part { color: #d97706; }
     .nt-pass { color: var(--text-muted); font-weight: 400; }
@@ -1530,7 +1544,7 @@
       border-radius: 7px;
       background: rgba(234, 88, 12, 0.08);
       border: 1px solid rgba(234, 88, 12, 0.25);
-      color: #c2410c;
+      color: #9a3412;
       font-size: 11.5px;
       font-weight: 600;
     }
@@ -2114,7 +2128,7 @@
     .pids-hsr-tt-cap em {
       font-style: normal;
       font-weight: 600;
-      color: #64748b;
+      color: #8b9bb3;
       letter-spacing: 0;
     }
 
@@ -2129,7 +2143,7 @@
       text-align: left;
       font-size: 10.5px;
       font-weight: 700;
-      color: #64748b;
+      color: #8b9bb3;
       padding: 4px 8px;
       border-bottom: 1px solid #1e293b;
       white-space: nowrap;
@@ -2161,7 +2175,7 @@
     .pids-hsr-via {
       margin-left: 6px;
       font-size: 11px;
-      color: #64748b;
+      color: #8b9bb3;
     }
 
     .pids-hsr-time {
@@ -2401,7 +2415,7 @@
     .pids-plat-count {
       font-size: 11px;
       font-weight: 600;
-      color: #64748b;
+      color: #8b9bb3;
     }
 
     .pids-plat-group-right {
@@ -3499,10 +3513,16 @@
       cursor: grabbing;
     }
 
+    /* 画布外的内容也要画出来，手势途中整体平移缩放时边缘才不会露白 */
     .netmap-svg {
       width: 100%;
       height: 100%;
       display: block;
+      overflow: visible;
+    }
+
+    .netmap-svg.is-live {
+      will-change: transform;
     }
 
     /* SVG 可点击元素键盘焦点环（拓扑图节点 / 端标、走廊微图节点与徽标） */
@@ -4102,8 +4122,8 @@ body{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sa
 .container{padding-top:calc(var(--mast) + 22px)}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-body:not(.poster-mode) .off,[hidden]{display:none!important}
-.mast,.mast button,.utilities,.mapActions,.mapbar,.mapbar button,.mapfoot,.mapfoot>div,.mapfoot span,.findbar,.findbar label,.railRow,.rowHead,.indexFoot,.hubRow,.quick,.detail h3,#netmapActivePill.show,#pin:not(:empty),#netmapLayerBtns{display:flex;align-items:center}
+:is([data-view=map] [data-page]:not([data-page=map]),[data-view=directory] [data-page]:not([data-page=directory]),[data-view=corridors] [data-page]:not([data-page=corridors]),[data-view=pids] [data-page]:not([data-page=pids]),[data-view=stops] [data-page]:not([data-page=stops])):not(.poster-mode *),[hidden]{display:none!important}
+.mast,.mast button,.utilities,.mapActions,.mapbar,.mapbar button,.mapfoot,.mapfoot>div,.mapfoot span,.findbar,.findbar label,.railRow,.rowHead,.indexFoot,.hubRow,.quick,.detail h2,#netmapActivePill.show,#pin:not(:empty),#netmapLayerBtns{display:flex;align-items:center}
 .mast button,#netmapSection button,#notes form button,.quick button{background:none;color:inherit;border:none;font-weight:600}
 .mast{position:fixed;inset:0 0 auto;z-index:85;justify-content:space-between;gap:18px;height:var(--mast);background:var(--bg-surface);padding:0 28px;border-bottom:1px solid var(--border-color)}
 .mast .brand{gap:12px;font-size:19px;letter-spacing:.055em;line-height:1.35;white-space:nowrap;font-weight:800}
@@ -4116,6 +4136,10 @@ body:not(.poster-mode) .off,[hidden]{display:none!important}
 .utilities button,.mapActions button{gap:6px;font-size:13px;height:34px;justify-content:center;min-width:32px}
 .utilities svg,.mapActions svg,.findbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #toggleDarkBtn{margin-left:3px;border-radius:50%;background:var(--bg-page);height:36px;width:36px}
+#toggleDarkBtn .ico-sun,.dark-pids #toggleDarkBtn .ico-moon{display:none}
+.dark-pids #toggleDarkBtn .ico-sun{display:inline}
+.noscript{padding:calc(var(--mast) + 14px) 28px 14px;color:var(--text-secondary);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #notes{max-width:min(510px,92vw);padding:28px;margin:auto;color:var(--text-primary);border:0;border-radius:18px;background:var(--bg-surface)}
 #notes::backdrop{background:#0d1c3666;backdrop-filter:blur(3px)}
 #notes form button{float:right;font-size:24px;padding:0 6px}
@@ -4139,7 +4163,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 #indexBody,#items{flex:1}
 #indexTabs{display:flex;gap:4px;padding:0 20px 13px}
 #indexTabs button{flex:1;border-radius:6px;font-size:13px;color:var(--text-secondary);padding:7px 0}
-#indexTabs b{font:600 11px Arial;margin-left:3px;opacity:.8}
+#indexTabs b{font:600 11px Arial;margin-left:3px}
 #indexTabs button.on,#indexTabs button:hover{color:var(--accent);background:var(--accent-soft)}
 #items{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;min-height:0}
 .rowHead{background:var(--bg-subtle);padding:9px 22px;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-secondary);position:sticky;top:0;z-index:1;border-block:1px solid var(--border-color)}
@@ -4147,7 +4171,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 #items .railRow{width:100%;gap:13px;padding:14px 20px;text-align:left;position:relative;font-size:14px;line-height:1.35}
 .railRow:after,.hubRow:after{position:absolute;content:"";bottom:0;left:20px;right:20px;height:1px;background:var(--border-color);opacity:.65}
 #items .railRow:hover,.hubRow:hover{background:var(--bg-hover)}
-.railRow .badge-ring,.railRow .badge-square,.detail h3>span{width:36px;height:36px;flex:none;font-size:13px;font-weight:800;border-width:4px;letter-spacing:-.04em}
+.railRow .badge-ring,.railRow .badge-square,.detail h2>span{width:36px;height:36px;flex:none;font-size:13px;font-weight:800;border-width:4px;letter-spacing:-.04em}
 .railRow small{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);font-weight:400;margin-top:5px}
 .railRow>svg{margin-left:auto;color:var(--text-muted);flex:none;opacity:.65}
 .stationRow b{border-bottom:3px solid var(--clr);padding:0 1px 1px;color:var(--text-secondary);font:700 11px Arial}
@@ -4170,7 +4194,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 .quick button,#items .quick button{background:var(--accent-soft);color:var(--accent);padding:8px 12px;border-radius:7px}
 .quick button:hover,#items .quick button:hover{box-shadow:0 0 0 1px var(--accent)}
 .detail{padding:4px 20px 20px}
-.detail h3{margin:16px 0 10px;gap:10px}
+.detail h2{margin:16px 0 10px;gap:10px;font-size:1.17em}
 .detail p,.none{font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:13px}
 .none{text-align:center;padding:32px 5px}
 .mapbar,.mapfoot{justify-content:space-between;padding:0 22px;flex:none}
@@ -4183,6 +4207,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 .mapActions button{border-radius:6px;padding:0 7px}
 #canvasBox{flex:1;position:relative;overflow:hidden;min-height:0}
 #netmapViewport{position:absolute;inset:0;height:100%;width:100%;max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0;background-image:radial-gradient(circle,var(--map-grid) .8px,transparent 1px);background-size:20px 20px}
+#netmapSvg text{text-rendering:geometricPrecision}
 #netmapSvg .netmap-label,#netmapSvg .netmap-end-name{font-size:var(--label);font-weight:600;stroke-width:4px}
 #netmapSvg .netmap-label-hub{font-size:var(--hubsize);font-weight:800}
 #netmapSvg :is(.netmap-annotations text,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-sub,.netmap-label-osi){font-size:var(--note)!important}
@@ -4192,7 +4217,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 #netmapSvg .netmap-label-minor{font-size:var(--minor);font-weight:500;fill:var(--text-secondary);stroke:var(--map-halo);stroke-width:calc(var(--minor)*.28);stroke-linejoin:round;paint-order:stroke;visibility:hidden}
 #netmapSvg .is-minor:hover .netmap-node-minor,#netmapSvg .is-minor.is-selected .netmap-node-minor{fill:var(--accent)}
 #netmapSvg .is-minor.is-selected .netmap-label-minor{fill:var(--accent);font-weight:700}
-#netmapSvg.hideMinor .is-minor:not(.is-selected){display:none}
+#netmapSvg.hideMinor .is-minor:not(.is-selected),#netmapSvg.hideMinorText .is-minor:not(.is-selected) .netmap-label-minor{display:none}
 .simpleMap :is(.netmap-annotations,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-sub,.netmap-label-osi){display:none}
 #netmapSvg .netmap-node:hover text,#netmapSvg .netmap-node:focus-visible text{visibility:visible!important;fill:var(--accent)}
 #netmapSvg .netmap-route.is-dimmed{opacity:.115}
@@ -4286,7 +4311,7 @@ body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){
 .nt-col-xfer button:hover .stn-num{background:var(--stn-c);color:#fff}
 #pidsSection .section-title:after{content:none}
 body:has(.modal-backdrop.open){overflow:hidden}
-#netmapSvg .smallMap .netmap-end-name{font-size:17px}
+
 .mapMini{display:none}
 body.poster-mode #netmapSection{position:relative}
 @media(max-width:860px){
@@ -4399,12 +4424,12 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
 .pf-number{display:flex;align-items:baseline;justify-content:center;flex:none;gap:6px;min-width:98px;background:var(--pf);color:#081425;line-height:1;padding:10px;border-radius:6px;font-size:15px;font-weight:800}
 .pf-number strong{font:bold 32px/1 Arial,sans-serif;letter-spacing:-.03em}
 .pf-route{min-width:0}
-.pf-route h4{font-size:18px;line-height:1.42;font-weight:800}
-.pf-route h4 span{font-size:13px;font-weight:700;color:var(--pf);margin-right:11px;padding-right:11px;border-right:1px solid var(--pfEdge);vertical-align:2px}
+.pf-route h5{font-size:18px;line-height:1.42;font-weight:800}
+.pf-route h5 span{font-size:13px;font-weight:700;color:var(--pf);margin-right:11px;padding-right:11px;border-right:1px solid var(--pfEdge);vertical-align:2px}
 .pf-route p{font-size:14px;color:#e0eaf6;line-height:1.56;margin:3px 0 0;overflow-wrap:anywhere}
-.pf-departs,.pf-departs h5{display:flex;align-items:center;gap:7px}
+.pf-departs,.pf-departs h6{display:flex;align-items:center;gap:7px}
 .pf-departs{padding:8px 16px;min-height:40px;gap:10px;border-bottom:1px solid #2a394e;background:#121f32;color:#9caec6;font-size:12px}
-.pf-departs h5{font-size:13px;color:#dde7f2;font-weight:600}
+.pf-departs h6{font-size:13px;color:#dde7f2;font-weight:600}
 .pf-departs .pids-expand-btn{margin-left:auto;padding:5px 10px;background:#192b42;border-radius:5px;color:#e3edf7}
 .pf-block table.pids-table{min-width:0}
 .pf-block .pids-table th{background:#0e1727;padding:7px 14px;color:#9cacc2;font-size:11px}
@@ -4425,11 +4450,11 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  .pf-sign{gap:11px;padding:11px;align-items:flex-start}
  .pf-number{min-width:51px;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.1;padding:7px 6px;letter-spacing:.08em}
  .pf-number strong{font-size:28px}
- .pf-route h4{font-size:15px}
- .pf-route h4 span{font-size:12px;margin-right:7px;padding-right:7px;vertical-align:1px}
+ .pf-route h5{font-size:15px}
+ .pf-route h5 span{font-size:12px;margin-right:7px;padding-right:7px;vertical-align:1px}
  .pf-route p{font-size:12px;margin-top:4px}
  .pf-departs{padding:7px 11px;gap:8px;font-size:11px;min-height:36px}
- .pf-departs h5{font-size:12px}
+ .pf-departs h6{font-size:12px}
  .pf-departs .pids-expand-btn{padding:5px 8px;font-size:11px}
  .pf-block .pids-table .pids-seq-row{padding:10px 12px;gap:6px;border-bottom:1px solid #2b394c}
  .pf-block .pids-table .pids-seq-row:last-child{border-bottom:0}
@@ -4455,7 +4480,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
 .pids-zone-card[data-tone] .pids-zone-tag{color:var(--area);background:var(--sign);border:1px solid var(--edge);font-size:12px;padding:4px 9px}
 #pidsSection .pids-zone-title-wrap{gap:7px 12px}
 #pidsSection .pids-zone-meta{color:#b6c3d6}
-.pids-zone-card[data-tone] .pf-route h4 span{white-space:nowrap}
+.pids-zone-card[data-tone] .pf-route h5 span{white-space:nowrap}
 #pidsSection .pids-filterbar{align-items:center;gap:14px 24px}
 #pidsSection .pids-right-filters{order:-1;flex:1 1 100%;gap:10px;justify-content:space-between}
 #pidsZoneGroup{border:0;background:none;gap:7px;padding:0;align-items:stretch}
@@ -4481,7 +4506,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  #pidsSection .pids-filterbar{gap:10px}
  #pidsSection .pids-zone-title-wrap{display:flex;flex-wrap:wrap}
  #pidsSection .pids-zone-title{font-size:13px}
- #pidsSection .pids-zone-card[data-tone] .pf-route h4 span{display:block;padding:0;border-right:none;font-size:12px;margin:0 0 2px;letter-spacing:.04em}
+ #pidsSection .pids-zone-card[data-tone] .pf-route h5 span{display:block;padding:0;border-right:none;font-size:12px;margin:0 0 2px;letter-spacing:.04em}
 }
 .pids-hsr-lines .pids-hsr-chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .pf-route .operator{display:inline-block;margin-left:7px;padding:2px 6px;font-style:normal;font-size:11px;line-height:1.35;border-radius:4px;letter-spacing:.02em;font-weight:700;vertical-align:1px}
@@ -4511,12 +4536,12 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
 .pf-number{border-radius:0;width:80px;min-width:80px;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;gap:4px;font-size:13px;letter-spacing:.13em}
 .pf-number strong{font-size:36px;letter-spacing:-.045em;line-height:1}
 .pf-route{padding:14px 18px;align-self:center}
-.pf-route h4{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;line-height:1.42}
-.pf-route h4 b{color:#fff;font-size:17px;font-weight:700}
-#pidsSection .pf-route h4 span{display:flex;align-items:center;gap:0;padding:0;margin:0;border:0;color:var(--pf);font-weight:700;font-size:13px}
+.pf-route h5{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;line-height:1.42}
+.pf-route h5 b{color:#fff;font-size:17px;font-weight:700}
+#pidsSection .pf-route h5 span{display:flex;align-items:center;gap:0;padding:0;margin:0;border:0;color:var(--pf);font-weight:700;font-size:13px}
 .pf-route p{font-size:13px;color:#d9e4ef;margin:5px 0 0;line-height:1.6}
 .pf-departs{background:#101b2c;color:#93a7c3;min-height:39px;padding:7px 17px;border-bottom:1px solid #253347}
-.pf-departs h5{color:#c3d3e7;font-weight:600;font-size:12px}
+.pf-departs h6{color:#c3d3e7;font-weight:600;font-size:12px}
 .pf-departs svg{stroke:var(--pf)}
 .pf-departs .pids-expand-btn{color:var(--pf);background:none;border:0;padding:2px 0 2px 8px;line-height:1.7;font-size:12px}
 .pf-departs .pids-expand-btn:after{content:"";height:5px;width:5px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 3px 0 5px}
@@ -4577,9 +4602,9 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  .pf-number{width:58px;min-width:58px;font-size:12px}
  .pf-number strong{font-size:31px}
  .pf-route{padding:10px 12px}
- #pidsSection .pf-route h4 span{font-size:12px}
- .pf-route h4{gap:3px 8px}
- .pf-route h4 b{font-size:15px}
+ #pidsSection .pf-route h5 span{font-size:12px}
+ .pf-route h5{gap:3px 8px}
+ .pf-route h5 b{font-size:15px}
  .pf-route p{margin-top:4px;font-size:12px;line-height:1.55}
  .pf-departs{padding:6px 12px;min-height:35px}
  .pf-departs .pids-expand-btn{font-size:11px}
@@ -4849,9 +4874,25 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
   </style>
 </head>
 <body data-view="map">
+  <script>
+// 在正文绘制前执行，免得页面先亮后暗，或先闪过地图再跳到链接指定的页面。
+// 与主脚本不在同一个函数里，只共享 paintTheme。
+function paintTheme(dark) {
+  document.body.classList.toggle('dark-pids', dark);
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101c2d' : '#ffffff';
+}
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('cd_rail_dark_pids'); } catch (e) {}
+  paintTheme(saved ? saved === '1' : matchMedia('(prefers-color-scheme: dark)').matches);
+  var hash = location.hash.match(/^#(page|hub|corridor|stops)=(\w+)/);
+  if (hash) document.body.dataset.view = { hub: 'pids', corridor: 'corridors', stops: 'stops' }[hash[1]] || hash[2];
+})();
+  </script>
   <div class="container">
 <header class="mast">
- <button class="brand" data-go="map" aria-label="成都都市圈轨道交通首页">
+ <button class="brand" data-go="map" title="回到线网地图">
  <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#164cc1"/><path d="M12 36V22a12 12 0 0 1 12-12h12M19 36V23a6 6 0 0 1 6-6h11M27 36V24h9" stroke="white" stroke-width="3.6" fill="none"/><circle cx="35" cy="34" r="4.1" fill="#ffc958"/></svg>
  <span>成都都市圈轨道交通<small>CHENGDU METROPOLITAN RAIL</small></span></button>
  <nav id="nav" aria-label="主要视图">
@@ -4859,7 +4900,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  </nav>
  <div class="utilities">
  <button id="about" title="方案说明" aria-label="方案说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>方案说明</span></button>
- <button id="toggleDarkBtn" title="切换深浅模式" aria-label="切换深浅模式"><svg viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><span id="darkBtnText" hidden>深色</span></button>
+ <button id="toggleDarkBtn" title="切换深浅模式" aria-label="深色模式"><svg viewBox="0 0 24 24"><path class="ico-moon" d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/><path class="ico-sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
  </div>
 </header>
 <dialog id="notes">
@@ -4871,19 +4912,22 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  <h3>机场段的处理</h3><p>原稿发车屏有往返班次，本版据此将 E19 机场支线设为与 E18 双向共轨。E19 列车保留本线编号，不跨线直通 E18 或 S3。</p>
  <button id="togglePosterBtn" class="btn">进入海报模式</button>
 </dialog>
-<section id="netmapSection" data-page="map">
+<noscript><p class="noscript">地图与发车屏由脚本绘制，请在浏览器中启用 JavaScript 后刷新。</p></noscript>
+<main>
+<h1 class="sr-only">成都都市圈轨道交通交互线网图</h1>
+<section id="netmapSection" data-page="map" aria-label="线网地图">
  <aside id="indexPane">
  <div class="findbar"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="find" type="search" autocomplete="off" placeholder="查找线路、车站或编号" aria-label="查找线路、车站或编号"><kbd>/</kbd></label>
  <button id="drawer" aria-expanded="false">索引</button></div>
  <div id="indexBody">
- <div id="indexTabs"><button data-tab="line" class="on">线路 <b id="lcount">30</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button></div>
- <div id="items" aria-label="线网索引"></div>
+ <div id="indexTabs" role="group" aria-label="索引类别"><button data-tab="line" class="on">线路 <b id="lcount">30</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button></div>
+ <div id="items" role="region" aria-label="线网索引"></div>
  <div class="indexFoot"><span>概念方案</span> 线路与班次仅供设计参考</div>
  </div>
  </aside>
  <div id="workspace">
  <div class="mapbar">
- <div id="netmapLayerBtns" aria-label="地图图层">
+ <div id="netmapLayerBtns" role="group" aria-label="地图图层">
  <button data-map-layer="ALL" class="active">全部线路</button><button data-map-layer="MES">地铁与市域</button><button data-map-layer="ESC">快线与国铁</button><button data-map-layer="C">仅国铁</button>
  </div>
  <div class="mapActions">
@@ -4891,8 +4935,8 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  <button id="wide" title="展开地图" aria-label="展开地图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
  </div></div>
  <div id="canvasBox">
- <div class="netmap-viewport" id="netmapViewport">
- <svg class="netmap-svg" id="netmapSvg" viewBox="0 -322 1440 1528" role="group" aria-label="成都都市圈换乘示意图"></svg>
+ <div class="netmap-viewport" id="netmapViewport" tabindex="0" role="group" aria-label="地图画布，方向键平移，加减号缩放，数字 0 恢复全图。全部车站和线路也可从索引打开">
+ <svg class="netmap-svg" id="netmapSvg" viewBox="0 -322 1440 1528" role="group" aria-label="线路与车站"></svg>
  </div>
  <div id="netmapActivePill" class="netmap-active-pill"><span id="netmapActiveBadge"></span><button id="netmapOpenLightboxBtn"><span id="netmapActiveName"></span> ›</button><button id="netmapClearFocusBtn" aria-label="取消选中">×</button></div>
  <div id="pin"></div>
@@ -4903,9 +4947,9 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
  </div>
 </section>
 
-<header class="hero-card" data-page="directory">
+<section class="hero-card" data-page="directory" aria-label="标准色与图例">
       <!-- 分层交互式 Pantone 色卡导览条（M 16 / E 5 / S 4 / C 5） -->
-      <div class="spectrum-box" aria-label="标准色卡导览条">
+      <div class="spectrum-box" role="group" aria-label="标准色卡导览条">
         <div class="spectrum-head">
           <span class="spectrum-title mono">线路标准色  /  30 LINES</span>
           <div class="spectrum-readout" id="spectrumReadout">
@@ -4930,7 +4974,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           <span class="legend-item"><span class="phase5-pill"><span class="phase5-pill-dot"></span>含五期延伸</span> 既有线五期延伸工程</span>
         </div>
       </div>
-    </header>
+    </section>
 
     <!-- ==================== 第二章节：四大跨线与共轨走廊（紧随线网拓扑变形图） ==================== -->
     <section class="panel-section" data-page="corridors" aria-label="四大跨线与共轨走廊">
@@ -5005,7 +5049,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
     </section>
 
     <!-- ==================== 模块三：30 条线路总览区 ==================== -->
-    <main id="linesContainer" data-page="directory"></main>
+    <div id="linesContainer" data-page="directory"></div>
 
     <!-- ==================== 模块五：枢纽模拟发车屏（严格置底） ==================== -->
     <section class="panel-section" id="pidsSection" data-page="pids" aria-label="七大枢纽模拟发车屏">
@@ -5062,15 +5106,16 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
               <span class="pids-notice-badge">枢纽运行说明</span>
               <span id="pidsFooterNotice"></span>
             </div>
-            <div style="color:#64748b; font-size:11.5px;">跨线车以白环标出当前线路，浅色表示已经驶过的区段。</div>
+            <div class="pids-footer-tip">跨线车以白环标出当前线路，浅色表示已经驶过的区段。</div>
           </div>
 
           <!-- 国铁长途 / 高铁换乘导视提示条 -->
-          <div class="pids-hsr-bar" id="pidsHsrBar" aria-label="国铁长途车换乘提示"></div>
+          <div class="pids-hsr-bar" id="pidsHsrBar" role="group" aria-label="国铁长途车换乘提示"></div>
         </div>
       </div>
     </section>
 
+    </main>
     <!-- ==================== 页脚 ==================== -->
     <footer class="page-footer">
       成都都市圈轨道交通　/　概念设计 · 线路状态沿用原稿，运行方案及班次为模拟数据，请勿用于实际出行。
@@ -5973,7 +6018,8 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       // ==================== 5. 应用状态与持久化辅助 ====================
       var STORAGE_KEYS = {
         dark: 'cd_rail_dark_pids',
-        hub: 'cd_rail_active_hub'
+        hub: 'cd_rail_active_hub',
+        view: 'cd_rail_view'
       };
 
       function readStorage(key) {
@@ -6021,7 +6067,6 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       var viewGridBtn = document.getElementById('viewGridBtn');
       var viewTableBtn = document.getElementById('viewTableBtn');
       var toggleDarkBtn = document.getElementById('toggleDarkBtn');
-      var darkBtnText = document.getElementById('darkBtnText');
       var togglePosterBtn = document.getElementById('togglePosterBtn');
       var toggleHidePidsBtn = document.getElementById('toggleHidePidsBtn');
       var exitPosterBtn = document.getElementById('exitPosterBtn');
@@ -6116,16 +6161,18 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         return line ? (line.code + ' ' + line.name) : '';
       }
 
+      // 相对亮度（WCAG）。大于 .179 时黑字对比度更高
+      function hexLuminance(hex) {
+        const [r,g,b] = hex.slice(1).match(/../g).map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+        return .2126*r+.7152*g+.0722*b;
+      }
+
       function getContrastTextColor(hex) {
         var clean = String(hex || '').replace('#', '');
         if (clean.length === 3) {
           clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
         }
-        var r = parseInt(clean.slice(0, 2), 16) || 0;
-        var g = parseInt(clean.slice(2, 4), 16) || 0;
-        var b = parseInt(clean.slice(4, 6), 16) || 0;
-        var yiq = (r * 299 + g * 587 + b * 114) / 1000;
-        return yiq >= 152 ? '#0f172a' : '#ffffff';
+        return hexLuminance('#' + clean) > .179 ? '#02060c' : '#ffffff';
       }
 
       function renderBadge(line, sizeClass) {
@@ -6602,7 +6649,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           // 走廊一（通栏北段/南段连续全景图 · 加入 M1 平行虚线：韦家碾 -> 火车北站 -> 火车南站 -> 西博城 -> 科学城/五根松 · 加入核心换乘微徽标 · 零箭头）
           return (
             '<div class="corridor-diagram-box">' +
-              '<svg class="corridor-svg" viewBox="0 -8 1120 278" role="img" aria-label="走廊一：北段S11跨线E18与M1平行虚线及南段天府机场多线共轨连续全景示意图">' +
+              '<svg class="corridor-svg" viewBox="0 -8 1120 278" role="group" aria-label="走廊一：北段S11跨线E18与M1平行虚线及南段天府机场多线共轨连续全景示意图">' +
                 // 北段 / 南段轻量化分区底框与顶标
                 '<rect class="cd-zone-north" x="14" y="4" width="440" height="256" rx="12" fill="rgba(29,66,138,0.032)" stroke="rgba(29,66,138,0.18)" stroke-width="1.2" stroke-dasharray="5 4"/>' +
                 '<rect class="cd-zone-south" x="466" y="4" width="640" height="256" rx="12" fill="rgba(0,98,113,0.032)" stroke="rgba(0,98,113,0.20)" stroke-width="1.2" stroke-dasharray="5 4"/>' +
@@ -6683,7 +6730,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           // 走廊二（城东空港快线 · 整条水平拉直 · 零箭头 · 加入华西坝/四川师大/天府机场T1T2可换乘微图标）
           return (
             '<div class="corridor-diagram-box">' +
-              '<svg class="corridor-svg" viewBox="0 0 580 156" role="img" aria-label="走廊二：E13 与 S13 城东空港快线拉直示意图">' +
+              '<svg class="corridor-svg" viewBox="0 0 580 156" role="group" aria-label="走廊二：E13 与 S13 城东空港快线拉直示意图">' +
                 '<g class="cd-line-hit" data-open-line="E13"><path d="M 36 68 L 244 68" stroke="#C5A900" stroke-width="5.2" stroke-linecap="round" fill="none"/></g>' +
                 '<g class="cd-line-hit" data-open-line="S13"><path d="M 244 68 L 544 68" stroke="#8A7400" stroke-width="5.2" stroke-linecap="round" fill="none"/></g>' +
                 renderMiniBadgeSvg('E13', 136, 28) +
@@ -6707,7 +6754,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           // 走廊三（成眉南向共轨直通 · 零箭头 · 加入华西坝与春熙路可换乘微图标，与走廊二等高对齐）
           return (
             '<div class="corridor-diagram-box">' +
-              '<svg class="corridor-svg" viewBox="0 0 580 156" role="img" aria-label="走廊三：M23 与 M16 共轨直通 S5 眉山线示意图">' +
+              '<svg class="corridor-svg" viewBox="0 0 580 156" role="group" aria-label="走廊三：M23 与 M16 共轨直通 S5 眉山线示意图">' +
                 '<g class="cd-line-hit" data-open-line="E19"><path d="M 372 30 L 372 126" stroke="#89ABE3" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round" fill="none" opacity="0.72"/></g>' +
                 '<g class="cd-line-hit" data-open-line="M23"><path d="M 54 34 L 154 34 Q 178 34 190 52 Q 202 68 220 68 L 372 68" stroke="#E183D1" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>' +
                 '<g class="cd-line-hit" data-open-line="M16"><path d="M 54 110 L 154 110 Q 178 110 190 92 Q 202 76 220 76 L 372 76" stroke="#0085CA" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>' +
@@ -6734,7 +6781,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           // 坐标为手绘示意，与主地图 data/routes.js 分开维护：线路走向、三角线和站序变化时两处一起核对。
           return (
             '<div class="corridor-diagram-box">' +
-              '<svg class="corridor-svg" viewBox="0 -68 1120 430" role="img" aria-label="走廊四：CO 成都枢纽大环、红牌楼站与太平园出站换乘、CG双支线、CQ经青白江东、CY崇州支线及CK经夹江至峨眉示意图">' +
+              '<svg class="corridor-svg" viewBox="0 -68 1120 430" role="group" aria-label="走廊四：CO 成都枢纽大环、红牌楼站与太平园出站换乘、CG双支线、CQ经青白江东、CY崇州支线及CK经夹江至峨眉示意图">' +
                 // CO 成都枢纽大环（四角等半径圆角矩形，西北角平直顺畅）
                 '<g class="cd-line-hit" data-open-line="CO">' +
                   '<path d="M 500 44 H 736 A 32 32 0 0 1 768 76 V 244 A 32 32 0 0 1 736 276 H 500 A 32 32 0 0 1 468 244 V 76 A 32 32 0 0 1 500 44 Z" stroke="#475569" stroke-width="5.8" stroke-linejoin="round" fill="none"/>' +
@@ -6843,7 +6890,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           return (
             '<article class="corridor-card' + (c.fullWidth ? ' corridor-full' : '') + '">' +
               '<div class="corridor-head">' +
-                '<div class="corridor-name">' + escapeHtml(c.name) + '</div>' +
+                '<h3 class="corridor-name">' + escapeHtml(c.name) + '</h3>' +
                 '<span class="corridor-tag">' + escapeHtml(c.tag) + '</span>' +
               '</div>' +
               diagramHtml +
@@ -7149,8 +7196,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         const solid=colors.length===1;
         const hex=solid?colors[0]:'#374960';
         const stripe=solid?hex:'linear-gradient(90deg,'+colors.map((color,i)=>color+' '+100*i/colors.length+'% '+100*(i+1)/colors.length+'%').join(',')+')';
-        const [r,g,b]=hex.slice(1).match(/../g).map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
-        const light=.2126*r+.7152*g+.0722*b;
+        const light=hexLuminance(hex);
         return '--route:'+hex+';--route-ink:'+(light>.179?'#02060c':'#fff')+';--stripe:'+stripe+';--tint:'+(solid?'32%':'25%')+';--lift:'+(solid?(light>.48?'15%':light>.23?'34%':'62%'):'74%');
       }
 
@@ -7232,15 +7278,15 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             var direction=dirParts.join(' · ');
             var platformName = escapeHtml(pg.platform);
             var groupHeader = (
-              '<header class="pf-sign">' +
+              '<div class="pf-sign">' +
                 '<div class="pf-number"><strong>' + number + '</strong><span>站台</span></div>' +
-                '<div class="pf-route"><h4><span>' + escapeHtml(place) + operator + '</span><b>' + escapeHtml(heading) + '</b></h4>' +
+                '<div class="pf-route"><h5><span>' + escapeHtml(place) + operator + '</span><b>' + escapeHtml(heading) + '</b></h5>' +
                 (direction ? '<p>' + escapeHtml(direction) + '</p>' : '') + '</div>' +
-              '</header>'
+              '</div>'
             );
             var departuresBar =
               '<div class="pf-departs">' +
-                '<h5><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>接下来发车</h5>' +
+                '<h6><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>接下来发车</h6>' +
                 '<span>共 ' + totalCount + ' 班</span>' +
               '</div>';
 
@@ -7293,7 +7339,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             '<div class="pids-zone-header">' +
               '<div class="pids-zone-title-wrap">' +
                 '<span class="pids-zone-tag">' + escapeHtml(tagText) + '</span>' +
-                '<span class="pids-zone-title">' + escapeHtml(title) + '</span>' +
+                '<h3 class="pids-zone-title">' + escapeHtml(title) + '</h3>' +
               '</div>' +
               '<span class="pids-zone-meta">' + escapeHtml(metaText) + '</span>' +
             '</div>' +
@@ -7512,11 +7558,13 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           modalHubsWrap.innerHTML = '<div class="modal-related-note">本线不经过设有模拟发车屏的 7 个枢纽。</div>';
         }
 
+        enterDialog({ line: code });
         lineModal.classList.add('open');
         focusModal(closeModalBtn);
       }
 
       function closeLineModal() {
+        if (!lineModal.classList.contains('open')) return;
         lineModal.classList.remove('open');
         state.activeLine = null;
         restoreModalFocus();
@@ -7657,7 +7705,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         return '<svg width="26" height="26" viewBox="-13 -13 26 26"><circle cx="0" cy="0" r="8.5" fill="#0f172a" stroke="' + meta.color + '" stroke-width="2.4"/><circle cx="0" cy="0" r="3.6" fill="none" stroke="#cbd5e1" stroke-width="1.5"/></svg>';
       }
 
-      function openStationModal(st) {
+      function openStationModal(st, key) {
         if (!st || !stationModal) return;
         if (lineModal && lineModal.classList.contains('open')) {
           lineModal.classList.remove('open');
@@ -7747,14 +7795,16 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           '<button type="button" class="btn" id="stationModalDoneBtn">关闭</button>'
         );
         var doneBtn = document.getElementById('stationModalDoneBtn');
-        if (doneBtn) doneBtn.addEventListener('click', closeStationModal);
+        if (doneBtn) doneBtn.addEventListener('click', dismissDialog);
 
+        enterDialog({ station: key || st.id });
         stationModal.classList.add('open');
         focusModal(closeStationModalBtn);
       }
 
       function closeStationModal() {
-        if (stationModal) stationModal.classList.remove('open');
+        if (!stationModal || !stationModal.classList.contains('open')) return;
+        stationModal.classList.remove('open');
         restoreModalFocus();
       }
 
@@ -7823,24 +7873,29 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       });
 
       function applyDarkMode(isDark) {
-        document.body.classList.toggle('dark-pids', isDark);
+        paintTheme(isDark);
         setPressed(toggleDarkBtn, isDark);
-        darkBtnText.textContent = isDark ? '浅色' : '深色';
-        writeStorage(STORAGE_KEYS.dark, isDark ? '1' : '0');
       }
+
+      // 没有手动选过深浅时跟随系统，系统切换时一起变
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (readStorage(STORAGE_KEYS.dark) === null) applyDarkMode(e.matches);
+      });
 
       // 深色模式下打印时临时换回浅色，避免浅色字落在白纸上
       var printDark = false;
       window.addEventListener('beforeprint', function () {
         printDark = document.body.classList.contains('dark-pids');
-        document.body.classList.remove('dark-pids');
+        paintTheme(false);
       });
       window.addEventListener('afterprint', function () {
-        document.body.classList.toggle('dark-pids', printDark);
+        paintTheme(printDark);
       });
 
       toggleDarkBtn.addEventListener('click', function () {
-        applyDarkMode(!document.body.classList.contains('dark-pids'));
+        var isDark = !document.body.classList.contains('dark-pids');
+        applyDarkMode(isDark);
+        writeStorage(STORAGE_KEYS.dark, isDark ? '1' : '0');
       });
 
       togglePosterBtn.addEventListener('click', function () {
@@ -7857,7 +7912,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       exitPosterBtn.addEventListener('click', function () {
         document.body.classList.remove('poster-mode');
         document.body.classList.remove('hide-pids-poster');
-        toggleHidePidsBtn.classList.remove('active');
+        setPressed(toggleHidePidsBtn, false);
         toggleHidePidsBtn.textContent = '隐藏发车屏';
       });
 
@@ -7929,11 +7984,10 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         if (jumpHubBtn) {
           var targetHubId = jumpHubBtn.getAttribute('data-jump-hub');
           var targetLineCode = jumpHubBtn.getAttribute('data-jump-line');
-          closeLineModal();
-          closeStationModal();
+          hideDialogs();
+          go('pids', 'hub=' + targetHubId);
           switchActiveHub(targetHubId, targetLineCode);
-          var pidsEl = document.getElementById('pidsSection');
-          go('pids');
+          revealHub();
           var hObj = HUB_MAP[targetHubId];
           var lObj = LINE_MAP[targetLineCode];
           if (hObj && lObj) {
@@ -7946,7 +8000,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         var focusStationBtn = e.target.closest('[data-focus-station]');
         if (focusStationBtn) {
           var fNid = focusStationBtn.getAttribute('data-focus-station');
-          closeStationModal();
+          hideDialogs();
           if (MAP_NODE_MAP[fNid]) {
             locate(MAP_NODE_MAP[fNid]);
             showToast('已定位「' + MAP_NODE_MAP[fNid].name + '」');
@@ -7957,7 +8011,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         if (openStationTarget) {
           var stKey = openStationTarget.getAttribute('data-open-station');
           var stObj = resolveStationByKey(stKey);
-          if (stObj) openStationModal(stObj);
+          if (stObj) openStationModal(stObj, stKey);
           return;
         }
         var copyBtn = e.target.closest('[data-copy-hex]');
@@ -7977,14 +8031,14 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       function applyUrlHash() {
         var raw = (window.location.hash || '').replace(/^#/, '');
         var eq = raw.indexOf('=');
+        if (!raw && !hashLock) { raw = 'page=map'; eq = 4; } // 后退到没有定位参数的首页
         if (!raw || eq === -1) { hashLock = false; return; }
         var key = raw.slice(0, eq).toLowerCase();
         var val;try{val = decodeURIComponent(raw.slice(eq + 1)).trim();}catch(e){hashLock = false;return;}
         hashLock = true;
         try {
           // 换到新地址前先收起已打开的弹窗
-          if (lineModal.classList.contains('open')) closeLineModal();
-          if (stationModal.classList.contains('open')) closeStationModal();
+          hideDialogs();
           if (el('notes').open) el('notes').close();
           if (key === 'map') {
             locate(MAP_NODES.find(node => node.id === val));
@@ -8000,6 +8054,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             }
           } else if (key === 'page' && all('#nav [data-go]').some(b => b.dataset.go === val)) {
             go(val);
+            if (val === 'map' && (netmapState.focusedLine || netmapState.selectedNodeId)) resetAll();
           } else if (key === 'corridor') {
             openCorridor(parseInt(val, 10) - 1);
           } else if (key === 'stops') {
@@ -8011,8 +8066,6 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         }
       }
 
-      window.addEventListener('hashchange', applyUrlHash);
-
       linesContainer.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           var target = e.target.closest('[data-open-line]');
@@ -8023,15 +8076,15 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         }
       });
 
-      closeModalBtn.addEventListener('click', closeLineModal);
+      closeModalBtn.addEventListener('click', dismissDialog);
       lineModal.addEventListener('click', function (e) {
-        if (e.target === lineModal) closeLineModal();
+        if (e.target === lineModal) dismissDialog();
       });
 
-      if (closeStationModalBtn) closeStationModalBtn.addEventListener('click', closeStationModal);
+      if (closeStationModalBtn) closeStationModalBtn.addEventListener('click', dismissDialog);
       if (stationModal) {
         stationModal.addEventListener('click', function (e) {
-          if (e.target === stationModal) closeStationModal();
+          if (e.target === stationModal) dismissDialog();
         });
       }
 
@@ -8040,8 +8093,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         if (e.key === 'Escape') {
           var hadModal = lineModal.classList.contains('open') || (stationModal && stationModal.classList.contains('open'));
           if(el('notes').open)return;
-          if (lineModal.classList.contains('open')) closeLineModal();
-          if (stationModal && stationModal.classList.contains('open')) closeStationModal();
+          dismissDialog();
           // 无弹窗时 Esc 退出海报模式
           if (!hadModal && document.body.classList.contains('poster-mode')) exitPosterBtn.click();
           else if(!hadModal && page==='map'){if(document.body.classList.contains('wide'))toggleWide();else resetAll();}
@@ -8062,10 +8114,14 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       function enhanceSvgKeyboard(root) {
         if (!root) return;
         root.querySelectorAll(SVG_KEYBOARD_SELECTOR).forEach(function (el) {
-          el.setAttribute('tabindex', '0');
+          // 地图上有约 500 个可点元素，Tab 只停在枢纽和选中的站，其余从左侧索引打开
+          var inMap = root === netmapSvg && !el.querySelector('.netmap-hub-metro, .netmap-label-hub');
+          el.setAttribute('tabindex', inMap ? '-1' : '0');
           el.setAttribute('role', 'button');
-          var t = el.querySelector('title');
-          if (t && !el.getAttribute('aria-label')) el.setAttribute('aria-label', t.textContent);
+          var t = el.querySelector('title'), line = LINE_MAP[el.dataset.openLine];
+          // 朗读内容以画面上的文字开头，方便用语音点选
+          var seen = all('text', el).map(function (x) { return x.textContent; }).join(' ');
+          el.setAttribute('aria-label', [seen, t ? t.textContent : line ? formatLineFullName(line) : ''].filter(Boolean).join('，'));
         });
       }
 
@@ -8907,7 +8963,10 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         return true;
       }
 
-      function applyNetmapTransform() {
+      // live：双指或滚轮缩放途中。先用 CSS 变换整体缩放已画好的图，停手后再正式重绘，
+      // 避免每帧重排数百个站名；单纯平移开销很小，直接改坐标。committed 记录上次正式绘制时的取景。
+      let committed = null, commitId = 0;
+      function applyNetmapTransform(live) {
         var stage = document.getElementById('netmapStage');
         if (!stage) return;
         var cx = 720, cy = 442;
@@ -8915,12 +8974,23 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         // 平移最多到地图边缘停在画面中央，避免把整张图拖出视野后找不回来
         netmapState.panX = Math.max(-720 * z, Math.min(720 * z, netmapState.panX));
         netmapState.panY = Math.max(-764 * z, Math.min(764 * z, netmapState.panY));
-        var tx = cx + netmapState.panX - cx * z;
-        var ty = cy + netmapState.panY - cy * z;
-        stage.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ') scale(' + z.toFixed(3) + ')');
         if (netmapZoomVal) {
           netmapZoomVal.textContent = Math.round(z * 100) + '%';
         }
+        clearTimeout(commitId);
+        if (live && committed && z !== committed.z && Math.abs(Math.log(z / committed.z)) < .9) {
+          var s = z / committed.z, k = unitPx();
+          netmapSvg.classList.add('is-live');
+          netmapSvg.style.transform = 'translate(' + (k * (netmapState.panX - s * committed.x)).toFixed(2) + 'px,' + (k * (netmapState.panY - s * committed.y)).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+          commitId = setTimeout(applyNetmapTransform, 140);
+          return;
+        }
+        committed = { z: z, x: netmapState.panX, y: netmapState.panY };
+        netmapSvg.classList.remove('is-live');
+        netmapSvg.style.transform = '';
+        var tx = cx + netmapState.panX - cx * z;
+        var ty = cy + netmapState.panY - cy * z;
+        stage.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ') scale(' + z.toFixed(3) + ')');
         if (lastZoom !== z) refreshLabels();
       }
 
@@ -9314,22 +9384,20 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
 
       function initNetworkMap() {
         if (!netmapSvg) return;
+        readViewSize();
         renderNetworkMap();
 
         if (netmapLayerBtns) {
           netmapLayerBtns.addEventListener('click', function (e) {
             var btn = e.target.closest('button[data-map-layer]');
             if (!btn) return;
-            netmapState.layer = btn.getAttribute('data-map-layer');
+            setHash('page=map');
+            setLayer(btn.getAttribute('data-map-layer'));
             netmapState.focusedLine = null;
             netmapState.selectedNodeId = null;
             find.value = '';
             backToList();
             frameMap(720, 442, 1);
-            setHash('page=map');
-            netmapLayerBtns.querySelectorAll('button').forEach(function (b) {
-              setPressed(b, b === btn);
-            });
             updateNetmapFocusUi();
           });
         }
@@ -9353,15 +9421,15 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           const [a,b]=[...points.values()];
           const r=netmapViewport.getBoundingClientRect();
           const u=Math.max(1440/r.width,1528/r.height);
-          return {x:((b?(a.x+b.x)/2:a.x)-r.left-r.width/2)*u,y:((b?(a.y+b.y)/2:a.y)-r.top-r.height/2)*u,d:b?Math.hypot(a.x-b.x,a.y-b.y):0};
+          return {u,x:((b?(a.x+b.x)/2:a.x)-r.left-r.width/2)*u,y:((b?(a.y+b.y)/2:a.y)-r.top-r.height/2)*u,d:b?Math.hypot(a.x-b.x,a.y-b.y):0};
         }
         function begin(){ start=Object.assign(measure(),{z:netmapState.zoom,px:netmapState.panX,py:netmapState.panY}); }
-        function changeZoom(z,x=0,y=0){
+        function changeZoom(z,x=0,y=0,live=false){
           z=Math.min(MAX_ZOOM,Math.max(.65,z));
           const k=z/netmapState.zoom;
           netmapState.panX=x+(netmapState.panX-x)*k;
           netmapState.panY=y+(netmapState.panY-y)*k;
-          netmapState.zoom=z;applyNetmapTransform();
+          netmapState.zoom=z;applyNetmapTransform(live);
         }
         netmapZoomIn.onclick=()=>changeZoom(netmapState.zoom*1.28);
         netmapZoomOut.onclick=()=>changeZoom(netmapState.zoom/1.28);
@@ -9375,26 +9443,38 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           if(!points.has(e.pointerId))return;
           points.set(e.pointerId,{x:e.clientX,y:e.clientY});
           const m=measure();
-          if(!netmapState.moved&&Math.hypot(m.x-start.x,m.y-start.y)<5)return;
+          // 按屏幕像素判断是否算拖动：手指点按时难免抖动，容差比鼠标大
+          if(!netmapState.moved&&Math.hypot(m.x-start.x,m.y-start.y)/m.u<(e.pointerType==='mouse'?4:10))return;
           netmapState.moved=true;
           netmapViewport.classList.add('is-dragging');
           const z=Math.min(MAX_ZOOM,Math.max(.65,start.z*(start.d?m.d/start.d:1)));
           netmapState.panX=m.x+(start.px-start.x)*z/start.z;
           netmapState.panY=m.y+(start.py-start.y)*z/start.z;
-          netmapState.zoom=z;applyNetmapTransform();
+          netmapState.zoom=z;applyNetmapTransform(true);
         });
         function finish(e){
           if(!points.delete(e.pointerId))return;
-          if(points.size)begin();else netmapViewport.classList.remove('is-dragging');
+          if(points.size)begin();else{netmapViewport.classList.remove('is-dragging');applyNetmapTransform();}
         }
         window.addEventListener('pointerup',finish);
         window.addEventListener('pointercancel',finish);
         window.addEventListener('blur',()=>{points.clear();netmapViewport.classList.remove('is-dragging')});
+        // 键盘：方向键平移（按住 Shift 走得更远），+ / − 缩放，0 恢复全图
+        netmapViewport.addEventListener('keydown',e=>{
+          if(e.ctrlKey||e.metaKey||e.altKey)return;
+          const step=(e.shiftKey?240:80)/unitPx(),move={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+          if(move){netmapState.panX+=move[0]*step;netmapState.panY+=move[1]*step;applyNetmapTransform()}
+          else if(e.key==='+'||e.key==='=')changeZoom(netmapState.zoom*1.28);
+          else if(e.key==='-'||e.key==='_')changeZoom(netmapState.zoom/1.28);
+          else if(e.key==='0')frameMap(720,442,1);
+          else return;
+          e.preventDefault();
+        });
         netmapViewport.addEventListener('wheel',e=>{
           if(document.body.classList.contains('poster-mode'))return;
           e.preventDefault();
           const r=netmapViewport.getBoundingClientRect(),u=Math.max(1440/r.width,1528/r.height);
-          changeZoom(netmapState.zoom*Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0018),(e.clientX-r.left-r.width/2)*u,(e.clientY-r.top-r.height/2)*u);
+          changeZoom(netmapState.zoom*Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0018),(e.clientX-r.left-r.width/2)*u,(e.clientY-r.top-r.height/2)*u,true);
         },{passive:false});
         netmapSvg.addEventListener('click', function (e) {
           if (netmapState.moved && e.detail) {
@@ -9407,7 +9487,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
             netmapState.selectedNodeId = nid;
             renderNetmapInspector(MAP_NODE_MAP[nid]);
             updateNetmapFocusUi();
-            openStationModal(MAP_NODE_MAP[nid]);
+            openStationModal(MAP_NODE_MAP[nid], nid);
             return;
           }
           var lineEl = e.target.closest('[data-map-line]');
@@ -9672,7 +9752,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         if (!STATION_NUMBER_INDEX) STATION_NUMBER_INDEX = collectStationNumbers();
         var colCount = 4 + ln.tiers.length;
 
-        var head = '<tr><th class="nt-col-no">编号</th><th class="nt-track-head"></th><th class="nt-col-name">车站</th>' +
+        var head = '<tr><th class="nt-col-no">编号</th><th class="nt-track-head"><span class="sr-only">线路示意</span></th><th class="nt-col-name">车站</th>' +
           ln.tiers.map(function (t) { return '<th class="nt-col-tier">' + renderTierPill(t) + '</th>'; }).join('') +
           '<th class="nt-col-xfer">同站其他编号</th></tr>';
 
@@ -9710,7 +9790,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           '<div class="numbering-head">' +
             renderBadge(l, 'sm') +
             '<div>' +
-              '<div class="numbering-title">' + escapeHtml(formatLineFullName(l)) + (ln.ring ? ' <span class="numbering-ring">环线</span>' : '') + ' <span class="numbering-count">' + stationCountText(ln.code) + '</span></div>' +
+              '<h3 class="numbering-title">' + escapeHtml(formatLineFullName(l)) + (ln.ring ? ' <span class="numbering-ring">环线</span>' : '') + ' <span class="numbering-count">' + stationCountText(ln.code) + '</span></h3>' +
               '<div class="numbering-note">' + escapeHtml(ln.note) + '</div>' +
             '</div>' +
           '</div>' +
@@ -9723,9 +9803,311 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         renderNumberingTable();
       }
 
+      // ==================== 地图站名排位 ====================
+      // 线路经过的 3 单位网格，供小站站名避让
+      const trackCells=new Set();
+      Object.values(ROUTE_TRACKS).forEach(ts=>ts.forEach(t=>{
+        for(let i=1;i<t.length;i++){
+          const [x,y]=t[i-1],[u,v]=t[i],k=Math.ceil(Math.hypot(u-x,v-y)/2)||1;
+          for(let j=0;j<=k;j++)trackCells.add(Math.floor((x+(u-x)*j/k)/3)*1e4+Math.floor((y+(v-y)*j/k)/3));
+        }
+      }));
+      function overTrack(x,y,w,h){
+        for(let i=Math.floor(x/3);i<=Math.floor((x+w)/3);i++)for(let j=Math.floor(y/3);j<=Math.floor((y+h)/3);j++)if(trackCells.has(i*1e4+j))return true;
+        return false;
+      }
+      // 小站站名：先找不压线、不碰其他站名的一侧；放大到足够近时才允许压在线路上
+      const showMinorText=(scale,focus)=>scale>=.88||!!focus&&scale>=.5;
+      function placeMinorLabels(scale,size,dot,focus,boxes){
+        const list=all('#netmapNodesLayer .is-minor').filter(g=>g.style.display!=='none').map(g=>({g,n:MAP_NODE_MAP[g.dataset.nodeId],t:g.lastElementChild}));
+        const show=showMinorText(scale,focus);
+        list.sort((a,b)=>(b.n.id===netmapState.selectedNodeId)-(a.n.id===netmapState.selectedNodeId));
+        for(const n of MAP_NODES)if(n.kind==='terminal')boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
+        for(const {n} of list)boxes.push([n.x-dot,n.y-dot,n.x+dot,n.y+dot,n]);
+        for(const {g,n,t} of list){
+          const picked=n.id===netmapState.selectedNodeId;
+          let spot=null;
+          if(picked||(show&&!g.classList.contains('is-dimmed'))){
+            const w=n.name.replace(/[0-9]/g,'').length*size+n.name.replace(/\D/g,'').length*size*.6,h=size*1.05,gap=dot+size*.32;
+            const side=[[gap,-h/2,'start'],[-gap-w,-h/2,'end']],over=[[-w/2,-gap-h,'middle'],[-w/2,gap,'middle']];
+            const slant=n.tx*n.ty>0?[[gap*.7,-gap*.5-h*.75,'start'],[-gap*.7-w,gap*.5-h*.25,'end']]:[[-gap*.7-w,-gap*.5-h*.75,'end'],[gap*.7,gap*.5-h*.25,'start']];
+            // 两条线在站旁相交时，四个角上往往还有空位
+            const m=Math.max(gap*.7,3.05),corners=[[m,-m-h,'start'],[-m-w,-m-h,'end'],[m,m,'start'],[-m-w,m,'end']];
+            const tries=(Math.abs(n.ty)>.92?side:Math.abs(n.tx)>.92?over:slant.concat(side)).concat(corners);
+            const free=([dx,dy])=>{const x=n.x+dx,y=n.y+dy;return !boxes.some(b=>b[4]!==n&&x<b[2]+.6&&x+w>b[0]-.6&&y<b[3]+.3&&y+h>b[1]-.3)};
+            spot=tries.find(p=>free(p)&&!overTrack(n.x+p[0],n.y+p[1],w,h));
+            if(!spot&&(focus||scale>=1.4))spot=tries.find(free);
+            if(!spot&&picked)spot=tries[0];
+            if(spot){
+              const [dx,dy,anchor]=spot;
+              t.setAttribute('x',(anchor==='start'?dx:anchor==='end'?dx+w:0).toFixed(2));
+              t.setAttribute('y',(dy+h*.82).toFixed(2));t.setAttribute('text-anchor',anchor);
+              boxes.push([n.x+dx,n.y+dy,n.x+dx+w,n.y+dy+h]);
+            }
+          }
+          t.style.visibility=spot?'visible':'hidden';
+        }
+      }
+      // 全图比例下站名相对变大，按重要程度依次挑位置：先避开圆点、标志和已放好的站名，再尽量少压线
+      const LABELS='.netmap-label,.netmap-label-hub,.netmap-end-name',NOTES='.netmap-annotations text,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-osi';
+      // 站名宽高与字号成正比：第一次用到时统一量好，之后按字号换算，缩放时不再逐个测量
+      const textMetrics=new Map();
+      function measureTexts(list){
+        for(const t of list){
+          if(textMetrics.has(t))continue;
+          const b=t.getBBox(),size=parseFloat(getComputedStyle(t).fontSize);
+          if(b.width&&size)textMetrics.set(t,{w:b.width/size,h:b.height/size,up:(b.y-t.getAttribute('y'))/size});
+        }
+      }
+      // 站名在给定字号下的外框，坐标相对所在分组
+      function textBox(t,size){
+        const m=textMetrics.get(t);
+        if(!m)return null;
+        const w=m.w*size,x=+t.getAttribute('x'),a=t.getAttribute('text-anchor');
+        return {x:a==='end'?x-w:a==='middle'?x-w/2:x,y:t.getAttribute('y')-0+m.up*size,width:w,height:m.h*size};
+      }
+      // 地图节点和线路端标在绘制后不再增减，只取一次
+      let labelItems=null,noteItems=null;
+      function collectLabelItems(root){
+        const spot=g=>{const m=g.transform.baseVal.getItem(0).matrix;return {e:m.e,f:m.f}};
+        labelItems=all('.netmap-node:not(.is-minor),.netmap-end-badge',root).map(g=>({g,a:spot(g),t:g.querySelector(LABELS),n:MAP_NODE_MAP[g.dataset.nodeId]}));
+        noteItems=all(NOTES,root).map(t=>{const g=t.closest('.netmap-node');return {t,g,a:g?spot(g):{e:0,f:0}}});
+      }
+      let labelsMoved=false;
+      function restoreLabels(){
+        if(!labelsMoved)return;
+        labelsMoved=false;
+        for(const t of all('[data-home]',netmapSvg)){
+          const [x,y,a]=t.dataset.home.split('|');
+          t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',a);
+        }
+      }
+      function trackShare(x,y,w,h){
+        let on=0,sum=0;
+        for(let i=Math.floor(x/3);i<=Math.floor((x+w)/3);i++)for(let j=Math.floor(y/3);j<=Math.floor((y+h)/3);j++){sum++;if(trackCells.has(i*1e4+j))on++}
+        return on/sum;
+      }
+      function nodeExtent(n){
+        const marks=n?.hubMarks?Object.values(n.hubMarks):n?.kind==='junction'?[{x:0,y:0,w:14,h:14}]:n?[{x:0,y:0,w:n.kind==='hub'?21:9,h:n.kind==='hub'?21:9}]:[{x:0,y:0,w:23,h:23}];
+        if(n?.sharedPair)marks.push(n.sharedPair==='h'?{x:0,y:0,w:19,h:9}:{x:0,y:0,w:9,h:19});
+        if(n?.railMark)marks.push({x:n.railMark.x,y:n.railMark.y,w:15,h:15});
+        return [Math.min(...marks.map(m=>m.x-m.w/2)),Math.min(...marks.map(m=>m.y-m.h/2)),Math.max(...marks.map(m=>m.x+m.w/2)),Math.max(...marks.map(m=>m.y+m.h/2))];
+      }
+      function arrangeLabels(labels,scale,sizeOf){
+        labelsMoved=true;
+        const boxes=[];
+        for(const {g,a,n} of labels.nodes){const e=nodeExtent(n);boxes.push([a.e+e[0],a.f+e[1],a.e+e[2],a.f+e[3],g])}
+        for(const n of MAP_NODES)if(n.kind==='terminal')boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
+        const nodes=boxes.slice(),near=4.5,placed=new Set();
+        for(const item of labels){
+          const {g,t,a,priority,n}=item;
+          t.dataset.home??=[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('text-anchor')].join('|');
+          const [hx,hy,ha]=t.dataset.home.split('|');
+          t.setAttribute('x',hx);t.setAttribute('y',hy);t.setAttribute('text-anchor',ha);
+          const b=textBox(t,sizeOf(item));
+          if(!b)continue;
+          const w=b.width,cut=b.height*.13,h=b.height-cut*2,base=hy-b.y-cut,e=nodeExtent(n),gap=1.2/scale;
+          // 先试原位和几个单位的微调，都不行才换到站点的另一侧
+          const spots=[[0,0],[0,-3],[0,3],[3,0],[-3,0],[0,-5],[0,5]].map(([u,v])=>[b.x+u,b.y+cut+v]),nudges=spots.length;
+          for(const k of priority>=20?[1,3,6]:[1,2.5]){
+            const q=gap*k,L=e[0]-q-w,R=e[2]+q,U=e[1]-q-h,D=e[3]+q;
+            spots.push([R,-h/2],[L,-h/2],[-w/2,U],[-w/2,D],[R-2,U+2],[L+2,U+2],[R-2,D-2],[L+2,D-2]);
+            if(n?.hubMarks)spots.push([R,e[1]],[L,e[1]],[R,e[3]-h],[L,e[3]-h]);
+          }
+          // 只和够得着的框比较
+          const xs=spots.map(s=>s[0]),ys=spots.map(s=>s[1]),reach=near+1;
+          const x0=a.e+Math.min(...xs)-reach,y0=a.f+Math.min(...ys)-reach,x1=a.e+Math.max(...xs)+w+reach,y1=a.f+Math.max(...ys)+h+reach;
+          const within=b=>x0<b[2]&&y0<b[3]&&x1>b[0]&&y1>b[1];
+          const close=boxes.filter(within),closeNodes=nodes.filter(within);
+          let best=null;
+          spots.forEach(([dx,dy],i)=>{
+            const x=a.e+dx,y=a.f+dy;
+            let hits=0;
+            for(const [l,u,r,d,p,text] of close){const m=p===g&&!i&&n?-.8:.6,mx=text?1.8:m;if(x<r+mx&&y<d+m&&x+w>l-mx&&y+h>u-m)hits++}
+            // 挪动后的站名不能靠近别的站，免得认错
+            if(i>=nudges&&!hits&&priority<20)for(const [l,u,r,d,p] of closeNodes)if(p!==g&&x<r+near&&y<d+near&&x+w>l-near&&y+h>u-near)hits+=.5;
+            if(best&&hits*10>=best.cost)return;
+            const share=trackShare(x,y,w,h);
+            if(i>=nudges&&priority<20&&share>.16)hits+=.5;
+            const cost=hits*10+share*3+(i>=nudges?.45+i*.012:i*.03);
+            if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y};
+          });
+          const hide=priority<20&&(best.hits||placed.has(t.textContent)||(n?.compact)||(scale<.42&&priority<8&&!netmapState.focusedLine));
+          t.style.visibility=hide?'hidden':'visible';
+          if(best.i){t.setAttribute('text-anchor','start');t.setAttribute('x',best.dx.toFixed(2));t.setAttribute('y',(best.dy+base).toFixed(2))}
+          if(!hide){placed.add(t.textContent);boxes.push([best.x,best.y,best.x+w,best.y+h,g,true])}
+        }
+        return boxes;
+      }
+      let settleId=0,lastZoom=0,refreshId=0,settled=false;
+      // 画布尺寸只在变化时读取，免得每次缩放都强制排版；地图所在页面隐藏时为 0
+      const viewSize={w:0,h:0};
+      function readViewSize(){
+        const {clientWidth:w,clientHeight:h}=netmapViewport;
+        if(w===viewSize.w&&h===viewSize.h)return false;
+        viewSize.w=w;viewSize.h=h;
+        return true;
+      }
+      const unitPx=()=>Math.min(viewSize.w/1440,viewSize.h/1528);
+      function refreshLabels(){
+        // 首次在绘制地图后立即排好：字号先定下来，浏览器只需排版一遍
+        if(!settled)layoutLabels();
+        else if(!refreshId)refreshId=requestAnimationFrame(()=>{refreshId=0;layoutLabels()});
+      }
+      let lastLayout='';
+      function layoutLabels(){
+        const root=el('netmapStage');
+        if(!viewSize.w||!root)return;
+        const z=lastZoom=netmapState.zoom,scale=z*unitPx();
+        const focus=netmapState.focusedLine,key=[scale,focus,netmapState.layer,netmapState.selectedNodeId].join();
+        if(key===lastLayout)return;
+        lastLayout=key;
+        netmapSvg.classList.toggle('simpleMap',scale<.88 || !!focus || netmapState.layer!=='ALL');
+        if(!labelItems)collectLabelItems(root);
+        let boxes=[],labels=[];labels.nodes=[];
+        if(scale>=.88)restoreLabels();
+        // 放大后标签按屏幕像素保持大小，腾出的空间留给小站站名
+        const font=Math.max(5,Math.min(focus?40:scale>.4?21:25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
+        netmapSvg.style.setProperty('--label',font+'px');
+        const hubFont=Math.max(6,Math.min(focus?46:34,Math.max(12.6,Math.min(12*scale,17))/scale));
+        netmapSvg.style.setProperty('--hubsize',hubFont+'px');
+        const sizeOf=({t,n})=>t.classList.contains('netmap-label-hub')?hubFont:n?.compact?font*.76:font;
+        const small=(scale<1?10.5:11.5)/scale,dot=Math.min(2.5,Math.max(1.6,4.2/scale));
+        netmapSvg.style.setProperty('--minor',small+'px');
+        netmapSvg.style.setProperty('--minordot',dot+'px');
+        const note=Math.min(8.6,13/scale);
+        netmapSvg.style.setProperty('--note',note+'px');
+        netmapSvg.classList.toggle('hideMinor',scale<.4&&!focus);
+        netmapSvg.classList.toggle('hideMinorText',!showMinorText(scale,focus));
+        measureTexts(labelItems.map(x=>x.t).filter(Boolean));
+        for(const {g,a,t,n} of labelItems){
+          if(g.style.display==='none')continue;
+          const selected=n&&netmapState.selectedNodeId===n.id;
+          if(g.classList.contains('is-dimmed')){if(t)t.style.visibility='hidden';continue}
+          labels.nodes.push({g,a,n});
+          const r=n?(n.kind==='hub'?11:n.outTransfer?10:5):11;
+          boxes.push([a.e-r,a.f-r,a.e+r,a.f+r,g]);
+          if(n?.railMark)boxes.push([a.e+n.railMark.x-8,a.f+n.railMark.y-8,a.e+n.railMark.x+8,a.f+n.railMark.y+8,g]);
+          if(!t)continue;
+          const priority=selected?100:!n?4:n.kind==='hub'?20:n.kind==='junction'?10:n.kind==='intermediate'?5:codes(n).length>=3?8:n.name==='天府广场'||n.name==='春熙路'?9:2;
+          labels.push({g,t,a,priority,n});
+        }
+        labels.sort((a,b)=>b.priority-a.priority);
+        for(const item of labels){
+          const {g,t,a,priority,n}=item,b=textBox(t,sizeOf(item));
+          if(!b)continue;
+          const x=b.x+a.e,y=b.y+a.f,w=b.width,h=b.height;
+          const hit=boxes.some(([l,u,r,d,p])=>g!==p && x<r+2&&y<d+1&&x+w>l-2&&y+h>u-1);
+          const hide=priority<20&& (hit || (n?.compact&&scale<.88) || (scale<.42&&priority<8&&!focus));
+          t.style.visibility=hide?'hidden':'visible';
+          if(!hide)boxes.push([x,y,x+w,y+h,g]);
+        }
+        const taken=boxes.map(b=>b.slice(0,4));
+        for(const n of MAP_NODES)if(n.hubMarks)for(const m of Object.values(n.hubMarks))taken.push([n.x+m.x-m.w/2-1,n.y+m.y-m.h/2-1,n.x+m.x+m.w/2+1,n.y+m.y+m.h/2+1]);
+        if(scale>=.88&&!netmapSvg.classList.contains('simpleMap')){
+          measureTexts(noteItems.map(x=>x.t));
+          for(const {t,g,a} of noteItems){
+            const b=g?.style.display==='none'?null:textBox(t,note);
+            if(b)taken.push([b.x+a.e,b.y+a.f,b.x+a.e+b.width,b.y+a.f+b.height]);
+          }
+        }
+        // 连续缩放时小站名先随图缩放，停下后再重新排位
+        clearTimeout(settleId);
+        const settle=()=>placeMinorLabels(scale,small,dot,focus,scale<.88?arrangeLabels(labels,scale,sizeOf).map(b=>b.slice(0,4)):taken);
+        // 首次显示直接排好，免得站名先挤在一起再散开
+        if(settled)settleId=setTimeout(settle,90);else{settled=true;settle()}
+      }
+      // ==================== 地址栏与浏览器历史 ====================
+      // 每个画面对应一个地址：#page= / #hub= / #corridor= / #stops= / #map= / #focus=，可直接分享。
+      // 换页面、或从全图选中线路与车站时新增一条历史，后退键回到上一个画面；同类画面之间切换只替换地址。
+      // 弹窗也占一条历史，后退键先关弹窗。历史状态记下离开时的地图取景、图层和滚动位置，返回时还原。
+      // 初始化及解析地址时加锁，避免覆盖传入的定位参数。
+      let hashLock=true,entry={i:0},shownHash=location.hash,leavingDialog=false,returning=null;
+      const hashGroup=h=>/^(map|focus)=/.test(h)?'pick':/^hub=/.test(h)?'page=pids':/^stops=/.test(h)?'page=stops':/^corridor=/.test(h)?'page=corridors':h;
+      const pageHash=()=>page==='pids'?'hub='+state.activeHubId:page==='stops'?'stops='+numberingState.line:'page='+page;
+      function writeEntry(method,next,h){
+        try{
+          history[method](next,'',h===undefined?undefined:'#'+h);
+          entry=next;shownHash=location.hash;
+        }catch(e){}
+      }
+      function currentView(){
+        const {zoom,panX,panY,layer}=netmapState;
+        return {map:[zoom,panX,panY,layer],y:window.scrollY};
+      }
+      // 把当前取景和滚动位置存进这条历史
+      function keepView(){
+        writeEntry('replaceState',Object.assign({},entry,currentView()));
+      }
+      function setHash(h){
+        if(hashLock)return;
+        if(entry.dialog)writeEntry('replaceState',{i:entry.i},h); // 从弹窗里跳走，弹窗那条历史改作新画面
+        else if(shownHash==='#'+h)return;
+        else if([hashGroup(h),h==='page=map'&&'pick'].includes(hashGroup(shownHash.slice(1)||'page=map')))writeEntry('replaceState',{i:entry.i},h);
+        else{keepView();writeEntry('pushState',{i:entry.i+1},h);}
+      }
+      function enterDialog(dialog){
+        if(hashLock)return;
+        if(entry.dialog)writeEntry('replaceState',{i:entry.i,dialog});
+        else{keepView();writeEntry('pushState',{i:entry.i+1,dialog});}
+      }
+      function hideDialogs(){
+        const open=!!document.querySelector('.modal-backdrop.open');
+        closeLineModal();closeStationModal();
+        return open;
+      }
+      // 用户主动关闭弹窗：同时退掉弹窗占用的那条历史
+      function dismissDialog(){
+        if(!hideDialogs())return;
+        if(entry.dialog){leavingDialog=true;history.back();}
+        else if(/^#line=/.test(shownHash))setHash(pageHash());
+      }
+      function restoreView(saved){
+        if(!saved?.map)return;
+        const [z,x,y,layer]=saved.map;
+        if(netmapState.layer!==layer){setLayer(layer);updateNetmapFocusUi();if(!netmapState.focusedLine)renderList();}
+        Object.assign(netmapState,{zoom:z,panX:x,panY:y});applyNetmapTransform();
+        window.scrollTo(0,saved.y||0);
+      }
+      function initHistory(){
+        try{history.scrollRestoration='manual'}catch(e){}
+        writeEntry('replaceState',{i:history.state?.i||0});
+        // 刷新页面时保留取景和滚动位置；卸载阶段不能改写历史，改用会话存储
+        const reloaded=performance.getEntriesByType?.('navigation')[0]?.type==='reload';
+        try{
+          const saved=JSON.parse(sessionStorage.getItem(STORAGE_KEYS.view));
+          if(reloaded&&saved?.hash===shownHash)restoreView(saved);
+        }catch(e){}
+        window.addEventListener('pagehide',()=>{
+          try{sessionStorage.setItem(STORAGE_KEYS.view,JSON.stringify(Object.assign({hash:shownHash},currentView())))}catch(e){}
+        });
+        window.addEventListener('popstate',e=>{
+          if(!e.state)return; // 手动改地址，由 hashchange 处理
+          const same=(location.hash||'#page=map')===(shownHash||'#page=map'),back=(e.state.i||0)<entry.i,closed=hideDialogs()||leavingDialog;
+          leavingDialog=false;entry=e.state;shownHash=location.hash;
+          if(same){
+            if(entry.dialog)reopenDialog(entry.dialog);
+            else if(back&&!closed)history.back(); // 跳过地址相同的重复记录
+          }else returning=entry;
+        });
+        window.addEventListener('hashchange',()=>{
+          if(!history.state)writeEntry('replaceState',{i:entry.i+1});
+          const saved=returning;returning=null;
+          applyUrlHash();
+          restoreView(saved);
+          if(saved?.dialog)reopenDialog(saved.dialog);
+        });
+      }
+      function reopenDialog({line,station}){
+        hashLock=true;
+        if(line)openLineModal(line);
+        else{const st=resolveStationByKey(station);if(st)openStationModal(st);}
+        hashLock=false;
+      }
+
       // 线网浏览、站点索引与跨页定位
       const el=id=>document.getElementById(id), all=(s,r=document)=>[...r.querySelectorAll(s)];
-      let page='map',tab='line',lastZoom=0,refreshId=0;
+      let page='map',tab='line';
       const find=el('find'),items=el('items'),drawer=el('drawer'),pin=el('pin');
       const codes=n=>[...new Set((n.lines||[]).concat(n.extraLines||[]))];
       const hasStops=c=>STATION_NUMBERING.some(l=>l.code===c);
@@ -9740,38 +10122,30 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       // 站号须写出线路代号之后的数字才算匹配，只输入代号或数字时以线路为主
       const matchesNode=(n,q)=>/^[mesc]\d*$/.test(q)?false:/^\d+$/.test(q)?n.name.includes(q):nodeTerms(n).some(t=>t.includes(q))||getStationNumbersFor(n).some(x=>q.length>x.code.length&&clean(formatStationNumber(x.code,x.num)).startsWith(q));
       const svgArrow='<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg>';
-      // 地址栏定位：页面切换时同步 #page= / #hub= / #corridor= / #stops= / #map= / #focus=，便于直接分享链接。
-      // 初始化及解析地址时加锁，避免覆盖传入的定位参数。
-      let hashLock=true;
-      function setHash(h){
-        if(hashLock)return;
-        try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){}
-      }
-      function go(next){
+      function go(next,h=next==='pids'?'hub='+state.activeHubId:'page='+next){
+        setHash(h);
         if(next!=='map'&&document.body.classList.contains('wide'))toggleWide();
         if(document.body.classList.contains('poster-mode'))exitPosterBtn.click();
         page=next;document.body.dataset.view=next;
-        all('[data-page]').forEach(x=>x.classList.toggle('off',x.dataset.page!==page));
+        document.title=(next==='map'?'':document.querySelector(`#nav [data-go="${next}"]`).textContent+' · ')+'成都都市圈轨道交通'+(next==='map'?' · 交互线网图':'');
         all('#nav button').forEach(x=>{x.classList.toggle('on',x.dataset.go===next);if(x.dataset.go===next)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
         window.scrollTo(0,0);if(page==='map')refreshLabels();
         if(page==='pids'){renderPidsBoard(true);revealHub();}
-        setHash(page==='pids'?'hub='+state.activeHubId:'page='+page);
       }
       function openCorridor(i){
         const card=all('.corridor-card')[i];
         if(!card)return;
-        go('corridors');card.scrollIntoView({block:'start'});
-        setHash('corridor='+(i+1));
+        go('corridors','corridor='+(i+1));card.scrollIntoView({block:'start'});
       }
       function openStops(code,num){
         if(!STATION_NUMBERING.some(l=>l.code===code))return;
-        go('stops');numberingState.line=code;renderStationNumbering();
+        go('stops','stops='+code);numberingState.line=code;renderStationNumbering();
         let found=null;
         if(num){
           const cell=all('#numberingBody .nt-col-no .stn-num-no').find(x=>Number(x.textContent)===Number(num));
           if(cell){found=cell.closest('tr');found.classList.add('found');found.scrollIntoView({block:'center'});}
         }
-        setHash('stops='+(found?formatStationNumber(code,Number(num)):code));
+        if(found)setHash('stops='+formatStationNumber(code,Number(num)));
       }
       function revealHub(){
         const active=hubTabs.querySelector('.active');
@@ -9793,8 +10167,8 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         Object.assign(netmapState,{zoom:z,panX:(720-x)*z,panY:(442-y)*z});
         applyNetmapTransform();
       }
-      function allLayers(){
-        netmapState.layer='ALL';all('[data-map-layer]').forEach(b=>setPressed(b,b.dataset.mapLayer==='ALL'));updateCounts();
+      function setLayer(layer){
+        netmapState.layer=layer;all('[data-map-layer]').forEach(b=>setPressed(b,b.dataset.mapLayer===layer));updateCounts();
       }
       // 索引标签上的数量跟随当前图层
       function updateCounts(){
@@ -9806,9 +10180,9 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         pin.innerHTML='';el('indexTabs').hidden=false;renderList();expand(false);
       }
       function resetAll(){
-        netmapState.focusedLine=null;netmapState.selectedNodeId=null;
-        allLayers();find.value='';backToList();frameMap(720,442,1);updateNetmapFocusUi();
         if(page==='map')setHash('page=map');
+        netmapState.focusedLine=null;netmapState.selectedNodeId=null;
+        setLayer('ALL');find.value='';backToList();frameMap(720,442,1);updateNetmapFocusUi();
       }
       function lineRow(l){
         return '<button class="railRow" data-select="'+l.code+'">'+renderBadge(l,'sm')+'<span>'+escapeHtml(formatLineFullName(l))+'<small>'+compact(l)+'</small></span>'+svgArrow+'</button>';
@@ -9888,18 +10262,17 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
       }
       function selectLine(c){
         if(!LINE_MAP[c])return;
-        go('map');allLayers();pin.innerHTML='';expand(false);find.blur();find.value='';
+        go('map','focus='+c);setLayer('ALL');pin.innerHTML='';expand(false);find.blur();find.value='';
         netmapState.selectedNodeId=null;netmapState.focusedLine=c;updateNetmapFocusUi();
         const l=LINE_MAP[c],ns=MAP_NODES.filter(n=>codes(n).includes(c));
         fitLine(c,ns);
         el('indexTabs').hidden=true;
-        items.innerHTML='<div class="detail"><button class="blueText" data-reset>‹ 返回索引</button><h3>'+renderBadge(l,'sm')+escapeHtml(formatLineFullName(l))+'</h3><p>'+l.route+'</p><div class="quick">'+quickLinks(c,true)+'</div></div>'+group('沿线站点 · 按站序',ns.length,stopRows(l,ns));
+        items.innerHTML='<div class="detail"><button class="blueText" data-reset>‹ 返回索引</button><h2>'+renderBadge(l,'sm')+escapeHtml(formatLineFullName(l))+'</h2><p>'+l.route+'</p><div class="quick">'+quickLinks(c,true)+'</div></div>'+group('沿线站点 · 按站序',ns.length,stopRows(l,ns));
         items.scrollTop=0;
-        setHash('focus='+c);
       }
       function locate(n){
         if(!n)return;
-        go('map');allLayers();netmapState.focusedLine=null;netmapState.selectedNodeId=n.id;
+        go('map','map='+n.id);setLayer('ALL');netmapState.focusedLine=null;netmapState.selectedNodeId=n.id;
         expand(false);find.blur();updateNetmapFocusUi();
         const rect=netmapViewport.getBoundingClientRect();
         const unit=Math.max(1440/rect.width,1528/rect.height);
@@ -9907,167 +10280,6 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         frameMap(n.x,n.y,n.kind==='minor'?unit*2:Math.min(5,maxZoom,Math.max(1.85,unit*1.65)));
         pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-reset aria-label="取消定位">×</button>';
         if(el('indexTabs').hidden)renderList();
-        setHash('map='+n.id);
-      }
-      // 线路经过的 3 单位网格，供小站站名避让
-      const trackCells=new Set();
-      Object.values(ROUTE_TRACKS).forEach(ts=>ts.forEach(t=>{
-        for(let i=1;i<t.length;i++){
-          const [x,y]=t[i-1],[u,v]=t[i],k=Math.ceil(Math.hypot(u-x,v-y)/2)||1;
-          for(let j=0;j<=k;j++)trackCells.add(Math.floor((x+(u-x)*j/k)/3)*1e4+Math.floor((y+(v-y)*j/k)/3));
-        }
-      }));
-      function overTrack(x,y,w,h){
-        for(let i=Math.floor(x/3);i<=Math.floor((x+w)/3);i++)for(let j=Math.floor(y/3);j<=Math.floor((y+h)/3);j++)if(trackCells.has(i*1e4+j))return true;
-        return false;
-      }
-      // 小站站名：先找不压线、不碰其他站名的一侧；放大到足够近时才允许压在线路上
-      function placeMinorLabels(scale,size,dot,focus,boxes){
-        const list=all('#netmapNodesLayer .is-minor').filter(g=>g.style.display!=='none').map(g=>({g,n:MAP_NODE_MAP[g.dataset.nodeId],t:g.lastElementChild}));
-        const show=scale>=.88||(focus&&scale>=.5);
-        list.sort((a,b)=>(b.n.id===netmapState.selectedNodeId)-(a.n.id===netmapState.selectedNodeId));
-        for(const n of MAP_NODES)if(n.kind==='terminal')boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
-        for(const {n} of list)boxes.push([n.x-dot,n.y-dot,n.x+dot,n.y+dot,n]);
-        for(const {g,n,t} of list){
-          const picked=n.id===netmapState.selectedNodeId;
-          let spot=null;
-          if(picked||(show&&!g.classList.contains('is-dimmed'))){
-            const w=n.name.replace(/[0-9]/g,'').length*size+n.name.replace(/\D/g,'').length*size*.6,h=size*1.05,gap=dot+size*.32;
-            const side=[[gap,-h/2,'start'],[-gap-w,-h/2,'end']],over=[[-w/2,-gap-h,'middle'],[-w/2,gap,'middle']];
-            const slant=n.tx*n.ty>0?[[gap*.7,-gap*.5-h*.75,'start'],[-gap*.7-w,gap*.5-h*.25,'end']]:[[-gap*.7-w,-gap*.5-h*.75,'end'],[gap*.7,gap*.5-h*.25,'start']];
-            // 两条线在站旁相交时，四个角上往往还有空位
-            const m=Math.max(gap*.7,3.05),corners=[[m,-m-h,'start'],[-m-w,-m-h,'end'],[m,m,'start'],[-m-w,m,'end']];
-            const tries=(Math.abs(n.ty)>.92?side:Math.abs(n.tx)>.92?over:slant.concat(side)).concat(corners);
-            const free=([dx,dy])=>{const x=n.x+dx,y=n.y+dy;return !boxes.some(b=>b[4]!==n&&x<b[2]+.6&&x+w>b[0]-.6&&y<b[3]+.3&&y+h>b[1]-.3)};
-            spot=tries.find(p=>free(p)&&!overTrack(n.x+p[0],n.y+p[1],w,h));
-            if(!spot&&(focus||scale>=1.4))spot=tries.find(free);
-            if(!spot&&picked)spot=tries[0];
-            if(spot){
-              const [dx,dy,anchor]=spot;
-              t.setAttribute('x',(anchor==='start'?dx:anchor==='end'?dx+w:0).toFixed(2));
-              t.setAttribute('y',(dy+h*.82).toFixed(2));t.setAttribute('text-anchor',anchor);
-              boxes.push([n.x+dx,n.y+dy,n.x+dx+w,n.y+dy+h]);
-            }
-          }
-          t.style.visibility=spot?'visible':'hidden';
-        }
-      }
-      // 全图比例下站名相对变大，按重要程度依次挑位置：先避开圆点、标志和已放好的站名，再尽量少压线
-      const LABELS='.netmap-label,.netmap-label-hub,.netmap-end-name';
-      let labelsMoved=false;
-      function restoreLabels(){
-        if(!labelsMoved)return;
-        labelsMoved=false;
-        for(const t of all('[data-home]',netmapSvg)){
-          const [x,y,a]=t.dataset.home.split('|');
-          t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',a);
-        }
-      }
-      function trackShare(x,y,w,h){
-        let on=0,sum=0;
-        for(let i=Math.floor(x/3);i<=Math.floor((x+w)/3);i++)for(let j=Math.floor(y/3);j<=Math.floor((y+h)/3);j++){sum++;if(trackCells.has(i*1e4+j))on++}
-        return on/sum;
-      }
-      function nodeExtent(n){
-        const marks=n?.hubMarks?Object.values(n.hubMarks):n?.kind==='junction'?[{x:0,y:0,w:14,h:14}]:n?[{x:0,y:0,w:n.kind==='hub'?21:9,h:n.kind==='hub'?21:9}]:[{x:0,y:0,w:23,h:23}];
-        if(n?.sharedPair)marks.push(n.sharedPair==='h'?{x:0,y:0,w:19,h:9}:{x:0,y:0,w:9,h:19});
-        if(n?.railMark)marks.push({x:n.railMark.x,y:n.railMark.y,w:15,h:15});
-        return [Math.min(...marks.map(m=>m.x-m.w/2)),Math.min(...marks.map(m=>m.y-m.h/2)),Math.max(...marks.map(m=>m.x+m.w/2)),Math.max(...marks.map(m=>m.y+m.h/2))];
-      }
-      function arrangeLabels(labels,scale){
-        labelsMoved=true;
-        const boxes=[];
-        for(const {g,a,n} of labels.nodes){const e=nodeExtent(n);boxes.push([a.e+e[0],a.f+e[1],a.e+e[2],a.f+e[3],g])}
-        for(const n of MAP_NODES)if(n.kind==='terminal')boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
-        const nodes=boxes.slice(),near=4.5,placed=new Set();
-        for(const {g,t,a,priority,n} of labels){
-          t.dataset.home??=[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('text-anchor')].join('|');
-          const [hx,hy,ha]=t.dataset.home.split('|');
-          t.setAttribute('x',hx);t.setAttribute('y',hy);t.setAttribute('text-anchor',ha);
-          const b=t.getBBox(),w=b.width,cut=b.height*.13,h=b.height-cut*2,base=hy-b.y-cut,e=nodeExtent(n),gap=1.2/scale;
-          // 先试原位和几个单位的微调，都不行才换到站点的另一侧
-          const spots=[[0,0],[0,-3],[0,3],[3,0],[-3,0],[0,-5],[0,5]].map(([u,v])=>[b.x+u,b.y+cut+v]),nudges=spots.length;
-          for(const k of priority>=20?[1,3,6]:[1,2.5]){
-            const q=gap*k,L=e[0]-q-w,R=e[2]+q,U=e[1]-q-h,D=e[3]+q;
-            spots.push([R,-h/2],[L,-h/2],[-w/2,U],[-w/2,D],[R-2,U+2],[L+2,U+2],[R-2,D-2],[L+2,D-2]);
-            if(n?.hubMarks)spots.push([R,e[1]],[L,e[1]],[R,e[3]-h],[L,e[3]-h]);
-          }
-          let best=null;
-          spots.forEach(([dx,dy],i)=>{
-            const x=a.e+dx,y=a.f+dy;
-            let hits=0;
-            for(const [l,u,r,d,p,text] of boxes){const m=p===g&&!i&&n?-.8:.6,mx=text?1.8:m;if(x<r+mx&&y<d+m&&x+w>l-mx&&y+h>u-m)hits++}
-            // 挪动后的站名不能靠近别的站，免得认错
-            if(i>=nudges&&!hits&&priority<20)for(const [l,u,r,d,p] of nodes)if(p!==g&&x<r+near&&y<d+near&&x+w>l-near&&y+h>u-near)hits+=.5;
-            const share=trackShare(x,y,w,h);
-            if(i>=nudges&&priority<20&&share>.16)hits+=.5;
-            const cost=hits*10+share*3+(i>=nudges?.45+i*.012:i*.03);
-            if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y};
-          });
-          const hide=priority<20&&(best.hits||placed.has(t.textContent)||(n?.compact)||(scale<.42&&priority<8&&!netmapState.focusedLine));
-          t.style.visibility=hide?'hidden':'visible';
-          if(best.i){t.setAttribute('text-anchor','start');t.setAttribute('x',best.dx.toFixed(2));t.setAttribute('y',(best.dy+base).toFixed(2))}
-          if(!hide){placed.add(t.textContent);boxes.push([best.x,best.y,best.x+w,best.y+h,g,true])}
-        }
-        return boxes;
-      }
-      let settleId=0;
-      function refreshLabels(){
-        if(refreshId)return;
-        refreshId=requestAnimationFrame(()=>{
-          refreshId=0;
-          if(!netmapSvg.clientWidth)return;
-          const z=lastZoom=netmapState.zoom;
-          const scale=z*Math.min(netmapSvg.clientWidth/1440,netmapSvg.clientHeight/1528);
-          const focus=netmapState.focusedLine;
-          netmapSvg.classList.toggle('smallMap',scale<.46);
-          netmapSvg.classList.toggle('simpleMap',scale<.88 || !!focus || netmapState.layer!=='ALL');
-          const root=el('netmapStage');if(!root)return;
-          let boxes=[],labels=[];labels.nodes=[];
-          if(scale>=.88)restoreLabels();
-          // 放大后标签按屏幕像素保持大小，腾出的空间留给小站站名
-          const font=Math.max(5,Math.min(focus?40:scale>.4?21:25,Math.max(10.6,Math.min(10.5*scale,14))/scale));
-          netmapSvg.style.setProperty('--label',font+'px');
-          netmapSvg.style.setProperty('--hubsize',Math.max(6,Math.min(focus?46:34,Math.max(12.6,Math.min(12*scale,17))/scale))+'px');
-          const small=(scale<1?10.5:11.5)/scale,dot=Math.min(2.5,Math.max(1.6,4.2/scale));
-          netmapSvg.style.setProperty('--minor',small+'px');
-          netmapSvg.style.setProperty('--minordot',dot+'px');
-          netmapSvg.style.setProperty('--note',Math.min(8.6,13/scale)+'px');
-          netmapSvg.classList.toggle('hideMinor',scale<.4&&!focus);
-          for(const g of all('.netmap-node:not(.is-minor),.netmap-end-badge',root)){
-            if(g.style.display==='none')continue;
-            const n=MAP_NODE_MAP[g.dataset.nodeId];
-            const a=g.transform.baseVal.getItem(0).matrix;
-            const t=g.querySelector(LABELS);
-            const selected=n&&netmapState.selectedNodeId===n.id;
-            if(g.classList.contains('is-dimmed')){if(t)t.style.visibility='hidden';continue}
-            labels.nodes.push({g,a,n});
-            const r=n?(n.kind==='hub'?11:n.outTransfer?10:5):11;
-            boxes.push([a.e-r,a.f-r,a.e+r,a.f+r,g]);
-            if(n?.railMark)boxes.push([a.e+n.railMark.x-8,a.f+n.railMark.y-8,a.e+n.railMark.x+8,a.f+n.railMark.y+8,g]);
-            if(!t)continue;
-            const priority=selected?100:!n?4:n.kind==='hub'?20:n.kind==='junction'?10:n.kind==='intermediate'?5:codes(n).length>=3?8:n.name==='天府广场'||n.name==='春熙路'?9:2;
-            labels.push({g,t,a,priority,n});
-          }
-          labels.sort((a,b)=>b.priority-a.priority);
-          for(const {g,t,a,priority,n} of labels){
-            const b=t.getBBox(),x=b.x+a.e,y=b.y+a.f,w=b.width,h=b.height;
-            const hit=boxes.some(([l,u,r,d,p])=>g!==p && x<r+2&&y<d+1&&x+w>l-2&&y+h>u-1);
-            const hide=priority<20&& (hit || (n?.compact&&scale<.88) || (scale<.42&&priority<8&&!focus));
-            t.style.visibility=hide?'hidden':'visible';
-            if(!hide)boxes.push([x,y,x+w,y+h,g]);
-          }
-          const taken=boxes.map(b=>b.slice(0,4));
-          for(const n of MAP_NODES)if(n.hubMarks)for(const m of Object.values(n.hubMarks))taken.push([n.x+m.x-m.w/2-1,n.y+m.y-m.h/2-1,n.x+m.x+m.w/2+1,n.y+m.y+m.h/2+1]);
-          if(scale>=.88&&!netmapSvg.classList.contains('simpleMap'))for(const t of all('.netmap-annotations text,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-osi',root)){
-            const g=t.closest('.netmap-node');if(g&&g.style.display==='none')continue;
-            const b=t.getBBox(),a=g?g.transform.baseVal.getItem(0).matrix:{e:0,f:0};
-            if(b.width)taken.push([b.x+a.e,b.y+a.f,b.x+a.e+b.width,b.y+a.f+b.height]);
-          }
-          // 连续缩放时小站名先随图缩放，停下后再重新排位
-          clearTimeout(settleId);
-          settleId=setTimeout(()=>placeMinorLabels(scale,small,dot,focus,scale<.88?arrangeLabels(labels,scale).map(b=>b.slice(0,4)):taken),90);
-        });
       }
       function initAtlas(){
         go('map');
@@ -10095,21 +10307,19 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
           if(d.go){go(d.go);expand(false);if(b.classList.contains('brand'))resetAll();}
           if(d.tab)setTab(d.tab);if(d.hubId)revealHub();
           if(d.reset!==undefined)resetAll();
-          if(d.select||d.locate||d.stops||d.corr){closeLineModal();closeStationModal();}
+          if(d.select||d.locate||d.stops||d.corr)hideDialogs();
           if(d.select)selectLine(d.select);
           if(d.locate)locate(MAP_NODE_MAP[d.locate]);
           if(d.stops)openStops(d.stops,d.num);
           if(d.corr)openCorridor(+d.corr);
         });
-        new ResizeObserver(refreshLabels).observe(netmapViewport);
+        new ResizeObserver(()=>{if(readViewSize())refreshLabels()}).observe(netmapViewport);
       }
 
       // ==================== 14. 初始化 ====================
       try {
         initAtlas();
-        if (readStorage(STORAGE_KEYS.dark) === '1') {
-          applyDarkMode(true);
-        }
+        applyDarkMode(document.body.classList.contains('dark-pids'));
         renderSpectrumBar();
         initNetworkMap();
         renderLines();
@@ -10130,6 +10340,7 @@ body.dark-pids :is(.btn,.filter-chip,.view-btn).active{color:#0b1424}
         renderPidsHeaderAndFilters();
         renderPidsBoard(true);
         applyUrlHash();
+        initHistory();
       } catch (err) {
         linesContainer.innerHTML = '<div class="empty-state">页面渲染异常：' + escapeHtml(err.message) + '</div>';
       }
