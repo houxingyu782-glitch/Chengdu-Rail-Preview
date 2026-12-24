@@ -685,6 +685,7 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(15, 23, 42, 0.94);
       box-shadow: var(--shadow-lg);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
 
@@ -2493,6 +2494,7 @@
       inset: 0;
       z-index: 100;
       background: rgba(2, 6, 23, 0.74);
+      -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
@@ -3500,7 +3502,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .noscript{padding:calc(var(--mast) + 14px) 28px 14px;color:var(--text-secondary);font-size:14px}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #notes{max-width:min(510px,92vw);padding:28px;margin:auto;color:var(--text-primary);border:0;border-radius:18px;background:var(--bg-surface)}
-#notes::backdrop{background:#0d1c3666;backdrop-filter:blur(3px)}
+#notes::backdrop{background:#0d1c3666;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #notes form button{float:right;font-size:24px;padding:0 6px}
 #notes small{font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:bold}
 #notes h3{font-size:15px;margin-top:20px}
@@ -3509,7 +3511,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 body[data-view="map"]:not(.poster-mode){overflow:hidden}
 body[data-view="map"]:not(.poster-mode) .page-footer{display:none}
 body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--mast) 0 0}
-#netmapSection{display:grid;grid-template-columns:clamp(295px,23vw,360px) minmax(0,1fr);height:calc(100vh - var(--mast));height:calc(100dvh - var(--mast));background:var(--bg-surface)}
+#netmapSection{display:grid;grid-template-columns:clamp(295px,23vw,360px) minmax(0,1fr);height:calc(100vh - var(--mast));background:var(--bg-surface)}
+/* 含变量的值要到计算时才判断有效性，不能靠前一条声明兜底 */
+@supports (height:100dvh){#netmapSection{height:calc(100dvh - var(--mast))}}
 #indexPane,#indexBody,#workspace{display:flex;flex-direction:column;min-width:0;min-height:0}
 #indexPane{border-right:1px solid var(--border-color);z-index:2;background:var(--bg-surface)}
 .findbar{padding:20px 20px 13px;gap:8px}
@@ -3606,7 +3610,7 @@ body.dark-pids .mapfoot .lg-osi{border-color:#fcd34d}
 .mapfoot .lg-hub{border-radius:3px;background:var(--text-primary);width:12px;height:12px;box-shadow:inset 0 0 0 2px var(--bg-surface)}
 .mapfoot .lg-rail{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(to right,currentColor 0 4px,var(--bg-surface) 4px 8px);border-width:1px}
 .mapfoot small{color:var(--text-muted);font-size:11px;flex:none;white-space:nowrap}
-body.wide #netmapSection{position:fixed;inset:0;height:100dvh;z-index:90;display:flex}
+body.wide #netmapSection{position:fixed;inset:0;height:100vh;height:100dvh;z-index:90;display:flex}
 body.wide #workspace{flex:1}
 body.wide #indexPane,body.wide .mast{display:none}
 body.wide #wide{background:var(--accent-soft);color:var(--accent)}
@@ -3645,7 +3649,7 @@ body.poster-mode :is(#indexPane,.mapbar,.zoomDock,#nav,.utilities,#corridorNav){
  .findbar{padding:10px 14px 0}.findbar label{height:38px}.findbar kbd{display:none}
  #find{font-size:16px}#find::placeholder{font-size:13px}
  #drawer{display:block;font-size:13px;flex:none;padding:10px 6px;color:var(--accent)!important}
- #indexBody{display:none;position:absolute;inset:100% 0 auto;height:min(58dvh,540px);background:var(--bg-surface);padding-top:12px;box-shadow:0 12px 24px #15294818}
+ #indexBody{display:none;position:absolute;inset:100% 0 auto;height:min(58vh,540px);height:min(58dvh,540px);background:var(--bg-surface);padding-top:12px;box-shadow:0 12px 24px #15294818}
  .expanded #indexBody{display:flex}
  .mapbar{height:50px;padding:0 9px}
  .mapActions{gap:1px}.mapActions button{min-width:28px;padding:0 5px}
@@ -3988,6 +3992,11 @@ body.dark-pids .btn.active{color:#0b1424}
  --edge:color-mix(in srgb,var(--route) 45%,#425166);
  --sign:color-mix(in srgb,var(--route) var(--tint),#111d30);
 }
+/* 旧浏览器不支持混色时用固定的深色 */
+@supports not (color:color-mix(in srgb,red,blue)){
+ .pair-card,.dir-detail{--area:#b4cbea;--edge:#3a4d68;--sign:#1b2d48}
+ .pair-card .pf-sign{background:#14223a}
+}
 .pair-card{background:#101b2d;overflow:clip;min-width:0;border:1px solid var(--edge);border-radius:12px}
 .pair-head,.pair-title,.line-link{display:flex;align-items:center}
 .pair-head{position:relative;background:var(--sign);justify-content:space-between;gap:6px;padding:15px 16px 11px}
@@ -4004,7 +4013,8 @@ body.dark-pids .btn.active{color:#0b1424}
 .pair-card .pf-number{background:var(--route);color:var(--route-ink);box-shadow:inset 0 0 0 1px #ffffff30}
 .pair-card .dir-detail{min-width:0}
 .dir-detail+.dir-detail{border-top:2px solid var(--edge)}
-.pair-card .pf-sign{background:color-mix(in srgb,var(--sign) 57%,#101a2c);border-bottom:1px solid var(--edge)}
+.pair-card .pf-sign{border-bottom:1px solid var(--edge)}
+@supports (color:color-mix(in srgb,red,blue)){.pair-card .pf-sign{background:color-mix(in srgb,var(--sign) 57%,#101a2c)}}
 .pair-card .badge-square:not(:where(.is-through *)){outline:1px solid #ffffff2a;box-shadow:none}
 .pair-card .badge-ring{outline:1px solid #ffffff35}
 .run-detail .pids-line-cell{min-width:0;color:#c9d8ec;gap:6px 10px;font-size:12px;font-weight:550}
@@ -9124,6 +9134,15 @@ function paintTheme(dark) {
         var l = LINE_MAP[ln.code];
         if (!STATION_NUMBER_INDEX) STATION_NUMBER_INDEX = collectStationNumbers();
         var colCount = 4 + ln.tiers.length;
+        // 站数只算本线，表中另列的跨线区段单独注明
+        var own = LINE_STATIONS[ln.code].join(' ').split(' ').map(normStationName);
+        var shared = 0;
+        ln.groups.forEach(function (g) {
+          g.stations.forEach(function (e) {
+            var node = MAP_NODE_MAP[e[3]];
+            if (own.indexOf(normStationName(node ? node.name : e[0])) === -1) shared++;
+          });
+        });
 
         var head = '<tr><th class="nt-col-no">编号</th><th class="nt-track-head"><span class="sr-only">线路示意</span></th><th class="nt-col-name">车站</th>' +
           ln.tiers.map(function (t) { return '<th class="nt-col-tier">' + renderTierPill(t) + '</th>'; }).join('') +
@@ -9163,7 +9182,7 @@ function paintTheme(dark) {
           '<div class="numbering-head">' +
             renderBadge(l, 'sm') +
             '<div>' +
-              '<h3 class="numbering-title">' + escapeHtml(formatLineFullName(l)) + (ln.ring ? ' <span class="numbering-ring">环线</span>' : '') + ' <span class="numbering-count">' + stationCountText(ln.code) + '</span></h3>' +
+              '<h3 class="numbering-title">' + escapeHtml(formatLineFullName(l)) + (ln.ring ? ' <span class="numbering-ring">环线</span>' : '') + ' <span class="numbering-count">' + stationCountText(ln.code) + (shared ? '，另列跨线区段 ' + shared + ' 站' : '') + '</span></h3>' +
               '<div class="numbering-note">' + escapeHtml(ln.note) + '</div>' +
             '</div>' +
           '</div>' +
