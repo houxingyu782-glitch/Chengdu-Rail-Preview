@@ -3580,7 +3580,7 @@ body[data-view="map"]:not(.poster-mode) .container{max-width:none;padding:var(--
 #netmapSvg .netmap-label-minor{font-size:var(--minor);font-weight:500;fill:var(--text-secondary);stroke:var(--map-halo);stroke-width:calc(var(--minor)*.28);stroke-linejoin:round;paint-order:stroke;visibility:hidden}
 #netmapSvg .is-minor:hover .netmap-node-minor,#netmapSvg .is-minor.is-selected .netmap-node-minor{fill:var(--accent)}
 #netmapSvg .is-minor.is-selected .netmap-label-minor{fill:var(--accent);font-weight:700}
-#netmapSvg.hideMinor .is-minor:not(.is-selected),#netmapSvg.hideMinorText .is-minor:not(.is-selected) .netmap-label-minor{display:none}
+#netmapSvg.hideMinor .is-minor:not(.is-selected):not(.is-mark),#netmapSvg.hideMinorText .is-minor:not(.is-selected):not(.is-mark) .netmap-label-minor{display:none}
 .simpleMap :is(.netmap-annotations,.netmap-label-junc-sub,.netmap-label-hub-rail,.netmap-label-sub,.netmap-label-osi){display:none}
 #netmapSvg .netmap-node:hover text,#netmapSvg .netmap-node:focus-visible text{visibility:visible!important;fill:var(--accent)}
 #netmapSvg .netmap-route.is-dimmed{opacity:.115}
@@ -4082,6 +4082,72 @@ body.dark-pids .btn.active{color:#0b1424}
  .pair-head{padding-inline:7px}
 }
 
+/* 换乘查询 */
+#tripOpen{display:none}
+.tripForm{position:relative;margin:2px 20px 14px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-page)}
+.tripField{display:flex;align-items:center;gap:11px;padding:0 50px 0 14px;height:44px}
+.tripField+.tripField{border-top:1px solid var(--border-color)}
+.tripField i{flex:none;width:10px;height:10px;border-radius:50%;border:3px solid var(--accent)}
+.tripField.is-to i{background:var(--accent)}
+.tripField input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text-primary);font-family:inherit;font-size:14px;font-weight:600}
+.tripField input::placeholder{color:var(--text-muted);font-weight:400;font-size:13px}
+.tripForm:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#netmapSection .tripSwap{position:absolute;right:8px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:var(--bg-surface);border:1px solid var(--border-color);color:var(--accent)}
+.tripSwap:hover{background:var(--accent-soft)!important}
+.tripSwap svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tripNote{margin:0;padding:4px 20px 16px;font-size:12px;line-height:1.75;color:var(--text-muted)}
+.tripTop{display:flex;justify-content:space-between;padding:0 20px 10px}
+.tripShow{display:none}
+.tripPlan{margin:0 20px 10px;border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.tripPlan.on{border-color:var(--accent)}
+#items .tripPlan>button{display:block;width:100%;padding:11px 14px;text-align:left;font-size:13px;color:var(--text-primary)}
+#items .tripPlan>button:hover{background:var(--bg-hover)}
+#items .tripPlan.on>button{background:var(--accent-soft)}
+.tripPlan>button>span{display:block}
+.tripPlan>button b{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:5px;font-size:11px;color:var(--bg-surface);background:var(--text-secondary)}
+.tripPlan.on>button b{background:var(--accent)}
+.tripPlan .tripChain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px}
+.tripChain i,.tripLines i{font-style:normal;color:var(--text-muted);font-size:12px}
+.tripChain u{width:14px;border-top:1.5px dashed var(--border-strong)}
+.tripChain em{font-style:normal;font-size:12px;font-weight:500;color:var(--text-secondary)}
+.tripSteps{list-style:none;margin:0;padding:14px 14px 14px 40px;border-top:1px solid var(--border-color)}
+.tripStop{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tripStop:before{position:absolute;content:"";left:-25px;top:3px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #132542;z-index:1}
+.dark-pids .tripStop:before{border-color:#7f93b2}
+.tripStop.is-end:before{border-color:var(--accent);background:var(--accent)}
+#items .tripStop button{padding:4px 0;margin:-4px 0;font-size:14px;font-weight:700;text-align:left}
+#items .tripStop button:hover{color:var(--accent)}
+.tripStop small{flex:none;font-size:12px;color:var(--text-secondary)}
+.tripRide{position:relative;padding:9px 0 15px;font-size:12.5px;color:var(--text-secondary)}
+.tripRide:before{position:absolute;content:"";left:-21px;top:-6px;bottom:-6px;width:5px;background:var(--bar)}
+.tripRide.is-walk:before{width:0;left:-19px;border-left:2px dashed var(--border-strong)}
+.tripRide p{margin:6px 0 0;line-height:1.6}
+.tripRide.is-walk p{margin:0}
+.tripLines{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#items .tripLines button{display:flex;align-items:center;gap:6px;padding:0;font-size:13px;color:var(--text-primary)}
+.tripThrough{color:var(--through);font-weight:600}
+.tripRide details{margin-top:3px}
+#items .tripTop button{padding:5px 0;margin:-5px 0}
+.tripRide summary{padding:3px 0;cursor:pointer;color:var(--accent);font-weight:600;width:max-content}
+.tripAlso{color:var(--text-muted)}
+#pin [data-trip-open]{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;text-align:left}
+#pin [data-trip-open] small{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.dark-pids{--tint-M1:#7a72f5;--tint-M12:#b45cc4;--tint-E10:#4a8df5;--tint-E18:#22a3b8;--tint-S11:#6f97ea;--tint-S13:#b89f1c;--tint-CO:#8494ab}
+.netmap-trip-casing,.netmap-trip-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.netmap-trip-casing{stroke:var(--map-halo);stroke-width:11}
+.netmap-trip-line{stroke-width:6.5}
+#netmapTripLayer{pointer-events:none}
+.netmap-trip-end{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2}
+body.dark-pids .netmap-trip-seg:is([data-line="M1"],[data-line="M12"],[data-line="E10"],[data-line="E18"],[data-line="S11"],[data-line="S13"],[data-line="CO"]) .netmap-trip-line{stroke:var(--dark-line)}
+#netmapSvg .is-minor.is-mark .netmap-label-minor{fill:var(--text-primary);font-weight:700}
+@media(max-width:860px){
+ #tripOpen{display:block;font-size:13px;flex:none;padding:10px 4px;color:var(--accent)!important}
+ .expanded #tripOpen{display:none}
+ .tripForm{margin:2px 14px 12px}.tripField input{font-size:16px}
+ .tripTop{padding:0 14px 8px}.tripShow{display:block}
+ .tripPlan{margin:0 14px 10px}.tripNote{padding-inline:14px}
+ #pin [data-trip-open]{padding:6px}
+}
     /* ==================== 13. 打印（按当前页面输出，地图缩放到一页内） ==================== */
     @media print {
       @page { margin: 10mm; }
@@ -4279,6 +4345,7 @@ function paintTheme(dark) {
  <small>DESIGN NOTES　/　02</small><h2>方案说明</h2>
  <p>本图基于原稿的 28 条线路，并加入 M20、M22，共 30 条，展示成都都市圈的轨道交通构想。图中标出全部已收录车站，国铁 CO、CK、CQ 暂列主要车站。站距和方位经过简化，全图比例下会隐去部分站名，放大后显示。</p>
  <h3>怎样读这张图</h3><p>圆环表示市区普线 M、市域快线 E 和市域铁路 S，方块表示国铁市域 C。点击线路查看相关站点，点击车站查看换乘信息。地图支持拖动、双指缩放和滚轮缩放。</p>
+ <h3>换乘查询</h3><p>打开索引里的「换乘」，选好起点和终点，会列出至多三种走法并在地图上标出路径。跨线直通车不算换乘。结果只比较换乘次数和停站数，不估算时间。</p>
  <h3>线路状态与设想</h3><p>运营、在建及批复状态沿用原稿，未核验最新进度。延伸段、跨线方式、站台分配、编号和发车时刻均作为设计方案展示。实际出行请以运营方公告为准。</p>
  <h3>机场段的处理</h3><p>原稿发车屏有往返班次，本版据此将 E19 机场支线设为与 E18 双向共轨。E19 列车保留本线编号，不跨线直通 E18 或 S3。</p>
  <button id="togglePosterBtn" class="btn">进入海报模式</button>
@@ -4289,9 +4356,10 @@ function paintTheme(dark) {
 <section id="netmapSection" data-page="map" aria-label="线网地图">
  <aside id="indexPane">
  <div class="findbar"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="find" type="search" autocomplete="off" placeholder="查找线路、车站、拼音或编号" aria-label="查找线路、车站或编号"><kbd>/</kbd></label>
- <button id="drawer" aria-expanded="false">索引</button></div>
+ <button id="tripOpen" data-tab="trip">换乘</button><button id="drawer" aria-expanded="false">索引</button></div>
+ <p id="tripStatus" class="sr-only" role="status"></p>
  <div id="indexBody">
- <div id="indexTabs" role="group" aria-label="索引类别"><button data-tab="line" class="on">线路 <b id="lcount">30</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button></div>
+ <div id="indexTabs" role="group" aria-label="索引类别"><button data-tab="line" class="on">线路 <b id="lcount">30</b></button><button data-tab="node">车站 <b id="ncount"></b></button><button data-tab="hub">枢纽 <b>7</b></button><button data-tab="trip">换乘</button></div>
  <div id="items" role="region" aria-label="线网索引"></div>
  <div class="indexFoot"><span>概念方案</span> 线路与班次仅供设计参考</div>
  </div>
@@ -7209,7 +7277,9 @@ function paintTheme(dark) {
           actionsLeft += '<button type="button" class="btn active" data-jump-hub="' + escapeHtml(st.hubId) + '" data-jump-line="ALL">查看本站模拟发车屏 ↗</button>';
         }
         if (st.id && MAP_NODE_MAP[st.id]) {
-          actionsLeft += '<button type="button" class="btn" data-focus-station="' + escapeHtml(st.id) + '">在地图上查看</button>';
+          actionsLeft += '<button type="button" class="btn" data-focus-station="' + escapeHtml(st.id) + '">在地图上查看</button>' +
+            '<button type="button" class="btn" data-trip-from="' + escapeHtml(st.id) + '">从这里出发</button>' +
+            '<button type="button" class="btn" data-trip-to="' + escapeHtml(st.id) + '">到这里去</button>';
         }
         stationModalActions.innerHTML = (
           '<div class="station-actions-left">' + actionsLeft + '</div>' +
@@ -7474,7 +7544,10 @@ function paintTheme(dark) {
             }
           } else if (key === 'page' && all('#nav [data-go]').some(b => b.dataset.go === val)) {
             go(val);
-            if (val === 'map' && (netmapState.focusedLine || netmapState.selectedNodeId)) resetAll();
+            if (val === 'map' && (netmapState.focusedLine || netmapState.selectedNodeId || netmapState.trip)) resetAll();
+          } else if (key === 'route') {
+            var ends = val.split(',');
+            openTrip(ends[0], ends[1], Math.max(0, parseInt(ends[2], 10) - 1 || 0));
           } else if (key === 'corridor') {
             openCorridor(parseInt(val, 10) - 1);
           } else if (key === 'stops') {
@@ -8348,6 +8421,7 @@ function paintTheme(dark) {
       var netmapState = {
         layer: 'ALL',
         focusedLine: null,
+        trip: null, // 换乘查询选中的走法：tracks 线段、ids 停靠车站、marks 上下车与换乘站
         selectedNodeId: null,
         zoom: 1,
         panX: 0,
@@ -8412,6 +8486,7 @@ function paintTheme(dark) {
       function updateNetmapFocusUi() {
         var focused = netmapState.focusedLine;
         var layer = netmapState.layer;
+        var trip = netmapState.trip;
         var focusedLineObj = focused ? LINE_MAP[focused] : null;
         var relatedSet = {};
         if (focusedLineObj) {
@@ -8435,7 +8510,7 @@ function paintTheme(dark) {
           el.style.display = vis ? '' : 'none';
           if (!vis) return;
           var isHi = focused && relatedSet[code];
-          var isDim = focused && !relatedSet[code];
+          var isDim = trip || focused && !relatedSet[code];
           el.classList.toggle('is-highlighted', !!isHi);
           el.classList.toggle('is-dimmed', !!isDim);
         });
@@ -8445,7 +8520,8 @@ function paintTheme(dark) {
           var code = el.getAttribute('data-map-line');
           var vis = isRouteVisibleInLayer(code, layer);
           el.style.display = vis ? '' : 'none';
-          el.classList.toggle('is-dimmed', !!(focused && !relatedSet[code]));
+          el.classList.toggle('is-dimmed', trip ? !trip.marks.has(el.dataset.endNode || el.dataset.dotNode) : !!(focused && !relatedSet[code]));
+          el.classList.toggle('is-mark', !!trip && trip.marks.has(el.dataset.endNode));
           el.classList.toggle('is-selected', !!el.dataset.endNode && el.dataset.endNode === netmapState.selectedNodeId);
         });
 
@@ -8457,7 +8533,8 @@ function paintTheme(dark) {
           var hasVisibleLine = node.lines.concat(node.extraLines || []).some(function (c) { return isRouteVisibleInLayer(c, layer); });
           el.style.display = hasVisibleLine ? '' : 'none';
           var touchesFocus = focused ? node.lines.concat(node.extraLines || []).indexOf(focused) !== -1 : true;
-          el.classList.toggle('is-dimmed', !!(focused && !touchesFocus));
+          el.classList.toggle('is-dimmed', trip ? !trip.ids.has(nid) : !!(focused && !touchesFocus));
+          el.classList.toggle('is-mark', !!trip && trip.marks.has(nid));
           el.classList.toggle('is-selected', netmapState.selectedNodeId === nid);
         });
 
@@ -8472,8 +8549,9 @@ function paintTheme(dark) {
           var touches = !focused ||
             a.lines.concat(a.extraLines || []).indexOf(focused) !== -1 ||
             b.lines.concat(b.extraLines || []).indexOf(focused) !== -1;
-          el.classList.toggle('is-dimmed', !!(focused && !touches));
+          el.classList.toggle('is-dimmed', trip ? !(trip.marks.has(a.id) && trip.marks.has(b.id)) : !!(focused && !touches));
         });
+        drawTripLayer();
         refreshLabels();
       }
 
@@ -8524,7 +8602,7 @@ function paintTheme(dark) {
           (r.endBadges || []).forEach(function (b) {
             if (typeof b.tx === 'number' && typeof b.ty === 'number') {
               badgesHtml += (
-                '<g class="netmap-terminal-dot" data-map-line="' + escapeHtml(r.code) + '" transform="translate(' + b.tx + ',' + b.ty + ')">' +
+                '<g class="netmap-terminal-dot" data-map-line="' + escapeHtml(r.code) + '"' + (b.nodeId ? ' data-dot-node="' + escapeHtml(b.nodeId) + '"' : '') + ' transform="translate(' + b.tx + ',' + b.ty + ')">' +
                   '<title>' + escapeHtml((b.label || formatLineFullName(line)) + ' · ' + formatLineFullName(line) + '终点站（点击高亮全线）') + '</title>' +
                   '<circle cx="0" cy="0" r="6.4" fill="var(--map-halo)" style="pointer-events:none;"/>' +
                   '<circle class="netmap-node-terminal" cx="0" cy="0" r="4.6"/>' +
@@ -8757,6 +8835,7 @@ function paintTheme(dark) {
           '<g id="netmapStage">' +
             '<g id="netmapRoutesLayer">' + routesHtml + '</g>' +
             annotationsHtml +
+            '<g id="netmapTripLayer"></g>' +
             '<g id="netmapBadgesLayer">' + badgesHtml + '</g>' +
             '<g id="netmapOsiLinksLayer">' + osiLinksHtml + '</g>' +
             '<g id="netmapNodesLayer">' + nodesHtml + '</g>' +
@@ -8780,6 +8859,7 @@ function paintTheme(dark) {
             setLayer(btn.getAttribute('data-map-layer'));
             netmapState.focusedLine = null;
             netmapState.selectedNodeId = null;
+            clearTrip();
             find.value = '';
             backToList();
             fitAll();
@@ -8882,7 +8962,9 @@ function paintTheme(dark) {
             if(netmapState.focusedLine===code) resetAll();else selectLine(code);
             return;
           }
-          if(netmapState.focusedLine || netmapState.selectedNodeId) resetAll();
+          // 查看换乘路径时点空白处只取消选中的车站，不清掉查询结果
+          if(netmapState.trip){netmapState.selectedNodeId=null;updateNetmapFocusUi();}
+          else if(netmapState.focusedLine || netmapState.selectedNodeId) resetAll();
         });
       }
 
@@ -9037,6 +9119,386 @@ function paintTheme(dark) {
           });
         });
       })();
+      // ==================== 13.6 列车开行表（换乘查询用） ====================
+      // 普通车按 LINE_STATIONS 的站序自动生成，这里只列快车、直达和跨线直通车。
+      // legs 每段写「线路 停站…」，后一段从前一段的末站接着开，下一段重写末站表示在该站换线；「甲~乙」表示该线两站之间站站停。
+      // 站名后加 > 只有按书写方向开行时停，加 < 只有反方向停；oneWay 表示只按书写方向开行。
+      // 停站以模拟发车屏为准，测试会逐条核对。发车屏只写枢纽之后的停站，枢纽之前按停站表里全部停车的站补上。
+      var TRAIN_SERVICES = [
+        // 单线快车与直达
+        { tier: '直达', legs: ['E18 火车南站 天府机场3号4号航站楼 天府机场1号2号航站楼'] },
+        { tier: '快车', legs: ['E19 金星 九江北 双流机场2航站楼 天府站 三岔 福田 天府机场3号4号航站楼 天府机场1号2号航站楼 天府机场北'] },
+        { tier: '快车', legs: ['E10 白莲池 驷马桥 骡马市 高升桥 太平园 双流机场1航站楼 双流机场2航站楼 新津站 新平'] },
+        { tier: '快车', legs: ['E17 九江北 机投桥 省骨科医院 人民公园 红星桥 二仙桥 高洪'] },
+        { tier: '快车', legs: ['S3 天府机场北 天府机场1号2号航站楼 天府机场3号4号航站楼 资阳临空 资阳北站'] },
+        { tier: '普通车', legs: ['S3 天府机场北 天府机场1号2号航站楼 天府机场3号4号航站楼 芦葭~资阳北站'] },
+        { tier: '快车', legs: ['CG 火车北站 安靖 犀浦站 都江堰 青城山'] },
+
+        // 走廊一：S11 / E18 / S3
+        { tier: '快车', legs: ['S11 德阳北站 广汉三星堆 凤台三路', 'E18 双水碾 火车北站 骡马市 火车南站 世纪城 海昌路 西博城 兴隆 三岔 福田', 'S3 资阳临空 资阳北站'] },
+        { tier: '快车', legs: ['S11 德阳北站 广汉三星堆 凤台三路', 'E18 双水碾 火车北站 骡马市 火车南站 世纪城 西博城> 兴隆 三岔 天府机场3号4号航站楼 天府机场1号2号航站楼 天府机场北 简阳南站'] },
+        { tier: '快车', legs: ['E18 凤台三路 火车北站 骡马市 火车南站 孵化园 世纪城 兴隆 三岔 福田', 'S3 资阳临空 资阳北站'] },
+
+        // 走廊二：E13 / S13
+        { tier: '快车', legs: ['E13 瓦窑滩 华西坝 四川师大 三圣乡 龙安', 'S13 简州新城 天府机场北 天府机场1号2号航站楼 天府机场3号4号航站楼'] },
+        { tier: '普通车', legs: ['E13 瓦窑滩~龙安', 'S13 龙安~天府机场3号4号航站楼'] },
+
+        // 走廊三与应龙直通
+        { tier: '普通车', legs: ['M16 华西坝~红莲', 'S5 红莲~眉山东站'] },
+        { tier: '普通车', legs: ['M23 新都~红莲', 'S5 红莲~眉山东站'] },
+        { tier: '普通车', legs: ['M20 胜天路~应龙', 'M22 应龙~临江村'] },
+
+        // 走廊四：国铁市域。跨线车在 CO 环线段按快车运行，不停红牌楼
+        { tier: '快车', legs: ['CO 火车北站 安靖 成都西站', 'CY 崇州 大邑 邛崃 蒲江 名山 雅安'] },
+        { tier: '快车', legs: ['CO 成都东客站 火车南站 成都西站', 'CY 崇州 大邑 邛崃 蒲江 雅安'] },
+        { tier: '快车', legs: ['CQ 金堂 青白江东 火车北站', 'CO 成都东客站 火车南站', 'CK 双流南 新津 彭山 眉山'] },
+        { tier: '快车', legs: ['CG 青城山 都江堰 郫县西 犀浦站 安靖 火车北站', 'CO 成都东客站 火车南站', 'CK 双流南 新津 彭山 眉山 夹江 峨眉'] },
+        { tier: '快车', legs: ['CG 彭州 郫县西 犀浦站', 'CO 成都西站', 'CK 双流南 新津 彭山 眉山'] },
+        // 往元通的列车进入 CY 后站站停，按普通车列
+        { tier: '普通车', legs: ['CQ 青白江东 火车北站', 'CO 成都东客站 火车南站 成都西站', 'CY 温江 羊马 崇州 道明 元通'] },
+        { tier: '快车', legs: ['CG 青城山 都江堰 郫县西 犀浦站', 'CO 成都西站', 'CY 崇州 邛崃 蒲江 名山 雅安'] },
+        { tier: '快车', legs: ['CG 离堆公园 郫县西 犀浦站', 'CO 成都西站', 'CY 崇州 邛崃 蒲江 名山 雅安'] },
+        { tier: '快车', legs: ['CY 邛崃 崇州 成都西站', 'CO 成都西站', 'CK 双流南 新津 彭山 眉山 夹江 峨眉'], oneWay: true },
+        { tier: '快车', legs: ['CK 眉山 彭山 新津 双流南 火车南站', 'CO 成都西站', 'CY 温江 崇州 大邑 邛崃'], oneWay: true },
+        { tier: '快车', legs: ['CG 犀浦站', 'CO 成都西站 火车南站 成都东客站 火车北站', 'CQ 青白江东 金堂'], oneWay: true },
+        { tier: '普通车', legs: ['CG 犀浦站', 'CO 成都西站', 'CY 成都西站~邛崃'], oneWay: true }
+      ];
+
+      // 同一座车站内，这些线路与其他线路之间要出站换乘（两个独立车站之间的出站换乘见 nodes.js 的 osiTo）
+      var OUT_OF_STATION = { shuangliu_t2: ['E10'] };
+      // 有明确说明可以同台换乘的车站与线路
+      var SAME_PLATFORM = { xipu: ['M2', 'CG'] };
+      // ==================== 换乘查询：算路 ====================
+      // 逐趟车搜索：第 k 轮从已到达的车站上车，记下坐 k 趟车能到哪些站、最少停几站。
+      // 地图不按比例绘制，也没有里程，所以只比较换乘次数和停站数，不推算时间；图上距离仅作很小的权重，避免为少停一站绕远。
+      const TRIP_MAX_RIDES=5,TRIP_WALK_COST=3,TRIP_DETOUR=.012,TRIP_TIERS=['普通车','快车','直达'];
+      // 开行数据在第一次查询时才展开，不拖慢首屏
+      function buildTripData(){
+        const lineNodes={};
+        function nodeOnLine(code,name){
+          const map=lineNodes[code]??=new Map(MAP_NODES.filter(n=>n.lines.concat(n.extraLines||[]).includes(code)).map(n=>[n.name,n]));
+          const node=map.get(name);
+          if(!node)throw new Error(code+' 开行表里没有这一站：'+name);
+          return node;
+        }
+        // 线路上两站之间（含两端）的全部车站
+        function stationsBetween(code,a,b){
+          for(const text of LINE_STATIONS[code]){
+            const names=text.split(' '),i=names.indexOf(a),j=names.indexOf(b);
+            if(i>=0&&j>=0)return i<=j?names.slice(i,j+1):names.slice(j,i+1).reverse();
+          }
+          throw new Error(code+' 找不到区间 '+a+'~'+b);
+        }
+        // 岔站：同一条线在这里换往另一条支线
+        const lineBranches={};
+        for(const c in LINE_STATIONS)lineBranches[c]=LINE_STATIONS[c].slice(1).map(t=>nodeOnLine(c,t.split(' ')[0]).id);
+        lineBranches.S3.push(nodeOnLine('S3','芦葭').id);
+        // 各线从起点到每个终点的完整站序，用来判断在同一条线上换车是否走了回头路
+        const lineRoutes={};
+        for(const c in LINE_STATIONS){
+          const [main,...branches]=LINE_STATIONS[c].map(t=>t.split(' '));
+          lineRoutes[c]=[main].concat(branches.map(b=>main.slice(0,main.indexOf(b[0])).concat(b))).map(names=>names.map(name=>nodeOnLine(c,name).id));
+        }
+        function turnsBack(code,prev,here,next){
+          return lineRoutes[code].some(r=>{
+            const [a,b,c]=[prev,here,next].map(id=>r.indexOf(id));
+            return r[0]!==r[r.length-1]&&a>=0&&b>=0&&c>=0&&(a<b)!==(b<c);
+          });
+        }
+        // 把普通车和开行表展开成一趟趟有方向的车：stops 为停站，via[i] 为驶入第 i 站所走的线路，own[i] 为列车停在该站时所属的线路
+        const TRIP_RUNS=(()=>{
+          const runs=[];
+          const add=(tier,stops,ring)=>{
+            const dest=stops[stops.length-1].node;
+            runs.push({tier,ring:ring||'',dest:dest.id,stops:stops.map(s=>s.node.id),via:stops.map((s,i)=>stops[i||1].code),own:stops.map(s=>s.own)});
+          };
+          // 反向开行时，驶入某站的区间就是正向驶出该站的区间
+          const back=stops=>stops.map((s,i)=>({node:s.node,own:s.own,code:(stops[i+1]||s).code})).reverse();
+          for(const l of LINES){
+            for(const ids of lineRoutes[l.code]){
+              const stops=ids.map(id=>({node:MAP_NODE_MAP[id],code:l.code,own:l.code}));
+              if(ids[0]===ids[ids.length-1]){
+                // 环线首尾相接，开两圈以便任选上车站
+                const loop=stops.slice(0,-1);
+                add('普通车',loop.concat(loop,loop[0]),'外环');
+                add('普通车',loop.concat(loop,loop[0]).reverse(),'内环');
+              }else{add('普通车',stops);add('普通车',back(stops));}
+            }
+          }
+          for(const s of TRAIN_SERVICES){
+            const expand=way=>{
+              const stops=[];
+              for(const leg of s.legs){
+                const [code,...parts]=leg.split(' ');
+                for(const part of parts){
+                  const mark=/[<>]$/.test(part)?part.slice(-1):'',[a,b]=part.replace(/[<>]$/,'').split('~');
+                  if(mark&&mark!==way)continue;
+                  for(const name of b?stationsBetween(code,a,b):[a]){
+                    const node=nodeOnLine(code,name);
+                    const end=stops[stops.length-1];
+                    if(end?.node===node)end.own=code;
+                    else stops.push({node,code,own:code});
+                  }
+                }
+              }
+              return stops;
+            };
+            add(s.tier,expand('>'));
+            if(!s.oneWay)add(s.tier,back(expand('<')));
+          }
+          return runs;
+        })();
+        // 在第 i 站上车、第 j 站下车时乘坐的各条线路。跨线车停在不属于下一条线的车站时，仍算原来的线路
+        for(const r of TRIP_RUNS){
+          const pick=(id,c,own)=>{const n=MAP_NODE_MAP[id];return n.lines.concat(n.extraLines||[]).includes(c)?c:own};
+          r.board=r.stops.map((id,i)=>pick(id,r.via[i+1],r.own[i]));
+          r.alight=r.stops.map((id,i)=>pick(id,r.via[i],r.own[i]));
+          // 从首站起的累计代价：每停一站算 1，另加少量图上距离
+          let sum=0;
+          r.cost=r.stops.map((id,i)=>{
+            if(i){const a=MAP_NODE_MAP[r.stops[i-1]],b=MAP_NODE_MAP[id];sum+=1+Math.hypot(a.x-b.x,a.y-b.y)*TRIP_DETOUR;}
+            return sum;
+          });
+        }
+        return {runs:TRIP_RUNS,branches:lineBranches,turnsBack};
+      }
+      let tripCache=null;
+      const tripData=()=>tripCache??=buildTripData();
+      const linesBetween=(r,i,j)=>[r.board[i],...r.via.slice(i+1,j+1),r.alight[j]].filter((c,k,list)=>c!==list[k-1]);
+
+      const osiPairs={};
+      for(const n of MAP_NODES)if(n.osiTo){osiPairs[n.id]=n.osiTo;osiPairs[n.osiTo]=n.id;}
+      const osiPartner=id=>osiPairs[id];
+      const mustExit=(id,a,b)=>{const out=OUT_OF_STATION[id];return !!out&&out.includes(a)!==out.includes(b)};
+      // 返回坐 1…n 趟车各自停站最少的走法；avoid 里的线路不乘坐
+      function searchTrip(from,to,avoid=new Set(),most=TRIP_MAX_RIDES){
+        const best=new Map(),found=[],{runs,branches,turnsBack}=tripData();
+        let round=[],later=[{node:osiPartner(from),cost:TRIP_WALK_COST,legs:null,walk:from}].filter(l=>l.node);
+        const start={node:from,cost:0,legs:null};
+        round.push(start);best.set(from,0);
+        for(let k=1;k<=most;k++){
+          const at=new Map();
+          for(const l of round)(at.get(l.node)||at.set(l.node,[]).get(l.node)).push(l);
+          const next=new Map();
+          for(const run of runs){
+            const n=run.stops.length,cycle=run.ring?(n-1)/2:n;
+            for(let i=0;i<(run.ring?cycle:n-1);i++){
+              const here=at.get(run.stops[i]);
+              if(!here)continue;
+              const first=run.board[i];
+              for(let j=i+1;j<Math.min(n,i+cycle);j++){
+                if(avoid.has(run.via[j])||avoid.has(first))break;
+                const last=run.alight[j];
+                const id=run.stops[j];
+                for(const l of here){
+                  const p=l.legs;
+                  if(p&&p.last===first&&!l.walk){
+                    // 同一条线内换车只在岔站，或其中一趟是跨线车时才有意义
+                    if(p.first===p.last&&first===last&&!branches[first].includes(run.stops[i]))continue;
+                    if(p.run===run||turnsBack(first,p.run.stops[p.j-1],run.stops[i],run.stops[i+1]))continue;
+                  }
+                  const cost=l.cost+run.cost[j]-run.cost[i]+(p&&!l.walk&&mustExit(run.stops[i],p.last,first)?TRIP_WALK_COST:0)+.001;
+                  // 少坐车又不多停站的走法已经有了，就不必再记
+                  if(best.has(id)&&best.get(id)<=cost)continue;
+                  const key=id+'|'+last+(first===last?'':'+'),old=next.get(key);
+                  if(!old||cost<old.cost)next.set(key,{node:id,cost,legs:{run,i,j,first,last,prev:l}});
+                }
+              }
+            }
+          }
+          round=[...next.values()].concat(later);later=[];
+          for(const l of round)if(!l.walk&&l.cost<(best.get(l.node)??Infinity))best.set(l.node,l.cost);
+          const done=round.filter(l=>l.node===to).sort((a,b)=>a.cost-b.cost)[0];
+          if(done)found.push({k,label:done});
+          // 出站步行到相邻车站：途中算在同一次换乘里，作为终点则多算一次
+          for(const l of round.slice()){
+            const other=!l.walk&&osiPartner(l.node);
+            if(!other)continue;
+            const walked={node:other,cost:l.cost+TRIP_WALK_COST,legs:l.legs,walk:l.node};
+            if(other===to)later.push(walked);else round.push(walked);
+          }
+          if(found.length&&k>=found[0].k+2)break;
+        }
+        return found.map(({k,label})=>unfoldTrip(k,label));
+      }
+      function unfoldTrip(k,label){
+        const legs=[];
+        for(let l=label;l;l=l.legs?l.legs.prev:null){
+          if(l.walk)legs.unshift({walk:true,from:l.walk,to:l.node});
+          if(!l.legs)break;
+          const {run,i,j,first}=l.legs;
+          legs.unshift({run,from:run.stops[i],to:run.stops[j],stops:run.stops.slice(i,j+1),via:run.via.slice(i+1,j+1),lines:linesBetween(run,i,j)});
+        }
+        return describeTrip(k,legs);
+      }
+      function describeTrip(k,legs){
+        const rides=legs.filter(l=>!l.walk);
+        rides.forEach((r,i)=>{
+          r.count=r.stops.length-1;
+          const prev=legs[legs.indexOf(r)-1];
+          r.exit=!!i&&!prev.walk&&mustExit(r.from,prev.lines[prev.lines.length-1],r.lines[0]);
+          r.same=!!i&&!prev.walk&&samePlatform(r.from,prev.lines[prev.lines.length-1],r.lines[0]);
+        });
+        return {legs,rides,transfers:Math.max(0,rides.length-1),walks:legs.filter(l=>l.walk).length+rides.filter(r=>r.exit).length,stops:rides.reduce((n,r)=>n+r.count,0),rank:k};
+      }
+      function samePlatform(id,a,b){
+        const pair=SAME_PLATFORM[id]||(MAP_NODE_MAP[id].sharedPair?MAP_NODE_MAP[id].lines:[]);
+        return pair.includes(a)&&pair.includes(b);
+      }
+      // 一段行程里还能坐的其他车：同线不同等级，或与它停靠同样车站的共轨线路
+      function otherRides(leg){
+        const out=new Map(),own=leg.lines.join(),dests=new Set(),tiers=new Set([leg.run.tier]);
+        for(const run of tripData().runs){
+          const n=run.stops.length,cycle=run.ring?(n-1)/2:n;
+          for(let i=0;i<(run.ring?cycle:n-1);i++){
+            if(run.stops[i]!==leg.from)continue;
+            const j=run.stops.indexOf(leg.to,i+1);
+            if(j<0||run.ring&&j-i>=cycle)continue;
+            const lines=linesBetween(run,i,j),stops=run.stops.slice(i,j+1);
+            const alike=stops.join()===leg.stops.join();
+            if(lines.join()===own&&alike){dests.add(run.ring||run.dest);tiers.add(run.tier);continue}
+            if(lines.join()!==own&&!alike)continue;
+            // 环线反着绕远路、同等级重复的不再列
+            if(run.ring&&j-i>leg.count)continue;
+            const key=lines.join()+run.tier;
+            if(!out.has(key)||out.get(key).count>j-i)out.set(key,{lines,tier:run.tier,count:j-i});
+          }
+        }
+        return {dests:[...dests],tiers:TRIP_TIERS.filter(t=>tiers.has(t)),others:[...out.values()].filter(o=>o.lines.join()!==own||!tiers.has(o.tier))};
+      }
+      // 给出至多三种走法：换乘最少、停站最少，以及避开主要线路的备选
+      function planTrips(from,to){
+        if(!MAP_NODE_MAP[from]||!MAP_NODE_MAP[to]||from===to)return [];
+        const plans=[],keys=new Set();
+        const line=p=>p.legs.map(l=>l.walk?'w'+l.to:l.lines.join()+'@'+l.to).join('>'),stop=p=>p.legs.map(l=>l.walk?'w':l.stops.join()).join('>');
+        const take=p=>{
+          if(keys.has(line(p))||keys.has(stop(p)))return false;
+          keys.add(line(p));keys.add(stop(p));plans.push(p);return true;
+        };
+        for(const p of searchTrip(from,to)){
+          // 多换一次车至少要少停 4 站才值得列出
+          const last=plans[plans.length-1];
+          if(!last||last.stops-p.stops>=4*(p.rank-last.rank))take(p);
+        }
+        if(!plans.length)return [];
+        const lead=plans[0],spare=[];
+        for(const p of plans.slice()){
+          for(const r of p.rides)for(const c of new Set(r.lines))spare.push(...searchTrip(from,to,new Set([c]),lead.rank+1));
+        }
+        spare.sort((a,b)=>a.rank*6+a.stops-b.rank*6-b.stops);
+        for(const p of spare){
+          if(plans.length>=3)break;
+          // 备选不能比已列出的绕太多；多换的车同样要省下足够的停站
+          const peer=Math.min(...plans.filter(x=>x.rank<=p.rank).map(x=>x.stops));
+          if(p.stops<=lead.stops-4*(p.rank-lead.rank)||p.rank===lead.rank&&p.stops<=peer*1.5+4)if(p.stops<=peer*1.5+4)take(p);
+        }
+        const least=Math.min(...plans.map(p=>p.stops));
+        plans.forEach(p=>{p.tag=p===lead?(p.stops===least?'推荐':'换乘最少'):p.stops===least&&least<lead.stops?'停站更少':'备选'});
+        return plans.slice(0,3);
+      }
+
+      // ==================== 换乘查询：贴着线路截取路径 ====================
+      function sliceTrack(track,from,to){
+        const pts=[],back=from>to,[lo,hi]=back?[to,from]:[from,to];
+        const p=pointOnTrack(track,lo),q=pointOnTrack(track,hi);
+        pts.push([p.x,p.y]);
+        let run=0;
+        for(let i=1;i<track.length;i++){
+          run+=Math.hypot(track[i][0]-track[i-1][0],track[i][1]-track[i-1][1]);
+          if(run>lo+.01&&run<hi-.01)pts.push(track[i]);
+        }
+        pts.push([q.x,q.y]);
+        return back?pts.reverse():pts;
+      }
+      // 两站在同一段折线上时直接截取；经三角线、岔线时在几条线拼成的网里找最短路
+      const trackCache=new Map();
+      function trackBetween(list,a,b){
+        const key=[list.join(),a.id,b.id].join('|');
+        if(trackCache.has(key))return trackCache.get(key);
+        const tracks=list.flatMap(code=>ROUTE_TRACKS[code].map(pts=>({code,pts})));
+        const at=n=>{const all=tracks.map(t=>projectToTrack(t.pts,n)),least=Math.min(...all.map(p=>p.off));return all.map(p=>p.off<=least+1.5?p:null)};
+        const A=at(a),B=at(b);
+        let best=null;
+        tracks.forEach((t,i)=>{
+          if(!A[i]||!B[i])return;
+          const {total}=A[i],[h,e]=[t.pts[0],t.pts[t.pts.length-1]],span=Math.abs(A[i].at-B[i].at);
+          const loop=Math.hypot(h[0]-e[0],h[1]-e[1])<.1&&span>total/2,len=loop?total-span:span;
+          if(best&&len>=best.len)return;
+          // 环线跨过起点时分两段接起来
+          const [x,y]=[A[i].at,B[i].at];
+          best={len,parts:[{code:t.code,pts:!loop?sliceTrack(t.pts,x,y):x>y?sliceTrack(t.pts,x,total).concat(sliceTrack(t.pts,0,y)):sliceTrack(t.pts,x,0).concat(sliceTrack(t.pts,total,y))}]};
+        });
+        best??=joinTracks(tracks,A,B);
+        trackCache.set(key,best);
+        return best;
+      }
+      function joinTracks(tracks,A,B){
+        const xy=[],near=[],put=p=>{xy.push(p);near.push([]);return xy.length-1};
+        const link=(i,j,code)=>{const d=Math.hypot(xy[i][0]-xy[j][0],xy[i][1]-xy[j][1]);near[i].push([j,d,code]);near[j].push([i,d,code])};
+        const base=tracks.map(t=>{const first=xy.length;t.pts.forEach((p,i)=>{const v=put(p);if(i)link(v-1,v,t.code)});return first});
+        // 把一点接到折线上离它最近的线段两端
+        const held={};
+        const attach=(v,i,at,code)=>{
+          const {pts}=tracks[i];let run=0;
+          for(let k=1;k<pts.length;k++){
+            const len=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);
+            if(run+len>=at-1e-6||k===pts.length-1){
+              link(v,base[i]+k-1,code);link(v,base[i]+k,code);
+              // 同一小段上的两个接点可以直接相连
+              const same=held[i+'|'+k]??=[];
+              for(const w of same)link(v,w,code);
+              same.push(v);return;
+            }
+            run+=len;
+          }
+        };
+        tracks.forEach((t,i)=>[0,t.pts.length-1].forEach(k=>tracks.forEach((o,j)=>{
+          if(i===j)return;
+          const [x,y]=t.pts[k],p=projectToTrack(o.pts,{x,y});
+          if(p.off<3)attach(base[i]+k,j,p.at,o.code);
+        })));
+        const plug=P=>{
+          const i=P.findIndex(Boolean),q=pointOnTrack(tracks[i].pts,P[i].at),v=put([q.x,q.y]);
+          P.forEach((p,j)=>{if(p)attach(v,j,p.at,tracks[j].code)});
+          return v;
+        };
+        const s=plug(A),e=plug(B),dist=xy.map(()=>Infinity),from=[],done=new Set();
+        dist[s]=0;
+        for(;;){
+          let v=-1;
+          dist.forEach((d,i)=>{if(!done.has(i)&&d<Infinity&&(v<0||d<dist[v]))v=i});
+          if(v<0)return null;
+          if(v===e)break;
+          done.add(v);
+          for(const [w,d,code] of near[v])if(dist[v]+d<dist[w]){dist[w]=dist[v]+d;from[w]=[v,code]}
+        }
+        const parts=[];
+        for(let v=e;v!==s;v=from[v][0]){
+          const [u,code]=from[v];
+          if(parts[0]?.code!==code)parts.unshift({code,pts:[xy[v]]});
+          parts[0].pts.unshift(xy[u]);
+        }
+        return {len:dist[e],parts};
+      }
+      // 一种走法在图上经过的线段，按乘车先后排列，相邻同线的合并
+      function tripTracks(plan){
+        const out=[];
+        for(const leg of plan.legs){
+          if(leg.walk)continue;
+          leg.via.forEach((code,i)=>{
+            const a=MAP_NODE_MAP[leg.stops[i]],b=MAP_NODE_MAP[leg.stops[i+1]];
+            const ends=[a,b].flatMap(n=>n.lines.concat(n.extraLines||[])),near=[a,b].every(n=>Math.min(...ROUTE_TRACKS[code].map(t=>projectToTrack(t,n).off))<25);
+            // 本线轨道经过两端时只走本线；借道进站或走三角线时，带上端点所属的线路一起找路
+            const path=trackBetween(near?[code]:[...new Set([code].concat(ends.filter(c=>LINE_MAP[c].tier===LINE_MAP[code].tier)))],a,b);
+            for(const p of path.parts){
+              const last=out[out.length-1];
+              if(last&&last.leg===leg&&last.code===p.code)last.pts=last.pts.concat(p.pts);
+              else out.push({leg,code:p.code,pts:p.pts.slice()});
+            }
+          });
+        }
+        return out;
+      }
       var STOP_SYMBOL = {
         'o': { ch: '●', cls: 'stop', label: '停车' },
         'p': { ch: '△', cls: 'part', label: '部分列车停靠' },
@@ -9200,11 +9662,15 @@ function paintTheme(dark) {
 
       // ==================== 地图站名排位 ====================
       // 线路经过的 3 单位网格，供站名避让。聚焦单线时其他线路已变淡，只需避开这一条；切换图层时只算显示的线路
-      const lineCells={};
+      const lineCells={},TRIP='trip';
+      // 当前只看哪条线；查看换乘路径时为 TRIP
+      const focusKey=()=>netmapState.focusedLine||(netmapState.trip?TRIP:null);
+      // 必须显示站名的车站：选中的，以及换乘路径上的起终点和换乘站
+      const isPicked=id=>!!id&&(id===netmapState.selectedNodeId||!!netmapState.trip?.marks.has(id));
       function cellsOf(focus){
         const layer=netmapState.layer;
-        return lineCells[focus||layer]??=(focus?[focus]:Object.keys(ROUTE_TRACKS).filter(c=>isRouteVisibleInLayer(c,layer))).reduce((cells,c)=>{
-          for(const t of ROUTE_TRACKS[c])for(let i=1;i<t.length;i++){
+        return lineCells[focus||layer]??=(focus===TRIP?[netmapState.trip.tracks.map(t=>t.pts)]:(focus?[focus]:Object.keys(ROUTE_TRACKS).filter(c=>isRouteVisibleInLayer(c,layer))).map(c=>ROUTE_TRACKS[c])).reduce((cells,tracks)=>{
+          for(const t of tracks)for(let i=1;i<t.length;i++){
             const [x,y]=t[i-1],[u,v]=t[i],k=Math.ceil(Math.hypot(u-x,v-y)/2)||1;
             for(let j=0;j<=k;j++)cells.add(Math.floor((x+(u-x)*j/k)/3)*1e4+Math.floor((y+(v-y)*j/k)/3));
           }
@@ -9224,11 +9690,11 @@ function paintTheme(dark) {
       function placeMinorLabels(scale,size,dot,focus,boxes){
         const list=all('#netmapNodesLayer .is-minor').filter(g=>g.style.display!=='none').map(g=>({g,n:MAP_NODE_MAP[g.dataset.nodeId],t:g.lastElementChild}));
         const show=showMinorText(scale,focus),frame=visibleFrame(focus),cells=cellsOf(focus);
-        list.sort((a,b)=>(b.n.id===netmapState.selectedNodeId)-(a.n.id===netmapState.selectedNodeId));
+        list.sort((a,b)=>isPicked(b.n.id)-isPicked(a.n.id));
         for(const n of MAP_NODES)if(n.kind==='terminal'&&inView(n,focus))boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
         for(const {g,n} of list)if(!focus||!g.classList.contains('is-dimmed'))boxes.push([n.x-dot,n.y-dot,n.x+dot,n.y+dot,n]);
         for(const {g,n,t} of list){
-          const picked=n.id===netmapState.selectedNodeId;
+          const picked=isPicked(n.id);
           let spot=null;
           if(picked||(show&&!g.classList.contains('is-dimmed'))){
             const w=n.name.replace(/[0-9]/g,'').length*size+n.name.replace(/\D/g,'').length*size*.6,h=size*1.05,gap=dot+size*.32;
@@ -9238,21 +9704,23 @@ function paintTheme(dark) {
             const m=Math.max(gap*.7,3.05),corners=[[m,-m-h,'start'],[-m-w,-m-h,'end'],[m,m,'start'],[-m-w,m,'end']];
             let tries=(Math.abs(n.ty)>.92?side:Math.abs(n.tx)>.92?over:slant.concat(side)).concat(corners);
             // 只用画面内的位置，放不下就先不标
-            if(frame&&!picked)tries=tries.filter(([dx,dy])=>!outOfFrame(frame,n.x+dx,n.y+dy,w,h));
+            const inFrame=([dx,dy])=>!frame||!outOfFrame(frame,n.x+dx,n.y+dy,w,h);
+            if(!picked)tries=tries.filter(inFrame);
             // 只和够得着的框比较
             const pad=3/scale,reachX=w+Math.max(gap*3.2,4)+pad,reachY=h+Math.max(gap*3.2,4);
             const close=boxes.filter(b=>b[4]!==n&&b[0]<n.x+reachX&&b[2]>n.x-reachX&&b[1]<n.y+reachY&&b[3]>n.y-reachY);
             const clash=p=>{const x=n.x+p[0],y=n.y+p[1];return b=>(x<b[2]+.6&&x+w>b[0]-.6&&y<b[3]+.3&&y+h>b[1]-.3||(b[5]||b.text)&&runsOn(x,y,w,h,b,pad))};
             const free=p=>!close.some(clash(p));
-            spot=tries.find(p=>free(p)&&!overTrack(cells,n.x+p[0],n.y+p[1],w,h));
-            if(!spot&&(focus||scale>=1.4))spot=tries.find(free);
+            const shown=picked?tries.filter(inFrame):tries;
+            spot=shown.find(p=>free(p)&&!overTrack(cells,n.x+p[0],n.y+p[1],w,h));
+            if(!spot&&(focus||scale>=1.4))spot=shown.find(free);
             if(!spot&&picked){
               // 选中的站名必须显示：挑冲突最少的位置，被压到的普通站名暂时让开
-              const yields=b=>b[5]&&!b[5].classList.contains('netmap-label-hub');
+              const yields=b=>b[5]&&!b[5].classList.contains('netmap-label-hub')&&!isPicked(b[4].dataset.nodeId||b[4].dataset.endNode);
               // 枢纽的图标和站名最不能压，圆点按压住多少计
               const heavy=b=>b[5]||!b[4]||MAP_NODE_MAP[b[4].dataset?.nodeId]?.kind==='hub';
               const share=(p,b)=>{const x=n.x+p[0],y=n.y+p[1],area=(Math.min(x+w,b[2])-Math.max(x,b[0]))*(Math.min(y+h,b[3])-Math.max(y,b[1]));return Math.max(0,area)/Math.min(w*h,(b[2]-b[0])*(b[3]-b[1]))};
-              const cost=p=>close.filter(clash(p)).reduce((sum,b)=>sum+(yields(b)?1:(heavy(b)?12:4)*(.25+share(p,b))),frame&&outOfFrame(frame,n.x+p[0],n.y+p[1],w,h)?3:0);
+              const cost=p=>close.filter(clash(p)).reduce((sum,b)=>sum+(yields(b)?1:(heavy(b)?12:4)*(.25+share(p,b))),inFrame(p)?0:9);
               // 贴着站点的位置都挤时，允许稍微离远一点
               const far=[2,3.2].flatMap(k=>{const g=gap*k;return [[g,-h/2,'start'],[-g-w,-h/2,'end'],[-w/2,-g-h,'middle'],[-w/2,g,'middle'],[g*.7,-g*.7-h,'start'],[-g*.7-w,-g*.7-h,'end'],[g*.7,g*.7,'start'],[-g*.7-w,g*.7,'end']]});
               spot=tries.concat(far).reduce((a,b)=>cost(b)<cost(a)?b:a);
@@ -9330,11 +9798,11 @@ function paintTheme(dark) {
         return {x0:x(3),y0:y(3),x1:x(viewSize.w-3),y1:y(viewSize.h-3),docks:viewSize.docks.concat(focus&&viewSize.pill?[viewSize.pill]:[]).map(([l,t,r,b])=>[x(l),y(t),x(r),y(b)])};
       }
       // 车站是否属于正在显示的线路
-      const inView=(n,focus)=>codes(n).some(c=>focus?c===focus:isRouteVisibleInLayer(c,netmapState.layer));
+      const inView=(n,focus)=>focus===TRIP?netmapState.trip.ids.has(n.id):codes(n).some(c=>focus?c===focus:isRouteVisibleInLayer(c,netmapState.layer));
       const outOfFrame=(f,x,y,w,h)=>x<f.x0||y<f.y0||x+w>f.x1||y+h>f.y1||f.docks.some(([l,u,r,d])=>x<r&&y<d&&x+w>l&&y+h>u);
       function arrangeLabels(labels,scale,sizeOf){
         labelsMoved=true;
-        const boxes=[],focus=netmapState.focusedLine,tight=focus?Math.max(.6,.8/scale):.6,real=focus||scale>.55;
+        const boxes=[],focus=focusKey(),tight=focus?Math.max(.6,.8/scale):.6,real=focus||scale>.55;
         for(const {g,a,n} of labels.nodes){const e=nodeExtent(n,real);boxes.push([a.e+e[0],a.f+e[1],a.e+e[2],a.f+e[3],g]);const m=n?.planeMark;if(m)boxes.push([a.e+m.x-10,a.f+m.y-10,a.e+m.x+10,a.f+m.y+10,g])}
         for(const n of MAP_NODES)if(n.kind==='terminal'&&inView(n,focus))boxes.push([n.x-5,n.y-5,n.x+5,n.y+5]);
         const nodes=boxes.slice(),near=4.5,placed=new Set(),frame=visibleFrame(focus),cells=cellsOf(focus);
@@ -9369,7 +9837,7 @@ function paintTheme(dark) {
             const share=trackShare(cells,x,y,w,h);
             if(i>=nudges&&priority<20&&share>.16)hits+=.5;
             const cut=frame&&outOfFrame(frame,x,y,w,h);
-            const cost=hits*10+(cut?(focus?9:6):0)+share*(focus?12:3)+(i>=nudges?.45+i*.012:i*.03)+joined*1.5;
+            const cost=hits*10+(cut?(focus===TRIP&&priority===100?25:focus?9:6):0)+share*(focus?12:3)+(i>=nudges?.45+i*.012:i*.03)+joined*1.5;
             if(!best||cost<best.cost)best={dx,dy,cost,hits,i,x,y,cut};
           });
           const hide=priority<20&&(best.hits||(best.cut&&!focus)||placed.has(t.textContent)||(n?.compact)||(crowded(scale,focus)&&priority<8));
@@ -9401,7 +9869,7 @@ function paintTheme(dark) {
         const root=el('netmapStage');
         if(!viewSize.w||!root)return;
         const z=lastZoom=netmapState.zoom,scale=z*unitPx();
-        const focus=netmapState.focusedLine,key=[scale,viewSize.w,viewSize.h,focus,netmapState.layer,netmapState.selectedNodeId].join();
+        const focus=focusKey(),key=[scale,viewSize.w,viewSize.h,focus,netmapState.trip?.serial,netmapState.layer,netmapState.selectedNodeId].join();
         if(key===lastLayout)return;
         lastLayout=key;
         netmapSvg.classList.toggle('simpleMap',scale<.88 || !!focus || netmapState.layer!=='ALL');
@@ -9424,7 +9892,7 @@ function paintTheme(dark) {
         measureTexts(labelItems.map(x=>x.t).filter(Boolean));
         for(const {g,a,t,n} of labelItems){
           if(g.style.display==='none')continue;
-          const id=n?n.id:g.dataset.endNode,selected=id&&netmapState.selectedNodeId===id;
+          const id=n?n.id:g.dataset.endNode,selected=isPicked(id);
           if(g.classList.contains('is-dimmed')){if(t)t.style.visibility='hidden';continue}
           labels.nodes.push({g,a,n});
           const r=n?(n.kind==='hub'?11:n.outTransfer?10:5):11;
@@ -9455,17 +9923,17 @@ function paintTheme(dark) {
         }
         // 连续缩放时小站名先随图缩放，停下后再重新排位
         clearTimeout(settleId);
-        const settle=()=>placeMinorLabels(scale,small,dot,focus,scale<.88||focus?arrangeLabels(labels,scale,sizeOf):taken);
+        const settle=()=>focus===focusKey()&&placeMinorLabels(scale,small,dot,focus,scale<.88||focus?arrangeLabels(labels,scale,sizeOf):taken);
         // 首次显示直接排好，免得站名先挤在一起再散开
         if(settled)settleId=setTimeout(settle,90);else{settled=true;settle()}
       }
       // ==================== 地址栏与浏览器历史 ====================
-      // 每个画面对应一个地址：#page= / #hub= / #corridor= / #stops= / #map= / #focus=，可直接分享。
+      // 每个画面对应一个地址：#page= / #hub= / #corridor= / #stops= / #map= / #focus= / #route=，可直接分享。
       // 换页面、或从全图选中线路与车站时新增一条历史，后退键回到上一个画面；同类画面之间切换只替换地址。
       // 弹窗也占一条历史，后退键先关弹窗。历史状态记下离开时的地图取景、图层和滚动位置，返回时还原。
       // 初始化及解析地址时加锁，避免覆盖传入的定位参数。
       let hashLock=true,entry={i:0},shownHash=location.hash,leavingDialog=false,returning=null;
-      const hashGroup=h=>/^(map|focus)=/.test(h)?'pick':/^hub=/.test(h)?'page=pids':/^stops=/.test(h)?'page=stops':/^corridor=/.test(h)?'page=corridors':h;
+      const hashGroup=h=>/^(map|focus)=/.test(h)?'pick':/^route=/.test(h)?'trip':/^hub=/.test(h)?'page=pids':/^stops=/.test(h)?'page=stops':/^corridor=/.test(h)?'page=corridors':h;
       const pageHash=()=>page==='pids'?'hub='+state.activeHubId:page==='stops'?'stops='+numberingState.line:'page='+page;
       function writeEntry(method,next,h){
         try{
@@ -9485,7 +9953,7 @@ function paintTheme(dark) {
         if(hashLock)return;
         if(entry.dialog)writeEntry('replaceState',{i:entry.i},h); // 从弹窗里跳走，弹窗那条历史改作新画面
         else if(shownHash==='#'+h)return;
-        else if([hashGroup(h),h==='page=map'&&'pick'].includes(hashGroup(shownHash.slice(1)||'page=map')))writeEntry('replaceState',{i:entry.i},h);
+        else if([hashGroup(h)].concat(h==='page=map'?['pick','trip']:[]).includes(hashGroup(shownHash.slice(1)||'page=map')))writeEntry('replaceState',{i:entry.i},h);
         else{keepView();writeEntry('pushState',{i:entry.i+1},h);}
       }
       function enterDialog(dialog){
@@ -9586,6 +10054,8 @@ function paintTheme(dark) {
         if(py>0)return 4;
         return getStationNumbersFor(n).some(x=>q.length>x.code.length&&clean(formatStationNumber(x.code,x.num)).startsWith(q))?3:0;
       }
+      // 匹配程度相同时站名短的在前：输入全拼 longquanyi 先列龙泉驿，再列龙泉驿火车站
+      const rankNodes=q=>MAP_NODES.map(n=>({n,rank:nodeRank(n,q)})).filter(x=>x.rank).sort((a,b)=>b.rank-a.rank||a.n.name.length-b.n.name.length);
       const svgArrow='<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg>';
       function go(next,h=next==='pids'?'hub='+state.activeHubId:'page='+next){
         setHash(h);
@@ -9626,7 +10096,10 @@ function paintTheme(dark) {
         drawer.textContent=v?'收起':'索引';drawer.setAttribute('aria-expanded',v);
       }
       function setTab(t){
-        tab=t;find.value='';all('[data-tab]').forEach(x=>setPressed(x,x.dataset.tab===t,'on'));renderList();
+        tab=t;find.value='';
+        // 回到换乘页时重新高亮上次查到的路径
+        if(t==='trip'&&trip.plans.length&&!netmapState.trip)openTrip(trip.from,trip.to,trip.pick);
+        else renderList();
       }
       // 全图取景的中心。手机竖屏上下有富余，稍微上移，免得右下角的终点被缩放按钮盖住
       function fitY(){
@@ -9652,7 +10125,7 @@ function paintTheme(dark) {
       }
       function resetAll(){
         if(page==='map')setHash('page=map');
-        netmapState.focusedLine=null;netmapState.selectedNodeId=null;
+        netmapState.focusedLine=null;netmapState.selectedNodeId=null;clearTrip();
         setLayer('ALL');find.value='';backToList();fitAll();updateNetmapFocusUi();
       }
       function lineRow(l){
@@ -9668,8 +10141,9 @@ function paintTheme(dark) {
         const q=clean(find.value);
         let html='';
         all('[data-tab]').forEach(x=>setPressed(x,!q&&x.dataset.tab===tab,'on'));
+        if(!q&&tab==='trip'){items.innerHTML=tripPanelHtml();items.scrollTop=0;return}
         if(q){
-          const ranked=MAP_NODES.map(n=>({n,rank:nodeRank(n,q)})).filter(x=>x.rank).sort((a,b)=>b.rank-a.rank),nodes=ranked.map(x=>x.n);
+          const ranked=rankNodes(q),nodes=ranked.map(x=>x.n);
           const lines=(LINE_MAP[q.toUpperCase()] ? [LINE_MAP[q.toUpperCase()]] : LINES).filter(l=>matchesLine(l,q)).sort((a,b)=>lineRank(b,q)-lineRank(a,q));
           if(LINE_MAP[q.toUpperCase()])nodes.length=0;
           if(nodes.length)html+=group('地图车站',nodes.length,nodes.map(nodeRow).join(''));
@@ -9724,21 +10198,24 @@ function paintTheme(dark) {
       }
       // 选线取景：在车站、标志和站名都不出画、不被浮动按钮盖住的前提下尽量放大，并尽量居中
       function fitLine(c,ns){
+        const box=netmapSvg.querySelector('.netmap-route[data-map-line="'+c+'"]').getBBox();
+        fitView(ns,MAP_ROUTES.find(r=>r.code===c).endBadges||[],ROUTE_TRACKS[c],[box.x+box.width/2,box.y+box.height/2],netmapActivePill);
+      }
+      function fitView(ns,badges,tracks,mid,pill){
         readViewSize();
-        const {w:W,h:H}=viewSize,base=unitPx(),pad=viewSize.w<600?12:22,o=netmapViewport.getBoundingClientRect(),p=netmapActivePill.getBoundingClientRect();
+        const {w:W,h:H}=viewSize,base=unitPx(),pad=viewSize.w<600?12:22,o=netmapViewport.getBoundingClientRect(),p=pill.getBoundingClientRect();
+        if(!base)return;
         viewSize.pill=[p.left-o.left-4,p.top-o.top-4,p.right-o.left+4,p.bottom-o.top+4];
         const docks=viewSize.docks.concat([viewSize.pill]);
-        const box=netmapSvg.querySelector('.netmap-route[data-map-line="'+c+'"]').getBBox();
-        const badges=MAP_ROUTES.find(r=>r.code===c).endBadges||[];
         const marks=ns.map(n=>{const e=nodeExtent(n,true);return n.kind==='minor'?[n.x-3,n.y-3,n.x+3,n.y+3]:[n.x+e[0],n.y+e[1],n.x+e[2],n.y+e[3]]}).concat(badges.map(b=>[b.x-12,b.y-12,b.x+12,b.y+12]));
         for(const n of ns)if(n.planeMark)marks.push([n.x+n.planeMark.x-9,n.y+n.planeMark.y-9,n.x+n.planeMark.x+9,n.y+n.planeMark.y+9]);
-        for(const t of ROUTE_TRACKS[c])for(const [x,y] of t)marks.push([x-2,y-2,x+2,y+2]);
+        for(const t of tracks)for(const [x,y] of t)marks.push([x-2,y-2,x+2,y+2]);
         // e 是图形外框，dx、dy、anchor 是站名原本的位置
         const names=ns.filter(n=>n.kind!=='terminal').map(n=>n.kind==='minor'?{x:n.x,y:n.y,e:[-4,-4,4,4],text:n.name,upright:Math.abs(n.ty)>.92}:{x:n.x,y:n.y,e:nodeExtent(n,true),text:n.name,hub:n.kind==='hub',dx:n.dx+(n.isAirport?(n.anchor==='end'?-21:21):0),dy:n.dy,anchor:n.anchor})
           .concat(badges.filter(b=>b.label).map(b=>({x:b.x,y:b.y,e:[-12,-12,12,12],text:b.label,dx:b.ldx||0,dy:b.ldy||0,anchor:b.lanchor})));
         const l=Math.min(...marks.map(m=>m[0])),t=Math.min(...marks.map(m=>m[1])),r=Math.max(...marks.map(m=>m[2])),b=Math.max(...marks.map(m=>m[3]));
         const clear=(x0,y0,x1,y1,gap)=>x0>=gap&&y0>=gap&&x1<=W-gap&&y1<=H-gap&&!docks.some(d=>x0<d[2]&&x1>d[0]&&y0<d[3]&&y1>d[1]);
-        const most=Math.min(3.5,(W-pad*2)/(r-l)/base,(H-pad*2)/(b-t)/base),mid=[box.x+box.width/2,box.y+box.height/2];
+        const most=Math.min(3.5,(W-pad*2)/(r-l)/base,(H-pad*2)/(b-t)/base);
         let best=null;
         for(let z=most;z>=Math.min(most,.8)*.999;z*=.97){
           const s=z*base,main=Math.max(10.6,Math.min(10.5*s,14)),big=Math.max(12.6,Math.min(12*s,17));
@@ -9771,7 +10248,7 @@ function paintTheme(dark) {
       function selectLine(c){
         if(!LINE_MAP[c])return;
         go('map','focus='+c);setLayer('ALL');pin.innerHTML='';expand(false);find.blur();find.value='';
-        netmapState.selectedNodeId=null;netmapState.focusedLine=c;updateNetmapFocusUi();
+        netmapState.selectedNodeId=null;netmapState.trip=null;netmapState.focusedLine=c;updateNetmapFocusUi();
         const l=LINE_MAP[c],ns=MAP_NODES.filter(n=>codes(n).includes(c));
         fitLine(c,ns);
         el('indexTabs').hidden=true;
@@ -9780,7 +10257,7 @@ function paintTheme(dark) {
       }
       function locate(n){
         if(!n)return;
-        go('map','map='+n.id);setLayer('ALL');netmapState.focusedLine=null;netmapState.selectedNodeId=n.id;
+        go('map','map='+n.id);setLayer('ALL');netmapState.focusedLine=null;netmapState.trip=null;netmapState.selectedNodeId=n.id;
         expand(false);find.blur();updateNetmapFocusUi();
         const rect=netmapViewport.getBoundingClientRect();
         const unit=Math.max(1440/rect.width,1528/rect.height);
@@ -9790,7 +10267,7 @@ function paintTheme(dark) {
         const size=n.kind==='hub'?Math.max(12.6,Math.min(12*s,17)):Math.max(10.6,Math.min(10.5*s,14)),side=n.anchor==='end'?-1:n.anchor==='start'?1:0;
         const over=n.kind==='minor'?0:Math.max(0,(Math.abs(n.dx||0)+(n.isAirport?21:0))*s+n.name.length*size+12-rect.width/2);
         frameMap(n.x+side*over/s,n.y,z);
-        pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-reset aria-label="取消定位">×</button>';
+        pin.innerHTML='<button data-open-station="'+n.id+'">'+n.name+' ›</button>'+(n.hubId?'<button data-jump-hub="'+n.hubId+'" data-jump-line="ALL">模拟发车 ↗</button>':'')+'<button data-trip-to="'+n.id+'">去这里</button><button data-reset aria-label="取消定位">×</button>';
         if(el('indexTabs').hidden)renderList();
       }
       function initAtlas(){
@@ -9816,10 +10293,10 @@ function paintTheme(dark) {
         // 列表里用上下键逐条移动，到顶后回到搜索框
         items.onkeydown=e=>{
           if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
-          const rows=all('button',items),i=rows.indexOf(document.activeElement);
+          const rows=all('button',el('tripBody')||items),i=rows.indexOf(document.activeElement);
           if(i<0)return;
           e.preventDefault();
-          (rows[i+(e.key==='ArrowDown'?1:-1)]||(i?rows[i]:find)).focus();
+          (rows[i+(e.key==='ArrowDown'?1:-1)]||(i?rows[i]:tripInput()||find)).focus();
         };
         document.addEventListener('keydown',e=>{
           if(e.key==='/' && !e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!document.querySelector('.modal-backdrop.open,dialog[open]')){
@@ -9839,9 +10316,171 @@ function paintTheme(dark) {
           if(d.stops)openStops(d.stops,d.num);
           if(d.corr)openCorridor(+d.corr);
         });
+        initTrip();
         new ResizeObserver(()=>{if(readViewSize())refreshLabels()}).observe(netmapViewport);
       }
 
+      // ==================== 换乘查询：侧栏面板与地图高亮 ====================
+      const trip={from:null,to:null,plans:[],pick:0};
+      const TRIP_SAMPLES=[['德阳北站','天府机场1号2号航站楼'],['犀浦站','龙泉驿'],['新都','眉山东站']];
+      const TRIP_NOTE='按线网与模拟班次计算，只比较换乘次数和停站数，不含时间。';
+      const tripInput=()=>el('tripFrom')&&(tripField==='to'?el('tripTo'):el('tripFrom'));
+      let tripField='from',tripSerial=0;
+      const stationName=id=>MAP_NODE_MAP[id].name;
+      const tripCount=p=>!p.rides.length?'出站步行即到':(p.transfers?'换乘 '+p.transfers+' 次':'不用换乘')+' · 停 '+p.stops+' 站';
+
+      function clearTrip(){
+        Object.assign(trip,{from:null,to:null,plans:[],pick:0});
+        netmapState.trip=null;tripField='from';
+      }
+      function openTrip(from,to,pick=0){
+        const known=id=>id&&MAP_NODE_MAP[id]?id:null;
+        trip.from=known(from);trip.to=known(to);
+        trip.plans=trip.from&&trip.to?planTrips(trip.from,trip.to):[];
+        trip.pick=Math.min(pick,Math.max(0,trip.plans.length-1));
+        tab='trip';find.value='';tripField=trip.from?'to':'from';
+        go('map',trip.plans.length?tripHash():'page=map');
+        setLayer('ALL');netmapState.focusedLine=null;netmapState.selectedNodeId=null;
+        renderList();showPlan();
+        const p=trip.plans[0];
+        el('tripStatus').textContent=p?stationName(trip.from)+'到'+stationName(trip.to)+'，'+trip.plans.length+' 种走法，'+p.tag+'：'+tripCount(p):'';
+      }
+      const tripHash=()=>'route='+trip.from+','+trip.to+(trip.pick?','+(trip.pick+1):'');
+      // 在地图上高亮选中的走法，并调整取景
+      function showPlan(){
+        const p=trip.plans[trip.pick];
+        delete lineCells[TRIP];pin.innerHTML='';
+        if(!p){netmapState.trip=null;updateNetmapFocusUi();return}
+        const marks=new Set(p.legs.flatMap(l=>[l.from,l.to]));
+        netmapState.trip={serial:++tripSerial,tracks:tripTracks(p),marks,ids:new Set([...marks,...p.rides.flatMap(r=>r.stops)]),from:trip.from,to:trip.to};
+        pin.innerHTML='<button data-trip-open><span>'+stationName(trip.from)+' → '+stationName(trip.to)+'</span><small>'+tripCount(p)+' ›</small></button><button data-reset aria-label="清除换乘查询">×</button>';
+        updateNetmapFocusUi();
+        const {tracks,ids}=netmapState.trip,ns=[...ids].map(id=>MAP_NODE_MAP[id]),pts=tracks.map(t=>t.pts);
+        const xs=ns.map(n=>n.x).concat(pts.flat().map(q=>q[0])),ys=ns.map(n=>n.y).concat(pts.flat().map(q=>q[1]));
+        fitView(ns,MAP_ROUTES.flatMap(r=>r.endBadges||[]).filter(b=>marks.has(b.nodeId)),pts,[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2],pin);
+      }
+      function drawTripLayer(){
+        const layer=el('netmapTripLayer'),t=netmapState.trip;
+        if(!layer||layer.dataset.serial===String(t?.serial||''))return;
+        layer.dataset.serial=t?.serial||'';
+        layer.innerHTML=!t?'':t.tracks.map(({code,pts})=>{
+          const d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'),line=LINE_MAP[code];
+          return {d,html:'<g class="netmap-trip-seg" data-line="'+code+'"><path class="netmap-trip-line" d="'+d+'" stroke="'+line.hex+'"/>'+(line.tier==='C'?'<path class="netmap-rail-ties" d="'+d+'"/>':'')+'</g>'};
+        }).reduce((out,s)=>[out[0]+'<path class="netmap-trip-casing" d="'+s.d+'"/>',out[1]+s.html],['','']).join('')+
+          [t.from,t.to].map(id=>{const n=MAP_NODE_MAP[id];return '<circle class="netmap-trip-end" cx="'+n.x+'" cy="'+n.y+'" r="'+(n.kind==='hub'?20:n.kind==='minor'?8:13)+'"/>'}).join('');
+      }
+
+      function tripPanelHtml(){
+        const field=(id,label,key)=>'<label class="tripField is-'+key+'"><span class="sr-only">'+label+'</span><i></i><input id="'+id+'" data-field="'+key+'" type="text" autocomplete="off" placeholder="'+label+'，可输拼音" value="'+(trip[key]?stationName(trip[key]):'')+'"></label>';
+        return '<div class="tripForm">'+field('tripFrom','起点站','from')+field('tripTo','终点站','to')+
+          '<button class="tripSwap" data-trip-swap title="对调起点和终点" aria-label="对调起点和终点"><svg viewBox="0 0 24 24"><path d="M8 4v16m0 0-4-4m4 4 4-4M16 20V4m0 0-4 4m4-4 4 4"/></svg></button></div><div id="tripBody">'+tripBodyHtml()+'</div>';
+      }
+      function tripBodyHtml(){
+        if(trip.plans.length)return '<div class="tripTop"><button class="blueText" data-reset>重新查询</button><button class="blueText tripShow" data-trip-map>在地图上看</button></div>'+trip.plans.map(planHtml).join('')+'<p class="tripNote">'+TRIP_NOTE+'</p>';
+        const missing=trip.from&&!trip.to?'to':!trip.from&&trip.to?'from':'';
+        if(missing)return pickRows(missing,'');
+        const id=name=>MAP_NODES.find(n=>n.name===name).id;
+        return '<p class="tripNote">选好起点和终点，会给出几种走法并在地图上标出。跨线直通车不算换乘。</p>'+group('试试这些',TRIP_SAMPLES.length,TRIP_SAMPLES.map(([a,b])=>
+          '<button class="railRow" data-trip-go="'+id(a)+','+id(b)+'"><span>'+a+' → '+b+'</span>'+svgArrow+'</button>').join(''));
+      }
+      // 输入时的候选车站；没有输入则列出枢纽
+      function pickRows(key,text){
+        const q=clean(text),other=trip[key==='from'?'to':'from'];
+        const ns=(q?rankNodes(q).map(x=>x.n):HUBS.map(h=>MAP_NODES.find(n=>n.hubId===h.hubId))).filter(n=>n.id!==other);
+        if(!ns.length)return '<p class="none">'+(q&&MAP_NODES.some(n=>n.id===other&&nodeRank(n,q))?'起点和终点不能相同':'未找到车站')+'</p>';
+        return group((key==='from'?'选择起点':'选择终点')+(q?'':' · 枢纽'),ns.length,ns.slice(0,40).map(n=>nodeRow(n).replace('data-locate=','data-trip-'+key+'=')).join(''));
+      }
+      // 色条按各线停站数分段，跨线直通时一眼看出在哪一站换线
+      const lineTint=c=>'var(--tint-'+c+','+LINE_MAP[c].hex+')';
+      function rideBar(r){
+        let at=0;
+        return 'linear-gradient('+r.via.map(c=>{const a=at/r.via.length*100;at++;return lineTint(c)+' '+a.toFixed(1)+'% '+(at/r.via.length*100).toFixed(1)+'%'}).join(',')+')';
+      }
+      function rideHtml(r){
+        const {dests,tiers,others}=otherRides(r),ring=dests.length===1&&!MAP_NODE_MAP[dests[0]];
+        const names=dests.map(d=>MAP_NODE_MAP[d]?stationName(d):d);
+        const toward=ring?names[0]+' · 下一站 '+stationName(r.stops[1]):'往 '+names.slice(0,3).join(' / ')+(names.length>3?' 等':'')+' 方向';
+        // 直通：在哪一站驶入下一条线
+        const turns=r.lines.slice(1).map((c,i)=>{const k=r.via.indexOf(c),at=k>0?r.stops[k]:null;return (at?stationName(at)+' ':i?'':'开出后')+'转入 '+c});
+        const inner=r.stops.slice(1,-1);
+        const also=others.slice(0,3).map(o=>(o.lines.join()===r.lines.join()?'':o.lines.join('→')+' ')+o.tier+'（停 '+o.count+' 站）');
+        return '<li class="tripRide" style="--bar:'+rideBar(r)+'"><div class="tripLines">'+r.lines.map(c=>'<button data-open-line="'+c+'" aria-label="'+escapeHtml(formatLineFullName(LINE_MAP[c]))+'">'+renderBadge(LINE_MAP[c],'xs')+(r.lines.length===1?'<b>'+escapeHtml(LINE_MAP[c].name)+'</b>':'')+'</button>').join('<i>›</i>')+tiers.map(t=>renderTierPill(t)).join('')+'</div>'+
+          '<p>'+toward+'</p>'+
+          (turns.length?'<p class="tripThrough">直通车，全程不用下车：'+turns.join('，')+'</p>':'')+
+          (inner.length?'<details><summary>停 '+r.count+' 站</summary><p>'+inner.map(stationName).join('、')+'</p></details>':'<p>下一站下车</p>')+
+          (also.length?'<p class="tripAlso">也可乘 '+also.join('、')+'</p>':'')+'</li>';
+      }
+      function planHtml(p,i){
+        const on=i===trip.pick,stop=(id,text,cls='')=>'<li class="tripStop'+cls+'"><button data-open-station="'+id+'">'+stationName(id)+'</button><small>'+text+'</small></li>';
+        const chain=p.legs.map(l=>l.walk?'<em>步行</em>':l.lines.map(c=>renderBadge(LINE_MAP[c],'xs')).join('<i>›</i>')).join('<u></u>');
+        let steps='';
+        if(on){
+          p.legs.forEach((l,k)=>{
+            const prev=p.legs[k-1],first=!k;
+            if(l.walk){
+              steps+=stop(l.from,first?'出发':'下车出站',first?' is-end':'')+'<li class="tripRide is-walk"><p>出站步行到 '+stationName(l.to)+'</p></li>';
+              return;
+            }
+            steps+=stop(l.from,first?'上车':prev.walk?'进站上车':'换乘 '+l.lines[0]+(l.exit?'，需出站':l.same?'，同台换乘':prev.lines[prev.lines.length-1]===l.lines[0]?'（同线换车）':''),first?' is-end':'')+rideHtml(l);
+          });
+          steps='<ol class="tripSteps">'+steps+stop(p.legs[p.legs.length-1].to,'到达',' is-end')+'</ol>';
+        }
+        return '<div class="tripPlan'+(on?' on':'')+'"><button data-trip-plan="'+i+'" aria-pressed="'+on+'"><span><b>'+p.tag+'</b>'+tripCount(p)+'</span><span class="tripChain" aria-hidden="true">'+chain+'</span></button>'+steps+'</div>';
+      }
+
+      function pickTrip(key,id){
+        const other=key==='from'?'to':'from';
+        if(trip[other]===id)trip[other]=null;
+        const from=key==='from'?id:trip.from,to=key==='to'?id:trip.to;
+        expand(true);openTrip(from,to);
+        if(trip.plans.length)return;
+        tripField=other;el(other==='to'?'tripTo':'tripFrom').focus();
+      }
+      function initTrip(){
+        const typing=e=>e.target.dataset?.field;
+        items.addEventListener('focusin',e=>{
+          const key=typing(e);
+          if(!key)return;
+          const moved=key!==tripField;
+          tripField=key;e.target.select();
+          // 换到另一栏时，把没选完的那一栏恢复成原来的站名
+          for(const [id,k] of [['tripFrom','from'],['tripTo','to']])if(k!==key)el(id).value=trip[k]?stationName(trip[k]):'';
+          if(moved&&!trip.plans.length&&(trip.from||trip.to))el('tripBody').innerHTML=trip[key]?tripBodyHtml():pickRows(key,e.target.value);
+        });
+        items.addEventListener('input',e=>{
+          const key=typing(e);
+          if(key){el('tripBody').innerHTML=pickRows(key,e.target.value);items.scrollTop=0}
+        });
+        items.addEventListener('keydown',e=>{
+          if(!typing(e)||e.isComposing)return;
+          const first=el('tripBody').querySelector('[data-trip-from],[data-trip-to]');
+          if(e.key==='Enter'&&first){e.preventDefault();first.click()}
+          else if(e.key==='ArrowDown'&&first){e.preventDefault();e.stopPropagation();first.focus()}
+        });
+        document.addEventListener('click',e=>{
+          const b=e.target.closest('button');if(!b)return;
+          const d=b.dataset;
+          if(b.id==='tripOpen')expand(true);
+          if(d.tab==='trip'&&matchMedia('(pointer:fine)').matches&&!trip.plans.length)tripInput()?.focus();
+          if(d.tripOpen!==undefined){if(document.body.classList.contains('wide'))toggleWide();if(tab!=='trip'||find.value)setTab('trip');expand(true)}
+          if(d.tripMap!==undefined)expand(false);
+          if(d.tripSwap!==undefined){
+            const [from,to]=[trip.to,trip.from];
+            openTrip(from,to);if(!trip.plans.length)tripInput().focus();
+          }
+          if(d.tripGo)openTrip(...d.tripGo.split(','));
+          if(d.tripPlan){
+            trip.pick=+d.tripPlan;setHash(tripHash());
+            el('tripBody').innerHTML=tripBodyHtml();showPlan();
+            el('tripBody').querySelector('[data-trip-plan="'+trip.pick+'"]').focus();
+          }
+          if(d.tripFrom||d.tripTo){
+            // 从车站弹窗点进来：两端齐了直接出结果，否则先关弹窗再选另一端
+            hideDialogs();
+            pickTrip(d.tripFrom?'from':'to',d.tripFrom||d.tripTo);
+          }
+        });
+      }
       // ==================== 14. 初始化 ====================
       try {
         initAtlas();
